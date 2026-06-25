@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/render-graph/screenshot-smoke-preflight-request-batch-contract-source.schema.json",
+  "id": "phase-9-screenshot-smoke-preflight-request-batch-contract",
+  "roadmap": {
+    "phase": "phase-9-developer-tools-platform",
+    "requiredAcceptedDependencies": ["phase-8-vfx-sequencing"],
+    "requiredFreshArtifacts": [
+      "docs/render-graph/screenshot-smoke-preflight-request-instance-contract.json",
+      "build/qa/phase9-developer-tools-platform-acceptance-report.json"
+    ],
+    "acceptanceGates": ["tool-schema-validate", "tool-screenshot-smoke"]
+  },
+  "policy": {
+    "captureExecutionEnabled": false,
+    "artifactWritesAllowed": false,
+    "batchRuntimeBehaviorChanged": false,
+    "schemaBackedBatchManifestsRequired": true,
+    "perRequestResultRowsRequired": true,
+    "aggregateCountsRequired": true,
+    "batchCliValidationRequired": true,
+    "executionRequiresExplicitFutureGate": true,
+    "broadHardwareOnly": true,
+    "webgpuProductBaselineRequired": true,
+    "commercialShippingFeaturesOnly": true,
+    "researchOnlyFeaturesAllowed": false,
+    "generatedRuntimeHeaderChangeAllowed": false
+  },
+  "batchRows": [
+    {
+      "id": "default-smoke-batch",
+      "path": "data/render-graph/screenshot-smoke-preflight-request-batches/default-smoke-batch.json",
+      "expectedValidationStatus": "fail",
+      "expectedPassRows": 1,
+      "expectedFailRows": 1,
+      "expectedError": "batch-contained-request-validation-failures",
+      "command": "python tools/screenshot_smoke.py --preflight-validate --batch data/render-graph/screenshot-smoke-preflight-request-batches/default-smoke-batch.json",
+      "commercialRelevance": "A batch manifest lets humans and bots validate multiple screenshot smoke preflight requests with deterministic aggregate evidence before capture execution exists.",
+      "researchOnly": false,
+      "executableNow": false,
+      "artifactWritesAllowed": false
+    }
+  ]
+}

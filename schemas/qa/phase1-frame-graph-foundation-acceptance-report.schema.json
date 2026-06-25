@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Phase 1 Frame Graph Foundation Acceptance Report",
+  "type": "object",
+  "required": ["$schema", "status", "milestone", "gates", "counts", "artifacts", "errors"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "status": {"enum": ["pass", "fail"]},
+    "milestone": {
+      "type": "object",
+      "required": ["id", "roadmapStatus", "readyToAccept", "acceptanceGates"],
+      "properties": {
+        "id": {"enum": ["phase-1-frame-graph-foundation"]},
+        "roadmapStatus": {"type": "string", "minLength": 1},
+        "readyToAccept": {"type": "boolean"},
+        "acceptanceGates": {
+          "type": "array",
+          "minItems": 3,
+          "items": {"enum": ["frame-graph-validate", "graph-docs-fresh", "dual-path-parity"]}
+        }
+      },
+      "additionalProperties": false
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "evidence", "command"],
+        "properties": {
+          "status": {"enum": ["pass", "fail"]},
+          "evidence": {"type": "string", "minLength": 1},
+          "command": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": ["parityMappings", "scenarioCount", "runtimeContractScenarioReports"],
+      "properties": {
+        "parityMappings": {"type": "integer", "minimum": 1},
+        "scenarioCount": {"type": "integer", "minimum": 1},
+        "runtimeContractScenarioReports": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "errors": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "additionalProperties": false
+}

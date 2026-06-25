@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Phase 8 VFX Sequencing Acceptance Report",
+  "type": "object",
+  "required": ["$schema", "status", "milestone", "gates", "counts", "artifacts", "errors"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "status": {"enum": ["pass", "fail"]},
+    "milestone": {
+      "type": "object",
+      "required": [
+        "id",
+        "roadmapStatus",
+        "readyToAccept",
+        "runtimeVfxBehaviorChanged",
+        "runtimeReadyRequirements",
+        "runtimeReadySequenceFields",
+        "runtimeReadyTrackTypes",
+        "runtimeReadyRequirementBackends",
+        "runtimeReadySampleSequences",
+        "runtimeReadyTimingRows",
+        "runtimeReadyEasingRows",
+        "runtimeReadyCompositionRows",
+        "runtimeReadyValidationBackends",
+        "acceptanceGates"
+      ],
+      "properties": {
+        "id": {"enum": ["phase-8-vfx-sequencing"]},
+        "roadmapStatus": {"enum": ["accepted"]},
+        "readyToAccept": {"type": "boolean"},
+        "runtimeVfxBehaviorChanged": {"const": false},
+        "runtimeReadyRequirements": {"const": 0},
+        "runtimeReadySequenceFields": {"const": 0},
+        "runtimeReadyTrackTypes": {"const": 0},
+        "runtimeReadyRequirementBackends": {"const": 0},
+        "runtimeReadySampleSequences": {"const": 0},
+        "runtimeReadyTimingRows": {"const": 0},
+        "runtimeReadyEasingRows": {"const": 0},
+        "runtimeReadyCompositionRows": {"const": 0},
+        "runtimeReadyValidationBackends": {"const": 0},
+        "acceptanceGates": {
+          "type": "array",
+          "minItems": 2,
+          "items": {"enum": ["vfx-requirements-approved", "sequence-schema-validate"]}
+        }
+      },
+      "additionalProperties": false
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "evidence", "command"],
+        "properties": {
+          "status": {"enum": ["pass", "fail"]},
+          "evidence": {"type": "string", "minLength": 1},
+          "command": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "requirementRows",
+        "sequenceSchemaFields",
+        "requiredSequenceSchemaFields",
+        "humanTweakableSequenceFields",
+        "trackTypeRows",
+        "deterministicTrackTypes",
+        "requirementBackendParityRows",
+        "asyncMeasuredOnlyBackends",
+        "sampleSequences",
+        "timingValidationRows",
+        "easingValidationRows",
+        "compositionPolicyRows",
+        "validationBackendParityRows",
+        "schemaFieldsCovered",
+        "trackTypesCovered",
+        "deterministicPlaybackFixtures",
+        "rejectingTimingRules",
+        "dataDefinedEasingRows",
+        "webgpuCompatibleEasingRows",
+        "webgpuCompatibleCompositionRows",
+        "fallbackBackendRows",
+        "runtimeReadyRequirements",
+        "runtimeReadySequenceFields",
+        "runtimeReadyTrackTypes",
+        "runtimeReadyRequirementBackends",
+        "runtimeReadySampleSequences",
+        "runtimeReadyTimingRows",
+        "runtimeReadyEasingRows",
+        "runtimeReadyCompositionRows",
+        "runtimeReadyValidationBackends",
+        "qualityGateSteps"
+      ],
+      "properties": {
+        "requirementRows": {"type": "integer", "minimum": 5},
+        "sequenceSchemaFields": {"type": "integer", "minimum": 8},
+        "requiredSequenceSchemaFields": {"type": "integer", "minimum": 8},
+        "humanTweakableSequenceFields": {"type": "integer", "minimum": 8},
+        "trackTypeRows": {"type": "integer", "minimum": 5},
+        "deterministicTrackTypes": {"type": "integer", "minimum": 5},
+        "requirementBackendParityRows": {"type": "integer", "minimum": 3},
+        "asyncMeasuredOnlyBackends": {"type": "integer", "minimum": 3},
+        "sampleSequences": {"type": "integer", "minimum": 3},
+        "timingValidationRows": {"type": "integer", "minimum": 4},
+        "easingValidationRows": {"type": "integer", "minimum": 4},
+        "compositionPolicyRows": {"type": "integer", "minimum": 3},
+        "validationBackendParityRows": {"type": "integer", "minimum": 3},
+        "schemaFieldsCovered": {"type": "integer", "minimum": 8},
+        "trackTypesCovered": {"type": "integer", "minimum": 5},
+        "deterministicPlaybackFixtures": {"type": "integer", "minimum": 3},
+        "rejectingTimingRules": {"type": "integer", "minimum": 4},
+        "dataDefinedEasingRows": {"type": "integer", "minimum": 4},
+        "webgpuCompatibleEasingRows": {"type": "integer", "minimum": 4},
+        "webgpuCompatibleCompositionRows": {"type": "integer", "minimum": 3},
+        "fallbackBackendRows": {"type": "integer", "minimum": 3},
+        "runtimeReadyRequirements": {"const": 0},
+        "runtimeReadySequenceFields": {"const": 0},
+        "runtimeReadyTrackTypes": {"const": 0},
+        "runtimeReadyRequirementBackends": {"const": 0},
+        "runtimeReadySampleSequences": {"const": 0},
+        "runtimeReadyTimingRows": {"const": 0},
+        "runtimeReadyEasingRows": {"const": 0},
+        "runtimeReadyCompositionRows": {"const": 0},
+        "runtimeReadyValidationBackends": {"const": 0},
+        "qualityGateSteps": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "errors": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "additionalProperties": false
+}

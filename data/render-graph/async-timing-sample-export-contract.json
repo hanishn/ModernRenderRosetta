@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schemas/render-graph/async-timing-sample-export-contract.schema.json",
+  "graph": "bootstrap-render-graph",
+  "sourceOfTruth": "Dry-run runtime timing sample export contract. It names future output paths and manifest rules only; runtime sample writing remains disabled.",
+  "capturePlan": "docs/render-graph/bootstrap-async-timing-evidence-capture.json",
+  "sampleFixture": "tests/fixtures/render-graph/async-timing-samples.json",
+  "exportPolicy": {
+    "dryRunOnly": true,
+    "runtimeWritesEnabled": false,
+    "measurementExecutionEnabled": false,
+    "writesTruthTableRows": false,
+    "asyncDefaultAllowed": false,
+    "allowUnknownDevices": true,
+    "unknownDeviceMode": "fallback"
+  },
+  "outputs": {
+    "root": "build/async-timing-samples",
+    "sampleFilePattern": "build/async-timing-samples/{backend}/{deviceHash}/timing-sample.json",
+    "manifestFile": "build/async-timing-samples/manifest.json",
+    "schema": "schemas/render-graph/async-timing-samples.schema.json"
+  },
+  "manifestContract": {
+    "requiredFields": [
+      "schema",
+      "graph",
+      "capturePlan",
+      "generatedUtc",
+      "runtimeWritesEnabled",
+      "sampleFiles"
+    ],
+    "sampleFilesMustBeRepoRelative": true,
+    "sampleFilesMustMatchPattern": true,
+    "sampleFilesMustValidateAgainstSchema": true
+  },
+  "backends": [
+    {
+      "id": "vulkan",
+      "runtimeExportReady": false,
+      "sampleOutputReady": false,
+      "manifestOutputReady": false,
+      "asyncDefaultAllowed": false
+    },
+    {
+      "id": "dx12",
+      "runtimeExportReady": false,
+      "sampleOutputReady": false,
+      "manifestOutputReady": false,
+      "asyncDefaultAllowed": false
+    },
+    {
+      "id": "webgpu",
+      "runtimeExportReady": false,
+      "sampleOutputReady": false,
+      "manifestOutputReady": false,
+      "asyncDefaultAllowed": false
+    }
+  ]
+}

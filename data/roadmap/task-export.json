@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/roadmap/task-export.schema.json",
+  "taskExport": {
+    "outputs": {
+      "markdown": "../../docs/roadmap/task-backlog.md",
+      "json": "../../docs/roadmap/task-backlog.json"
+    },
+    "sourceOfTruth": "repo-roadmap-data",
+    "defaultStatus": "planned",
+    "allowedStatuses": ["planned", "in_progress", "blocked", "ready_for_review", "accepted", "rejected"],
+      "statusOverrides": {
+        "phase-0-roadmap-contract-slice-1": "accepted",
+      "phase-0-qa-report-presentation-policy-inventory": "accepted",
+        "feature-data-driven-everything": "in_progress",
+      "feature-qa-report-presentation-policy-inventory": "accepted",
+        "feature-frame-graph": "accepted",
+      "feature-async-compute": "accepted",
+      "feature-bindless-bounded-fallback": "accepted",
+      "feature-vrs": "accepted",
+      "phase-1-frame-graph-foundation": "accepted",
+      "phase-1-async-compute-core": "accepted",
+      "phase-2-resource-binding-architecture": "accepted",
+      "phase-3-pipeline-shader-architecture": "accepted",
+      "phase-4-commercial-visual-baseline": "accepted",
+      "phase-5-content-pipeline-foundation": "accepted",
+      "phase-6-visibility-gpu-work-submission": "accepted",
+      "phase-7-image-quality-pipeline": "accepted",
+      "phase-8-vfx-sequencing": "accepted"
+    },
+    "priorityByReadiness": {
+      "core": "critical",
+      "broad": "high",
+      "optional": "medium"
+    },
+    "taskTypes": {
+      "milestone": "roadmap-milestone",
+      "feature": "roadmap-feature"
+    },
+    "requiredFields": [
+      "id",
+      "title",
+      "type",
+      "phase",
+      "status",
+      "priority",
+      "owners",
+      "reviewers",
+      "qaOwners",
+      "dependencies",
+      "acceptanceGates",
+      "source"
+    ]
+  }
+}

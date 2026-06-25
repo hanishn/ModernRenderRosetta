@@ -1,0 +1,118 @@
+{
+  "$schema": "schemas/render-graph/async-scheduler-core-contract.schema.json",
+  "graph": "bootstrap-render-graph",
+  "sourceContract": "data/render-graph/async-scheduler-core-contract.json",
+  "sourceArtifacts": [
+    "docs/render-graph/bootstrap-async-capability-policy.json",
+    "docs/render-graph/bootstrap-async-backend-plan-adapters.json",
+    "docs/render-graph/bootstrap-async-measured-defaults.json",
+    "docs/render-graph/bootstrap-async-device-truth-table.json",
+    "docs/render-graph/bootstrap-async-readiness-summary.json",
+    "docs/render-graph/bootstrap-async-scheduler-activation-preflight.json"
+  ],
+  "status": "blocked_for_async_activation",
+  "schedulerPolicy": {
+    "sharedDefinitionRequired": true,
+    "runtimeActivationDefault": "denied",
+    "fallbackExecutionRequired": true,
+    "measuredEvidenceRequiredBeforeAsync": true,
+    "unknownDeviceMode": "fallback",
+    "truthTableRequired": true,
+    "backendAsyncExecutionEnabled": false
+  },
+  "requiredBackends": [
+    "dx12",
+    "vulkan",
+    "webgpu"
+  ],
+  "schedulerStages": [
+    {
+      "id": "declare-candidates",
+      "owner": "frame-graph",
+      "requiredArtifact": "docs/render-graph/bootstrap-async-capability-policy.json",
+      "activationBlocker": "candidate-policy-required",
+      "artifactPresent": true
+    },
+    {
+      "id": "resolve-backend-adapter",
+      "owner": "backend-adapter",
+      "requiredArtifact": "docs/render-graph/bootstrap-async-backend-plan-adapters.json",
+      "activationBlocker": "backend-adapter-required",
+      "artifactPresent": true
+    },
+    {
+      "id": "apply-measured-defaults",
+      "owner": "scheduler",
+      "requiredArtifact": "docs/render-graph/bootstrap-async-measured-defaults.json",
+      "activationBlocker": "measured-defaults-required",
+      "artifactPresent": true
+    },
+    {
+      "id": "verify-device-truth-table",
+      "owner": "qa",
+      "requiredArtifact": "docs/render-graph/bootstrap-async-device-truth-table.json",
+      "activationBlocker": "truth-table-required",
+      "artifactPresent": true
+    },
+    {
+      "id": "run-activation-preflight",
+      "owner": "qa",
+      "requiredArtifact": "docs/render-graph/bootstrap-async-scheduler-activation-preflight.json",
+      "activationBlocker": "activation-preflight-required",
+      "artifactPresent": true
+    }
+  ],
+  "backendRows": [
+    {
+      "backend": "dx12",
+      "queueModel": "direct-queue-submit-with-compute-candidate-fallback",
+      "requiredFallbackQueue": "graphics",
+      "adapterExecutionQueue": "graphics",
+      "preflightExecutionQueue": "graphics",
+      "asyncExecutionQueue": "compute",
+      "readinessStatus": "blocked_for_async_enablement",
+      "runtimeActivationAllowed": false,
+      "asyncDefaultAllowed": false,
+      "decision": "denied"
+    },
+    {
+      "backend": "vulkan",
+      "queueModel": "graphics-submit-with-compute-candidate-fallback",
+      "requiredFallbackQueue": "graphics",
+      "adapterExecutionQueue": "graphics",
+      "preflightExecutionQueue": "graphics",
+      "asyncExecutionQueue": "compute",
+      "readinessStatus": "blocked_for_async_enablement",
+      "runtimeActivationAllowed": false,
+      "asyncDefaultAllowed": false,
+      "decision": "denied"
+    },
+    {
+      "backend": "webgpu",
+      "queueModel": "single-queue-ordered-fallback",
+      "requiredFallbackQueue": "graphics",
+      "adapterExecutionQueue": "graphics",
+      "preflightExecutionQueue": "graphics",
+      "asyncExecutionQueue": "compute",
+      "readinessStatus": "blocked_for_async_enablement",
+      "runtimeActivationAllowed": false,
+      "asyncDefaultAllowed": false,
+      "decision": "denied"
+    }
+  ],
+  "asyncCandidates": [
+    {
+      "pass": "stats-prepare",
+      "requestedQueue": "compute",
+      "fallbackQueue": "graphics",
+      "acceptanceGates": [
+        "async-eligibility-declared",
+        "single-queue-fallback"
+      ],
+      "requiredGatesCovered": {
+        "async-eligibility-declared": true,
+        "single-queue-fallback": true
+      }
+    }
+  ]
+}

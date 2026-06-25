@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Screenshot Smoke Preflight Request Instance Contract Source",
+  "type": "object",
+  "required": ["$schema", "id", "roadmap", "policy", "requestRows"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "roadmap": {"type": "object"},
+    "policy": {"type": "object"},
+    "requestRows": {"type": "array", "minItems": 1}
+  },
+  "additionalProperties": false
+}

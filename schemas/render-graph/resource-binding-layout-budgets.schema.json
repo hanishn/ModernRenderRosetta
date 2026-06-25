@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resource Binding Layout Budgets",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "sourceBudgets",
+    "sourceFoundation",
+    "policy",
+    "backendBudgets",
+    "layoutBudgetRows",
+    "counts",
+    "validationGates"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceBudgets": {"type": "string", "minLength": 1},
+    "sourceFoundation": {"type": "string", "minLength": 1},
+    "policy": {"type": "object"},
+    "backendBudgets": {"type": "array", "minItems": 3},
+    "layoutBudgetRows": {"type": "array", "minItems": 1},
+    "counts": {
+      "type": "object",
+      "required": ["backends", "limitClasses", "layoutBudgetRows", "overBudgetRows", "runtimeReadyBackends"],
+      "properties": {
+        "backends": {"type": "integer", "minimum": 3},
+        "limitClasses": {"type": "integer", "minimum": 1},
+        "layoutBudgetRows": {"type": "integer", "minimum": 1},
+        "overBudgetRows": {"type": "integer", "minimum": 0},
+        "runtimeReadyBackends": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "validationGates": {"type": "array", "minItems": 1}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Async Measurement Ingestion Artifact Manifest",
+  "type": "object",
+  "required": [
+    "$schema",
+    "graph",
+    "mode",
+    "authority",
+    "artifactKind",
+    "generatedBy",
+    "sourceContract",
+    "sourceGeneratedContract",
+    "sourceTruthTable",
+    "sourceTruthTableSha256",
+    "artifacts",
+    "artifactCount",
+    "allArtifactsShareSourceTruthTable",
+    "truthTableMutationAllowed",
+    "writeDecision"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "graph": {"type": "string", "minLength": 1},
+    "mode": {"enum": ["dry-run"]},
+    "authority": {"enum": ["non-authoritative-manifest"]},
+    "artifactKind": {"enum": ["async-measurement-ingestion-artifact-manifest"]},
+    "generatedBy": {"type": "string", "minLength": 1},
+    "sourceContract": {"type": "string", "minLength": 1},
+    "sourceGeneratedContract": {"type": "string", "minLength": 1},
+    "sourceTruthTable": {"type": "string", "minLength": 1},
+    "sourceTruthTableSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "artifacts": {
+      "type": "array",
+      "minItems": 2,
+      "items": {"$ref": "#/$defs/artifact"}
+    },
+    "artifactCount": {"type": "integer", "minimum": 2},
+    "allArtifactsShareSourceTruthTable": {"type": "boolean"},
+    "truthTableMutationAllowed": {"type": "boolean"},
+    "writeDecision": {"enum": ["denied"]}
+  },
+  "$defs": {
+    "artifact": {
+      "type": "object",
+      "required": [
+        "kind",
+        "path",
+        "sha256",
+        "schema",
+        "sourceTruthTable",
+        "sourceTruthTableSha256",
+        "authority",
+        "writeDecision"
+      ],
+      "properties": {
+        "kind": {"enum": ["ingestion-report", "truth-table-patch-preview"]},
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "schema": {"type": "string", "minLength": 1},
+        "sourceTruthTable": {"type": "string", "minLength": 1},
+        "sourceTruthTableSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "authority": {"enum": ["non-authoritative-report", "non-authoritative-preview"]},
+        "writeDecision": {"enum": ["denied"]}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,2977 @@
+{
+  "$schema": "../schemas/runtime-tuning.schema.json",
+  "scenes": [
+    "triangle",
+    "quad",
+    "textured-quad",
+    "textured-cube",
+    "textured-cubes"
+  ],
+  "renderModes": [
+    "lit",
+    "albedo",
+    "normal",
+    "uv"
+  ],
+  "viewPresets": [
+    {
+      "name": "front",
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "name": "right",
+      "yaw": 1.5707963267948966,
+      "pitch": 0.0
+    },
+    {
+      "name": "top",
+      "yaw": 0.0,
+      "pitch": -1.1
+    },
+    {
+      "name": "isometric",
+      "yaw": -0.65,
+      "pitch": -0.45
+    },
+    {
+      "name": "custom",
+      "yaw": 0.0,
+      "pitch": 0.0
+    }
+  ],
+  "appDefaults": {
+    "scene": "triangle",
+    "viewPreset": "front",
+    "frames": 1,
+    "width": 640,
+    "height": 480,
+    "holdSeconds": 0
+  },
+  "gpuDefaults": {
+    "frames": 3,
+    "width": 960,
+    "height": 640
+  },
+  "lightingDefaults": {
+    "direction": [
+      0.45,
+      0.72,
+      0.53
+    ],
+    "ambient": 0.34,
+    "diffuse": 0.76
+  },
+  "clearColor": [
+    0.02,
+    0.03,
+    0.04
+  ],
+  "materialDefaults": {
+    "tint": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "textureMix": 1.0,
+    "emissive": 0.0
+  },
+  "materialPresets": [
+    {
+      "name": "default-white",
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "textureMix": 1.0,
+      "emissive": 0.0,
+      "textureSetIndex": 0
+    },
+    {
+      "name": "warm-copper",
+      "tint": [
+        1.18,
+        0.78,
+        0.52
+      ],
+      "textureMix": 1.0,
+      "emissive": 0.03,
+      "textureSetIndex": 1
+    },
+    {
+      "name": "cool-cyan",
+      "tint": [
+        0.52,
+        0.92,
+        1.18
+      ],
+      "textureMix": 1.0,
+      "emissive": 0.06,
+      "textureSetIndex": 2
+    },
+    {
+      "name": "golden",
+      "tint": [
+        1.05,
+        0.92,
+        0.42
+      ],
+      "textureMix": 1.0,
+      "emissive": 0.1,
+      "textureSetIndex": 3
+    }
+  ],
+  "textureAtlas": {
+    "columns": 2,
+    "rows": 2,
+    "tileSize": 64
+  },
+  "sceneGeometry": [
+    {
+      "name": "triangle",
+      "rotates": false,
+      "vertices": [
+        {
+          "position": [
+            0.0,
+            -0.62,
+            0.0
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "color": [
+            0.1,
+            0.9,
+            0.7
+          ],
+          "uv": [
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            0.62,
+            0.52,
+            0.0
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "color": [
+            0.95,
+            0.78,
+            0.22
+          ],
+          "uv": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "position": [
+            -0.62,
+            0.52,
+            0.0
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "color": [
+            0.35,
+            0.55,
+            1.0
+          ],
+          "uv": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "indices": [
+        0,
+        1,
+        2
+      ],
+      "instances": []
+    },
+    {
+      "name": "quad",
+      "rotates": true,
+      "vertices": [
+        {
+          "position": [
+            -0.48,
+            -0.48,
+            0.0
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "color": [
+            0.12,
+            0.95,
+            0.72
+          ],
+          "uv": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            0.48,
+            -0.48,
+            0.0
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "color": [
+            0.98,
+            0.8,
+            0.2
+          ],
+          "uv": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            0.48,
+            0.48,
+            0.0
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "color": [
+            0.35,
+            0.58,
+            1.0
+          ],
+          "uv": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "position": [
+            -0.48,
+            0.48,
+            0.0
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "color": [
+            0.95,
+            0.25,
+            0.55
+          ],
+          "uv": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "indices": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        0
+      ],
+      "instances": []
+    },
+    {
+      "name": "textured-quad",
+      "rotates": true,
+      "vertices": [
+        {
+          "position": [
+            -0.56,
+            -0.56,
+            0.0
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "uv": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            0.56,
+            -0.56,
+            0.0
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "uv": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            0.56,
+            0.56,
+            0.0
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "uv": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "position": [
+            -0.56,
+            0.56,
+            0.0
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "uv": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "indices": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        0
+      ],
+      "instances": []
+    },
+    {
+      "name": "textured-cube",
+      "rotates": true,
+      "vertices": [
+        {
+          "position": [
+            -0.68,
+            -0.68,
+            0.68
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "uv": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            0.68,
+            -0.68,
+            0.68
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "uv": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            0.68,
+            0.68,
+            0.68
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "uv": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "position": [
+            -0.68,
+            0.68,
+            0.68
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "color": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "uv": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "position": [
+            0.68,
+            -0.68,
+            -0.68
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "color": [
+            0.95,
+            0.95,
+            1.0
+          ],
+          "uv": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            -0.68,
+            -0.68,
+            -0.68
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "color": [
+            0.95,
+            0.95,
+            1.0
+          ],
+          "uv": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            -0.68,
+            0.68,
+            -0.68
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "color": [
+            0.95,
+            0.95,
+            1.0
+          ],
+          "uv": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "position": [
+            0.68,
+            0.68,
+            -0.68
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "color": [
+            0.95,
+            0.95,
+            1.0
+          ],
+          "uv": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "position": [
+            -0.68,
+            -0.68,
+            -0.68
+          ],
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "color": [
+            1.0,
+            0.94,
+            0.94
+          ],
+          "uv": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            -0.68,
+            -0.68,
+            0.68
+          ],
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "color": [
+            1.0,
+            0.94,
+            0.94
+          ],
+          "uv": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            -0.68,
+            0.68,
+            0.68
+          ],
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "color": [
+            1.0,
+            0.94,
+            0.94
+          ],
+          "uv": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "position": [
+            -0.68,
+            0.68,
+            -0.68
+          ],
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "color": [
+            1.0,
+            0.94,
+            0.94
+          ],
+          "uv": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "position": [
+            0.68,
+            -0.68,
+            0.68
+          ],
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "color": [
+            0.94,
+            1.0,
+            0.94
+          ],
+          "uv": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            0.68,
+            -0.68,
+            -0.68
+          ],
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "color": [
+            0.94,
+            1.0,
+            0.94
+          ],
+          "uv": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            0.68,
+            0.68,
+            -0.68
+          ],
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "color": [
+            0.94,
+            1.0,
+            0.94
+          ],
+          "uv": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "position": [
+            0.68,
+            0.68,
+            0.68
+          ],
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "color": [
+            0.94,
+            1.0,
+            0.94
+          ],
+          "uv": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "position": [
+            -0.68,
+            0.68,
+            0.68
+          ],
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "color": [
+            1.0,
+            1.0,
+            0.9
+          ],
+          "uv": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            0.68,
+            0.68,
+            0.68
+          ],
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "color": [
+            1.0,
+            1.0,
+            0.9
+          ],
+          "uv": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            0.68,
+            0.68,
+            -0.68
+          ],
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "color": [
+            1.0,
+            1.0,
+            0.9
+          ],
+          "uv": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "position": [
+            -0.68,
+            0.68,
+            -0.68
+          ],
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "color": [
+            1.0,
+            1.0,
+            0.9
+          ],
+          "uv": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "position": [
+            -0.68,
+            -0.68,
+            -0.68
+          ],
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "color": [
+            0.9,
+            1.0,
+            1.0
+          ],
+          "uv": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            0.68,
+            -0.68,
+            -0.68
+          ],
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "color": [
+            0.9,
+            1.0,
+            1.0
+          ],
+          "uv": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            0.68,
+            -0.68,
+            0.68
+          ],
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "color": [
+            0.9,
+            1.0,
+            1.0
+          ],
+          "uv": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "position": [
+            -0.68,
+            -0.68,
+            0.68
+          ],
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "color": [
+            0.9,
+            1.0,
+            1.0
+          ],
+          "uv": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "indices": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        0,
+        4,
+        5,
+        6,
+        6,
+        7,
+        4,
+        8,
+        9,
+        10,
+        10,
+        11,
+        8,
+        12,
+        13,
+        14,
+        14,
+        15,
+        12,
+        16,
+        17,
+        18,
+        18,
+        19,
+        16,
+        20,
+        21,
+        22,
+        22,
+        23,
+        20
+      ],
+      "instances": []
+    },
+    {
+      "name": "textured-cubes",
+      "baseGeometry": "textured-cube",
+      "rotates": true,
+      "instances": [
+        {
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": 0.82,
+          "spinOffset": 0.0,
+          "materialId": 0
+        },
+        {
+          "offset": [
+            -1.25,
+            -0.4,
+            0.28
+          ],
+          "scale": 0.48,
+          "spinOffset": 0.9,
+          "materialId": 1
+        },
+        {
+          "offset": [
+            1.18,
+            0.34,
+            -0.22
+          ],
+          "scale": 0.54,
+          "spinOffset": 1.7,
+          "materialId": 2
+        },
+        {
+          "offset": [
+            -0.48,
+            0.86,
+            -0.38
+          ],
+          "scale": 0.38,
+          "spinOffset": 2.4,
+          "materialId": 3
+        },
+        {
+          "offset": [
+            0.58,
+            -0.92,
+            0.46
+          ],
+          "scale": 0.42,
+          "spinOffset": 3.1,
+          "materialId": 1
+        }
+      ]
+    }
+  ],
+  "camera": {
+    "defaultDistance": 2.55,
+    "defaultFovDegrees": 44.0,
+    "defaultYawRadians": 0.0,
+    "defaultPitchRadians": 0.0,
+    "distanceMin": 1.25,
+    "distanceMax": 7.5,
+    "distanceStep": 0.15,
+    "fovMinDegrees": 22.0,
+    "fovMaxDegrees": 85.0,
+    "fovStepDegrees": 2.0,
+    "orbitStepRadians": 0.08,
+    "yawMinRadians": -6.283185307179586,
+    "yawMaxRadians": 6.283185307179586,
+    "pitchMinRadians": -1.1,
+    "pitchMaxRadians": 1.1
+  },
+  "animation": {
+    "defaultTimeSeconds": 0.0,
+    "defaultSpeed": 1.0,
+    "speedMin": 0.0,
+    "speedMax": 8.0,
+    "visibleFrameClampSeconds": 0.1,
+    "pausedStepSeconds": 0.016666666666666666,
+    "rotationRadiansPerSecond": 1.6,
+    "headlessBaseAngleRadians": 0.35,
+    "headlessFrameStepSeconds": 0.2,
+    "headlessFrameAngleStepRadians": 0.32
+  },
+  "limits": {
+    "clearColorMin": 0.0,
+    "clearColorMax": 1.0,
+    "materialTintMin": 0.0,
+    "materialTintMax": 2.0,
+    "materialTextureMixMin": 0.0,
+    "materialTextureMixMax": 1.0,
+    "materialEmissiveMin": 0.0,
+    "materialEmissiveMax": 2.0,
+    "lightMin": 0.0,
+    "lightMax": 2.0,
+    "lightStep": 0.05
+  },
+  "inputBindings": [
+    {
+      "category": "render",
+      "action": "render-lit",
+      "key": "1",
+      "aliases": [],
+      "win32Key": "char:1",
+      "renderMode": "lit",
+      "label": "lit"
+    },
+    {
+      "category": "render",
+      "action": "render-albedo",
+      "key": "2",
+      "aliases": [],
+      "win32Key": "char:2",
+      "renderMode": "albedo",
+      "label": "albedo"
+    },
+    {
+      "category": "render",
+      "action": "render-normal",
+      "key": "3",
+      "aliases": [],
+      "win32Key": "char:3",
+      "renderMode": "normal",
+      "label": "normal"
+    },
+    {
+      "category": "render",
+      "action": "render-uv",
+      "key": "4",
+      "aliases": [],
+      "win32Key": "char:4",
+      "renderMode": "uv",
+      "label": "uv"
+    },
+    {
+      "category": "camera",
+      "action": "view-front",
+      "key": "F1",
+      "aliases": [
+        "f1"
+      ],
+      "win32Key": "VK_F1",
+      "viewPreset": "front",
+      "label": "front view"
+    },
+    {
+      "category": "camera",
+      "action": "view-right",
+      "key": "F2",
+      "aliases": [
+        "f2"
+      ],
+      "win32Key": "VK_F2",
+      "viewPreset": "right",
+      "label": "right view"
+    },
+    {
+      "category": "camera",
+      "action": "view-top",
+      "key": "F3",
+      "aliases": [
+        "f3"
+      ],
+      "win32Key": "VK_F3",
+      "viewPreset": "top",
+      "label": "top view"
+    },
+    {
+      "category": "camera",
+      "action": "view-isometric",
+      "key": "F4",
+      "aliases": [
+        "f4"
+      ],
+      "win32Key": "VK_F4",
+      "viewPreset": "isometric",
+      "label": "isometric view"
+    },
+    {
+      "category": "camera",
+      "action": "orbit-left",
+      "key": "Left",
+      "aliases": [
+        "left"
+      ],
+      "win32Key": "VK_LEFT",
+      "label": "orbit left"
+    },
+    {
+      "category": "camera",
+      "action": "orbit-right",
+      "key": "Right",
+      "aliases": [
+        "right"
+      ],
+      "win32Key": "VK_RIGHT",
+      "label": "orbit right"
+    },
+    {
+      "category": "camera",
+      "action": "orbit-up",
+      "key": "Up",
+      "aliases": [
+        "up"
+      ],
+      "win32Key": "VK_UP",
+      "label": "orbit up"
+    },
+    {
+      "category": "camera",
+      "action": "orbit-down",
+      "key": "Down",
+      "aliases": [
+        "down"
+      ],
+      "win32Key": "VK_DOWN",
+      "label": "orbit down"
+    },
+    {
+      "category": "camera",
+      "action": "zoom-in",
+      "key": "+",
+      "aliases": [
+        "Plus",
+        "plus"
+      ],
+      "win32Key": "VK_OEM_PLUS",
+      "alternateWin32Keys": [
+        "VK_ADD"
+      ],
+      "label": "zoom in"
+    },
+    {
+      "category": "camera",
+      "action": "zoom-out",
+      "key": "-",
+      "aliases": [
+        "Minus",
+        "minus"
+      ],
+      "win32Key": "VK_OEM_MINUS",
+      "alternateWin32Keys": [
+        "VK_SUBTRACT"
+      ],
+      "label": "zoom out"
+    },
+    {
+      "category": "camera",
+      "action": "fov-wider",
+      "key": "[",
+      "aliases": [
+        "BracketLeft",
+        "bracketleft"
+      ],
+      "win32Key": "VK_OEM_4",
+      "label": "wider FOV"
+    },
+    {
+      "category": "camera",
+      "action": "fov-narrower",
+      "key": "]",
+      "aliases": [
+        "BracketRight",
+        "bracketright"
+      ],
+      "win32Key": "VK_OEM_6",
+      "label": "narrower FOV"
+    },
+    {
+      "category": "camera",
+      "action": "reset",
+      "key": "R",
+      "aliases": [
+        "r"
+      ],
+      "win32Key": "char:R",
+      "label": "reset camera"
+    },
+    {
+      "category": "light",
+      "action": "light-y-plus",
+      "key": "I",
+      "aliases": [
+        "i"
+      ],
+      "win32Key": "char:I",
+      "label": "light +Y"
+    },
+    {
+      "category": "light",
+      "action": "light-y-minus",
+      "key": "K",
+      "aliases": [
+        "k"
+      ],
+      "win32Key": "char:K",
+      "label": "light -Y"
+    },
+    {
+      "category": "light",
+      "action": "light-x-minus",
+      "key": "J",
+      "aliases": [
+        "j"
+      ],
+      "win32Key": "char:J",
+      "label": "light -X"
+    },
+    {
+      "category": "light",
+      "action": "light-x-plus",
+      "key": "L",
+      "aliases": [
+        "l"
+      ],
+      "win32Key": "char:L",
+      "label": "light +X"
+    },
+    {
+      "category": "light",
+      "action": "light-z-plus",
+      "key": "U",
+      "aliases": [
+        "u"
+      ],
+      "win32Key": "char:U",
+      "label": "light +Z"
+    },
+    {
+      "category": "light",
+      "action": "light-z-minus",
+      "key": "O",
+      "aliases": [
+        "o"
+      ],
+      "win32Key": "char:O",
+      "label": "light -Z"
+    },
+    {
+      "category": "light",
+      "action": "ambient-down",
+      "key": "7",
+      "aliases": [],
+      "win32Key": "char:7",
+      "label": "ambient down"
+    },
+    {
+      "category": "light",
+      "action": "ambient-up",
+      "key": "8",
+      "aliases": [],
+      "win32Key": "char:8",
+      "label": "ambient up"
+    },
+    {
+      "category": "light",
+      "action": "diffuse-down",
+      "key": "9",
+      "aliases": [],
+      "win32Key": "char:9",
+      "label": "diffuse down"
+    },
+    {
+      "category": "light",
+      "action": "diffuse-up",
+      "key": "0",
+      "aliases": [],
+      "win32Key": "char:0",
+      "label": "diffuse up"
+    },
+    {
+      "category": "animation",
+      "action": "pause-toggle",
+      "key": "Space",
+      "aliases": [
+        "space"
+      ],
+      "win32Key": "VK_SPACE",
+      "label": "pause/resume"
+    },
+    {
+      "category": "animation",
+      "action": "step",
+      "key": "N",
+      "aliases": [
+        "n"
+      ],
+      "win32Key": "char:N",
+      "label": "step while paused"
+    },
+    {
+      "category": "capture",
+      "action": "screenshot",
+      "key": "P",
+      "aliases": [
+        "p"
+      ],
+      "win32Key": "char:P",
+      "label": "screenshot"
+    },
+    {
+      "category": "window",
+      "action": "close",
+      "key": "Escape",
+      "aliases": [
+        "escape",
+        "esc"
+      ],
+      "win32Key": "VK_ESCAPE",
+      "label": "close window"
+    }
+  ],
+  "commandLineUsage": [
+    "usage: vulkan_sample [--scene {scenes}]",
+    "[--frames N] [--width N] [--height N]",
+    "[--validate] [--gpu|--headless-gpu] [--isolate-input]",
+    "[--shader-dir PATH] [--log-file PATH]",
+    "[--log-include CATEGORY[,CATEGORY...]] [--log-exclude CATEGORY[,CATEGORY...]]",
+    "[--log-min-severity trace|debug|info|warn|error|fatal]",
+    "[--screenshot PATH] [--frame-dump-dir PATH]",
+    "[--light-dir x,y,z] [--light-ambient N] [--light-diffuse N]",
+    "[--clear-color r,g,b]",
+    "[--material-tint r,g,b] [--material-texture-mix N] [--material-emissive N]",
+    "[--render-mode {renderModes}] [--view {viewPresets}]",
+    "[--camera-distance N] [--camera-fov N] [--camera-yaw RADIANS] [--camera-pitch RADIANS]",
+    "[--animation-time SECONDS] [--animation-speed N]",
+    "[--stats-hud] [--stats-hud-profile {statsHudProfiles}]",
+    "[--scripted-input FRAME:KEY] [--scripted-resize FRAME:WIDTHxHEIGHT]"
+  ],
+  "commandLineOptions": [
+    {
+      "name": "--animation-speed",
+      "surfaces": [
+        "app",
+        "verifier",
+        "scenario"
+      ],
+      "description": "Animation speed multiplier."
+    },
+    {
+      "name": "--animation-time",
+      "surfaces": [
+        "app",
+        "verifier",
+        "scenario"
+      ],
+      "description": "Initial animation time in seconds."
+    },
+    {
+      "name": "--app-arg",
+      "surfaces": [
+        "verifier",
+        "scenario"
+      ],
+      "description": "Forward one argument to the app under verification."
+    },
+    {
+      "name": "--baseline",
+      "surfaces": [
+        "verifier",
+        "scenario"
+      ],
+      "description": "Visual baseline image path."
+    },
+    {
+      "name": "--baseline-max-changed-byte-ratio",
+      "surfaces": [
+        "verifier",
+        "scenario"
+      ],
+      "description": "Allowed changed-byte ratio for visual baselines."
+    },
+    {
+      "name": "--baseline-max-mean-byte-delta",
+      "surfaces": [
+        "verifier",
+        "scenario"
+      ],
+      "description": "Allowed mean byte delta for visual baselines."
+    },
+    {
+      "name": "--build",
+      "surfaces": [
+        "scenario"
+      ],
+      "description": "External CMake build flag forwarded by scenario tooling."
+    },
+    {
+      "name": "--camera-distance",
+      "surfaces": [
+        "app",
+        "verifier",
+        "scenario"
+      ],
+      "description": "Initial camera distance."
+    },
+    {
+      "name": "--camera-fov",
+      "surfaces": [
+        "app",
+        "verifier",
+        "scenario"
+      ],
+      "description": "Initial camera field of view in degrees."
+    },
+    {
+      "name": "--camera-pitch",
+      "surfaces": [
+        "app",
+        "verifier",
+        "scenario"
+      ],
+      "description": "Initial custom camera pitch in radians."
+    },
+    {
+      "name": "--camera-yaw",
+      "surfaces": [
+        "app",
+        "verifier",
+        "scenario"
+      ],
+      "description": "Initial custom camera yaw in radians."
+    },
+    {
+      "name": "--clear-color",
+      "surfaces": [
+        "app",
+        "verifier",
+        "scenario"
+      ],
+      "description": "Render pass clear color."
+    },
+    {
+      "name": "--cwd",
+      "surfaces": [
+        "verifier"
+      ],
+      "description": "Verifier subprocess working directory."
+    },
+    {
+      "name": "--exe",
+      "surfaces": [
+        "verifier",
+        "scenario"
+      ],
+      "description": "Executable path under verification."
+    },
+    {
+      "name": "--expect-screenshot-render-mode",
+      "surfaces": [
+        "verifier",
+        "scenario"
+      ],
+      "description": "Expected screenshot render mode metadata."
+    },
+    {
+      "name": "--expect-screenshot-view",
+      "surfaces": [
+        "verifier",
+        "scenario"
+      ],
+      "description": "Expected screenshot view metadata."
+    },
+    {
+      "name": "--frame-dump-dir",
+      "surfaces": [
+        "app",
+        "verifier"
+      ],
+      "description": "Directory for per-frame screenshots."
+    },
+    {
+      "name": "--frames",
+      "surfaces": [
+        "app",
+        "verifier",
+        "scenario"
+      ],
+      "description": "Frame count."
+    },
+    {
+      "name": "--gpu",
+      "surfaces": [
+        "app",
+        "verifier",
+        "scenario"
+      ],
+      "description": "Run visible GPU path."
+    },
+    {
+      "name": "--headless-gpu",
+      "surfaces": [
+        "app",
+        "verifier",
+        "scenario"
+      ],
+      "description": "Run offscreen GPU path."
+    },
+    {
+      "name": "--height",
+      "surfaces": [
+        "app",
+        "verifier",
+        "scenario"
+      ],
+      "description": "Framebuffer/window height."
+    },
+    {
+      "name": "--help",
+      "surfaces": [
+        "app"
+      ],
+      "description": "Show app usage text."
+    },
+    {
+      "name": "--hold-seconds",
+      "surfaces": [
+        "app",
+        "verifier",
+        "scenario"
+      ],
+      "description": "Visible window hold duration."
+    },
+    {
+      "name": "--isolate-input",
+      "surfaces": [
+        "app",
+        "scenario"
+      ],
+      "description": "Ignore real keyboard input during deterministic scripted scenarios."
+    },
+    {
+      "name": "--light-ambient",
+      "surfaces": [
+        "app",
+        "verifier",
+        "scenario"
+      ],
+      "description": "Ambient light amount."
+    },
+    {
+      "name": "--light-diffuse",
+      "surfaces": [
+        "app",
+        "verifier",
+        "scenario"
+      ],
+      "description": "Diffuse light amount."
+    },
+    {
+      "name": "--light-dir",
+      "surfaces": [
+        "app",
+        "verifier",
+        "scenario"
+      ],
+      "description": "Directional light vector."
+    },
+    {
+      "name": "--log-exclude",
+      "surfaces": [
+        "app",
+        "scenario"
+      ],
+      "description": "Log category exclude filter."
+    },
+    {
+      "name": "--log-file",
+      "surfaces": [
+        "app",
+        "verifier"
+      ],
+      "description": "App JSONL log path."
+    },
+    {
+      "name": "--log-include",
+      "surfaces": [
+        "app",
+        "scenario"
+      ],
+      "description": "Log category include filter."
+    },
+    {
+      "name": "--log-min-severity",
+      "surfaces": [
+        "app",
+        "scenario"
+      ],
+      "description": "Minimum log severity."
+    },
+    {
+      "name": "--material-emissive",
+      "surfaces": [
+        "app",
+        "verifier",
+        "scenario"
+      ],
+      "description": "Material emissive factor."
+    },
+    {
+      "name": "--material-texture-mix",
+      "surfaces": [
+        "app",
+        "verifier",
+        "scenario"
+      ],
+      "description": "Material texture blend factor."
+    },
+    {
+      "name": "--material-tint",
+      "surfaces": [
+        "app",
+        "verifier",
+        "scenario"
+      ],
+      "description": "Material tint RGB."
+    },
+    {
+      "name": "--no-build",
+      "surfaces": [
+        "scenario"
+      ],
+      "description": "Skip scenario build step."
+    },
+    {
+      "name": "--out",
+      "surfaces": [
+        "verifier"
+      ],
+      "description": "Verifier output directory."
+    },
+    {
+      "name": "--out-root",
+      "surfaces": [
+        "scenario"
+      ],
+      "description": "Scenario output root."
+    },
+    {
+      "name": "--preset",
+      "surfaces": [
+        "scenario"
+      ],
+      "description": "CMake preset."
+    },
+    {
+      "name": "--render-mode",
+      "surfaces": [
+        "app",
+        "verifier",
+        "scenario"
+      ],
+      "description": "Shader render mode."
+    },
+    {
+      "name": "--require-frame-diff",
+      "surfaces": [
+        "verifier",
+        "scenario"
+      ],
+      "description": "Require animation frame difference evidence."
+    },
+    {
+      "name": "--require-screenshot",
+      "surfaces": [
+        "verifier",
+        "scenario"
+      ],
+      "description": "Require screenshot output."
+    },
+    {
+      "name": "--scene",
+      "surfaces": [
+        "app",
+        "verifier",
+        "scenario"
+      ],
+      "description": "Scene name."
+    },
+    {
+      "name": "--screenshot",
+      "surfaces": [
+        "app",
+        "verifier"
+      ],
+      "description": "Screenshot output path."
+    },
+    {
+      "name": "--scripted-input",
+      "surfaces": [
+        "app",
+        "scenario"
+      ],
+      "description": "Deterministic scripted input event."
+    },
+    {
+      "name": "--scripted-resize",
+      "surfaces": [
+        "app",
+        "scenario"
+      ],
+      "description": "Deterministic scripted resize event."
+    },
+    {
+      "name": "--shader-dir",
+      "surfaces": [
+        "app"
+      ],
+      "description": "Shader directory override."
+    },
+    {
+      "name": "--show-window",
+      "surfaces": [
+        "app"
+      ],
+      "description": "Show CPU preview window."
+    },
+    {
+      "name": "--skip-log-marker-checks",
+      "surfaces": [
+        "verifier",
+        "scenario"
+      ],
+      "description": "Skip verifier log marker checks."
+    },
+    {
+      "name": "--stats-hud",
+      "surfaces": [
+        "app",
+        "verifier",
+        "scenario"
+      ],
+      "description": "Show the data-driven visible GPU stats HUD."
+    },
+    {
+      "name": "--stats-hud-profile",
+      "surfaces": [
+        "app",
+        "verifier",
+        "scenario"
+      ],
+      "description": "Stats HUD profile name."
+    },
+    {
+      "name": "--validate",
+      "surfaces": [
+        "app",
+        "verifier"
+      ],
+      "description": "Request Vulkan validation."
+    },
+    {
+      "name": "--view",
+      "surfaces": [
+        "app",
+        "verifier",
+        "scenario"
+      ],
+      "description": "Camera view preset."
+    },
+    {
+      "name": "--width",
+      "surfaces": [
+        "app",
+        "verifier",
+        "scenario"
+      ],
+      "description": "Framebuffer/window width."
+    }
+  ],
+  "scenarioRenderOptions": [
+    {
+      "key": "mode",
+      "type": "mode"
+    },
+    {
+      "key": "statsHud",
+      "type": "boolean",
+      "verifierOption": "--stats-hud"
+    },
+    {
+      "key": "statsHudProfile",
+      "type": "stats-hud-profile",
+      "verifierOption": "--stats-hud-profile"
+    },
+    {
+      "key": "scene",
+      "type": "scene",
+      "verifierOption": "--scene"
+    },
+    {
+      "key": "frames",
+      "type": "positive-int",
+      "verifierOption": "--frames"
+    },
+    {
+      "key": "width",
+      "type": "positive-int",
+      "verifierOption": "--width"
+    },
+    {
+      "key": "height",
+      "type": "positive-int",
+      "verifierOption": "--height"
+    },
+    {
+      "key": "holdSeconds",
+      "type": "non-negative-int",
+      "verifierOption": "--hold-seconds"
+    },
+    {
+      "key": "lightDir",
+      "type": "string-or-number",
+      "verifierOption": "--light-dir"
+    },
+    {
+      "key": "lightAmbient",
+      "type": "string-or-number",
+      "verifierOption": "--light-ambient"
+    },
+    {
+      "key": "lightDiffuse",
+      "type": "string-or-number",
+      "verifierOption": "--light-diffuse"
+    },
+    {
+      "key": "clearColor",
+      "type": "string-or-number",
+      "verifierOption": "--clear-color"
+    },
+    {
+      "key": "materialTint",
+      "type": "string-or-number",
+      "verifierOption": "--material-tint"
+    },
+    {
+      "key": "materialTextureMix",
+      "type": "string-or-number",
+      "verifierOption": "--material-texture-mix"
+    },
+    {
+      "key": "materialEmissive",
+      "type": "string-or-number",
+      "verifierOption": "--material-emissive"
+    },
+    {
+      "key": "renderMode",
+      "type": "shader-mode",
+      "verifierOption": "--render-mode"
+    },
+    {
+      "key": "view",
+      "type": "view",
+      "verifierOption": "--view"
+    },
+    {
+      "key": "expectScreenshotRenderMode",
+      "type": "shader-mode",
+      "verifierOption": "--expect-screenshot-render-mode"
+    },
+    {
+      "key": "expectScreenshotView",
+      "type": "view",
+      "verifierOption": "--expect-screenshot-view"
+    },
+    {
+      "key": "cameraDistance",
+      "type": "string-or-number",
+      "verifierOption": "--camera-distance"
+    },
+    {
+      "key": "cameraFov",
+      "type": "string-or-number",
+      "verifierOption": "--camera-fov"
+    },
+    {
+      "key": "cameraYaw",
+      "type": "string-or-number",
+      "verifierOption": "--camera-yaw"
+    },
+    {
+      "key": "cameraPitch",
+      "type": "string-or-number",
+      "verifierOption": "--camera-pitch"
+    },
+    {
+      "key": "animationTime",
+      "type": "string-or-number",
+      "verifierOption": "--animation-time"
+    },
+    {
+      "key": "animationSpeed",
+      "type": "string-or-number",
+      "verifierOption": "--animation-speed"
+    },
+    {
+      "key": "requireScreenshot",
+      "type": "boolean",
+      "verifierOption": "--require-screenshot"
+    },
+    {
+      "key": "requireFrameDiff",
+      "type": "boolean",
+      "verifierOption": "--require-frame-diff"
+    },
+    {
+      "key": "skipLogMarkerChecks",
+      "type": "boolean",
+      "verifierOption": "--skip-log-marker-checks"
+    },
+    {
+      "key": "baseline",
+      "type": "artifact-path",
+      "verifierOption": "--baseline"
+    },
+    {
+      "key": "baselineMaxChangedByteRatio",
+      "type": "number",
+      "verifierOption": "--baseline-max-changed-byte-ratio"
+    },
+    {
+      "key": "baselineMaxMeanByteDelta",
+      "type": "number",
+      "verifierOption": "--baseline-max-mean-byte-delta"
+    }
+  ],
+  "statsHud": {
+    "defaultEnabled": false,
+    "applicationName": "Vulkan Sample",
+    "interactiveTitlePrefix": "Vulkan Sample",
+    "interactiveTitleSeparator": " - ",
+    "fallbackSceneName": "scene",
+    "animationTitleLabel": "anim",
+    "animationPausedLabel": "paused",
+    "animationRunningLabel": "running",
+    "cameraDistanceTitleLabel": "cam d=",
+    "cameraFovTitleLabel": "fov=",
+    "cameraYawTitleLabel": "yaw=",
+    "cameraPitchTitleLabel": "pitch=",
+    "lightAmbientTitleLabel": "light a=",
+    "lightDiffuseTitleLabel": "d=",
+    "windowTitlePrefix": "Vulkan Sample - GPU",
+    "disabledTitle": "Vulkan Sample - GPU Triangle",
+    "separator": " | ",
+    "labelValueSeparator": " ",
+    "sampleIntervalFrames": 5,
+    "sampleWindowFrames": 60,
+    "defaultProfile": "full",
+    "profiles": [
+      {
+        "name": "compact",
+        "metrics": [
+          "fps",
+          "cpu-ms",
+          "gpu-ms"
+        ]
+      },
+      {
+        "name": "full",
+        "metrics": [
+          "fps",
+          "fps-avg",
+          "triangles",
+          "cpu-ms",
+          "cpu-avg-ms",
+          "gpu-ms",
+          "gpu-avg-ms",
+          "frame"
+        ]
+      },
+      {
+        "name": "diagnostic",
+        "metrics": [
+          "fps",
+          "fps-avg",
+          "fps-min",
+          "fps-max",
+          "triangles",
+          "cpu-ms",
+          "cpu-avg-ms",
+          "cpu-min-ms",
+          "cpu-max-ms",
+          "gpu-ms",
+          "gpu-avg-ms",
+          "gpu-min-ms",
+          "gpu-max-ms",
+          "frame"
+        ]
+      }
+    ],
+    "overlay": {
+      "x": 12,
+      "y": 12,
+      "width": 460,
+      "height": 26,
+      "fontScale": 2,
+      "paddingX": 4,
+      "paddingY": 4,
+      "textColor": [
+        222,
+        245,
+        255
+      ],
+      "backgroundColor": [
+        8,
+        18,
+        24
+      ]
+    },
+    "metrics": [
+      {
+        "id": "fps",
+        "label": "FPS",
+        "unit": "",
+        "precision": 1,
+        "source": "fps",
+        "aggregation": "instant"
+      },
+      {
+        "id": "fps-avg",
+        "label": "FPS Avg",
+        "unit": "",
+        "precision": 1,
+        "source": "fps",
+        "aggregation": "average"
+      },
+      {
+        "id": "fps-min",
+        "label": "FPS Min",
+        "unit": "",
+        "precision": 1,
+        "source": "fps",
+        "aggregation": "minimum"
+      },
+      {
+        "id": "fps-max",
+        "label": "FPS Max",
+        "unit": "",
+        "precision": 1,
+        "source": "fps",
+        "aggregation": "maximum"
+      },
+      {
+        "id": "triangles",
+        "label": "Tris",
+        "unit": "",
+        "precision": 0,
+        "source": "triangles",
+        "aggregation": "instant"
+      },
+      {
+        "id": "cpu-ms",
+        "label": "CPU",
+        "unit": "ms",
+        "precision": 2,
+        "source": "cpu-ms",
+        "aggregation": "instant"
+      },
+      {
+        "id": "cpu-avg-ms",
+        "label": "CPU Avg",
+        "unit": "ms",
+        "precision": 2,
+        "source": "cpu-ms",
+        "aggregation": "average"
+      },
+      {
+        "id": "cpu-min-ms",
+        "label": "CPU Min",
+        "unit": "ms",
+        "precision": 2,
+        "source": "cpu-ms",
+        "aggregation": "minimum"
+      },
+      {
+        "id": "cpu-max-ms",
+        "label": "CPU Max",
+        "unit": "ms",
+        "precision": 2,
+        "source": "cpu-ms",
+        "aggregation": "maximum"
+      },
+      {
+        "id": "gpu-ms",
+        "label": "GPU",
+        "unit": "ms",
+        "precision": 2,
+        "source": "gpu-ms",
+        "aggregation": "instant"
+      },
+      {
+        "id": "gpu-avg-ms",
+        "label": "GPU Avg",
+        "unit": "ms",
+        "precision": 2,
+        "source": "gpu-ms",
+        "aggregation": "average"
+      },
+      {
+        "id": "gpu-min-ms",
+        "label": "GPU Min",
+        "unit": "ms",
+        "precision": 2,
+        "source": "gpu-ms",
+        "aggregation": "minimum"
+      },
+      {
+        "id": "gpu-max-ms",
+        "label": "GPU Max",
+        "unit": "ms",
+        "precision": 2,
+        "source": "gpu-ms",
+        "aggregation": "maximum"
+      },
+      {
+        "id": "frame",
+        "label": "Frame",
+        "unit": "",
+        "precision": 0,
+        "source": "frame",
+        "aggregation": "instant"
+      }
+    ],
+    "glyphs": {
+      "width": 5,
+      "height": 7,
+      "advance": 6,
+      "fallback": "?",
+      "characters": [
+        {
+          "char": "A",
+          "rows": [
+            "01110",
+            "10001",
+            "10001",
+            "11111",
+            "10001",
+            "10001",
+            "10001"
+          ]
+        },
+        {
+          "char": "C",
+          "rows": [
+            "01111",
+            "10000",
+            "10000",
+            "10000",
+            "10000",
+            "10000",
+            "01111"
+          ]
+        },
+        {
+          "char": "E",
+          "rows": [
+            "11111",
+            "10000",
+            "10000",
+            "11110",
+            "10000",
+            "10000",
+            "11111"
+          ]
+        },
+        {
+          "char": "F",
+          "rows": [
+            "11111",
+            "10000",
+            "10000",
+            "11110",
+            "10000",
+            "10000",
+            "10000"
+          ]
+        },
+        {
+          "char": "G",
+          "rows": [
+            "01111",
+            "10000",
+            "10000",
+            "10011",
+            "10001",
+            "10001",
+            "01111"
+          ]
+        },
+        {
+          "char": "I",
+          "rows": [
+            "11111",
+            "00100",
+            "00100",
+            "00100",
+            "00100",
+            "00100",
+            "11111"
+          ]
+        },
+        {
+          "char": "L",
+          "rows": [
+            "10000",
+            "10000",
+            "10000",
+            "10000",
+            "10000",
+            "10000",
+            "11111"
+          ]
+        },
+        {
+          "char": "M",
+          "rows": [
+            "10001",
+            "11011",
+            "10101",
+            "10101",
+            "10001",
+            "10001",
+            "10001"
+          ]
+        },
+        {
+          "char": "N",
+          "rows": [
+            "10001",
+            "11001",
+            "10101",
+            "10011",
+            "10001",
+            "10001",
+            "10001"
+          ]
+        },
+        {
+          "char": "P",
+          "rows": [
+            "11110",
+            "10001",
+            "10001",
+            "11110",
+            "10000",
+            "10000",
+            "10000"
+          ]
+        },
+        {
+          "char": "R",
+          "rows": [
+            "11110",
+            "10001",
+            "10001",
+            "11110",
+            "10100",
+            "10010",
+            "10001"
+          ]
+        },
+        {
+          "char": "S",
+          "rows": [
+            "01111",
+            "10000",
+            "10000",
+            "01110",
+            "00001",
+            "00001",
+            "11110"
+          ]
+        },
+        {
+          "char": "T",
+          "rows": [
+            "11111",
+            "00100",
+            "00100",
+            "00100",
+            "00100",
+            "00100",
+            "00100"
+          ]
+        },
+        {
+          "char": "U",
+          "rows": [
+            "10001",
+            "10001",
+            "10001",
+            "10001",
+            "10001",
+            "10001",
+            "01110"
+          ]
+        },
+        {
+          "char": "V",
+          "rows": [
+            "10001",
+            "10001",
+            "10001",
+            "10001",
+            "01010",
+            "01010",
+            "00100"
+          ]
+        },
+        {
+          "char": "X",
+          "rows": [
+            "10001",
+            "10001",
+            "01010",
+            "00100",
+            "01010",
+            "10001",
+            "10001"
+          ]
+        },
+        {
+          "char": "0",
+          "rows": [
+            "01110",
+            "10001",
+            "10011",
+            "10101",
+            "11001",
+            "10001",
+            "01110"
+          ]
+        },
+        {
+          "char": "1",
+          "rows": [
+            "00100",
+            "01100",
+            "00100",
+            "00100",
+            "00100",
+            "00100",
+            "01110"
+          ]
+        },
+        {
+          "char": "2",
+          "rows": [
+            "01110",
+            "10001",
+            "00001",
+            "00010",
+            "00100",
+            "01000",
+            "11111"
+          ]
+        },
+        {
+          "char": "3",
+          "rows": [
+            "11110",
+            "00001",
+            "00001",
+            "01110",
+            "00001",
+            "00001",
+            "11110"
+          ]
+        },
+        {
+          "char": "4",
+          "rows": [
+            "00010",
+            "00110",
+            "01010",
+            "10010",
+            "11111",
+            "00010",
+            "00010"
+          ]
+        },
+        {
+          "char": "5",
+          "rows": [
+            "11111",
+            "10000",
+            "10000",
+            "11110",
+            "00001",
+            "00001",
+            "11110"
+          ]
+        },
+        {
+          "char": "6",
+          "rows": [
+            "01110",
+            "10000",
+            "10000",
+            "11110",
+            "10001",
+            "10001",
+            "01110"
+          ]
+        },
+        {
+          "char": "7",
+          "rows": [
+            "11111",
+            "00001",
+            "00010",
+            "00100",
+            "01000",
+            "01000",
+            "01000"
+          ]
+        },
+        {
+          "char": "8",
+          "rows": [
+            "01110",
+            "10001",
+            "10001",
+            "01110",
+            "10001",
+            "10001",
+            "01110"
+          ]
+        },
+        {
+          "char": "9",
+          "rows": [
+            "01110",
+            "10001",
+            "10001",
+            "01111",
+            "00001",
+            "00001",
+            "01110"
+          ]
+        },
+        {
+          "char": ".",
+          "rows": [
+            "00000",
+            "00000",
+            "00000",
+            "00000",
+            "00000",
+            "01100",
+            "01100"
+          ]
+        },
+        {
+          "char": "|",
+          "rows": [
+            "00100",
+            "00100",
+            "00100",
+            "00100",
+            "00100",
+            "00100",
+            "00100"
+          ]
+        },
+        {
+          "char": "-",
+          "rows": [
+            "00000",
+            "00000",
+            "00000",
+            "11111",
+            "00000",
+            "00000",
+            "00000"
+          ]
+        },
+        {
+          "char": " ",
+          "rows": [
+            "00000",
+            "00000",
+            "00000",
+            "00000",
+            "00000",
+            "00000",
+            "00000"
+          ]
+        },
+        {
+          "char": "?",
+          "rows": [
+            "11111",
+            "00001",
+            "00010",
+            "00100",
+            "00000",
+            "00100",
+            "00100"
+          ]
+        }
+      ]
+    }
+  },
+  "logCategories": {
+    "appLifecycle": "app.lifecycle",
+    "rendererDeviceAdapter": "renderer.device.adapter",
+    "rendererFrameMetrics": "renderer.frame.metrics",
+    "rendererStatsHud": "renderer.stats.hud",
+    "rendererRenderGraphContract": "renderer.render_graph.contract",
+    "rendererMaterialState": "renderer.material.state",
+    "rendererResourceLabel": "renderer.resource.label",
+    "rendererResourceLeak": "renderer.resource.leak",
+    "rendererResourceLifecycle": "renderer.resource.lifecycle",
+    "rendererResourceMemory": "renderer.resource.memory",
+    "rendererValidationMessage": "renderer.validation.message",
+    "rendererValidationStatus": "renderer.validation.status"
+  },
+  "resourceLabels": {
+    "sceneVertexBuffer": "scene-vertex-buffer",
+    "sceneIndexBuffer": "scene-index-buffer",
+    "cameraUniformBuffer": "camera-uniform-buffer",
+    "cameraUniformBufferFramePrefix": "camera-uniform-buffer-frame-",
+    "lightingUniformBuffer": "lighting-uniform-buffer",
+    "lightingUniformBufferFramePrefix": "lighting-uniform-buffer-frame-",
+    "instanceTransformBuffer": "instance-transform-buffer",
+    "instanceTransformBufferFramePrefix": "instance-transform-buffer-frame-",
+    "swapchainReadbackBuffer": "swapchain-readback-buffer",
+    "statsHudOverlayUploadBuffer": "stats-hud-overlay-upload-buffer",
+    "offscreenReadbackBuffer": "offscreen-readback-buffer",
+    "defaultGpuBuffer": "gpu-buffer",
+    "defaultReadbackBuffer": "readback-buffer",
+    "vmaAllocator": "vma-allocator",
+    "offscreenColorImage": "offscreen-color-image",
+    "depthImageResource": "depth-image",
+    "proceduralTextureImage": "procedural-texture-image",
+    "proceduralTextureStagingBuffer": "procedural-texture-staging-buffer"
+  },
+  "diagnosticMessages": {
+    "gpuStartupPath": "GPU: starting real Vulkan swapchain scene path",
+    "sceneGeometryPrefix": "GPU: scene geometry: ",
+    "statsHudOverlayCreated": "GPU stats HUD overlay: created",
+    "cameraControlsPrefix": "GPU camera controls: ",
+    "controlsCloseSuffix": ", Esc close",
+    "renderModeControlsPrefix": "GPU render mode controls: ",
+    "lightControlsPrefix": "GPU light controls: ",
+    "animationControlsPrefix": "GPU animation controls: ",
+    "captureControlsPrefix": "GPU capture controls: ",
+    "manualInputIsolated": "GPU input: manual keyboard input isolated for deterministic scenario playback",
+    "statsHudPrefix": "GPU stats HUD: ",
+    "statsHudEnabled": "enabled",
+    "statsHudDisabled": "disabled",
+    "cameraPresetInitialPrefix": "GPU camera preset: initial ",
+    "animationSpeedPrefix": "GPU animation: speed ",
+    "initialReason": "initial",
+    "deviceSelectedPrefix": "GPU device selected: ",
+    "validationStatusPrefix": "Vulkan validation status: ",
+    "validationMessagePrefix": "Vulkan validation: ",
+    "validationEnabled": "enabled",
+    "validationUnavailable": "unavailable",
+    "validationNotRequested": "not-requested",
+    "debugMessengerCreated": "GPU: debug messenger created",
+    "vmaAllocatorCreated": "GPU: VMA allocator created",
+    "vertexBufferCreated": "GPU: vertex buffer created",
+    "indexBufferCreated": "GPU: index buffer created",
+    "instanceTransformBufferCreated": "GPU: instance transform buffer created",
+    "cameraUniformBufferCreated": "GPU: camera uniform buffer created",
+    "lightingUniformBufferCreated": "GPU: lighting uniform buffer created",
+    "textureDescriptorSetCreated": "GPU: texture descriptor set created",
+    "depthImageCreated": "GPU: depth image created",
+    "initialGraphicsPipelineVariantCreated": "GPU: initial graphics pipeline variant created",
+    "graphicsPipelineCreated": "GPU: graphics pipeline created",
+    "readbackBufferCreated": "GPU: readback buffer created",
+    "offscreenImageCreatedPrefix": "GPU: offscreen image created ",
+    "headlessOffscreenShutdownComplete": "GPU: headless offscreen shutdown complete",
+    "materialPrefix": "GPU material: ",
+    "materialPresetPrefix": "GPU material preset ",
+    "materialPresetSeparator": ": ",
+    "materialSceneIdCountPrefix": "GPU material: scene material id count ",
+    "materialTextureSetPrefix": " textureSet=",
+    "materialAtlasTilePrefix": " atlasTile=",
+    "renderObjectsCountPrefix": "GPU render objects: count ",
+    "renderObjectsSourceInstancesPrefix": " sourceInstances ",
+    "renderObjectsMaterialIdCountPrefix": " materialIdCount ",
+    "frameResourceRingPrefix": "GPU frame resource ring: slots ",
+    "frameResourceCameraBuffersPrefix": " cameraBuffers=",
+    "frameResourceLightingBuffersPrefix": " lightingBuffers=",
+    "frameResourceInstanceBuffersPrefix": " instanceBuffers=",
+    "frameResourceDescriptorSetsPrefix": " descriptorSets=",
+    "lightingDirectionPrefix": "GPU: lighting direction ",
+    "lightingAmbientPrefix": " ambient ",
+    "lightingDiffusePrefix": " diffuse ",
+    "lightingModePrefix": " mode ",
+    "sceneUsesRotatingInstanceTransforms": "GPU: scene uses rotating instance transforms",
+    "sceneInstanceCountPrefix": "GPU: scene instance count ",
+    "animationInitialTimePrefix": "GPU animation: initial time ",
+    "screenshotRequestedCapturePrefix": "GPU screenshot: requested capture ",
+    "screenshotMetadataSidecarPrefix": "GPU screenshot: wrote metadata sidecar: ",
+    "screenshotHotkeyCapturePrefix": "GPU screenshot: wrote hotkey capture ",
+    "screenshotHotkeyCaptureSeparator": ": ",
+    "screenshotReadbackPrefix": "GPU: wrote readback screenshot: ",
+    "screenshotErrorDimensionsMustBePositive": "screenshot dimensions must be positive",
+    "screenshotErrorOutputOpenFailed": "failed to open screenshot output",
+    "screenshotOffscreenFrameDumpPrefix": "GPU: wrote offscreen frame dump ",
+    "screenshotOffscreenReadbackPrefix": "GPU: wrote offscreen readback screenshot: ",
+    "screenshotHotkeyReadbackDisabled": "GPU screenshot hotkey disabled: swapchain images do not support transfer source readback",
+    "screenshotWindowCaptureFilePrefix": "window_capture_",
+    "screenshotFrameDumpFilePrefix": "frame_",
+    "screenshotWindowHotkeyCaptureKind": "window-hotkey",
+    "screenshotWindowHotkeyRequestEvent": "requested",
+    "screenshotImageWrittenEvent": "image-written",
+    "screenshotMetadataWrittenEvent": "metadata-written",
+    "screenshotWindowHotkeyRequestKind": "window-hotkey-request",
+    "screenshotHeadlessFrameCaptureKind": "headless-frame",
+    "screenshotWindowFinalCaptureKind": "window-final",
+    "screenshotHeadlessFinalCaptureKind": "headless-final",
+    "windowTitleTokenSeparator": " ",
+    "inputBindingEntrySeparator": ", ",
+    "inputBindingKeyLabelSeparator": " ",
+    "dimensionSeparator": "x",
+    "statsHudUnavailableValue": "n/a",
+    "formatNameR8G8B8A8Unorm": "r8g8b8a8-unorm",
+    "formatNameOther": "other",
+    "resourceEventRegistered": "registered",
+    "resourceEventUnregisterUnknown": "unregister-unknown",
+    "resourceEventUnregistered": "unregistered",
+    "resourceTypeAllocator": "allocator",
+    "memoryReasonAllocatorCreated": "allocator-created",
+    "memoryReasonVisibleResourceReady": "visible-resource-ready",
+    "memoryReasonVisibleShutdown": "visible-shutdown",
+    "memoryReasonHeadlessResourceReady": "headless-resource-ready",
+    "memoryReasonHeadlessShutdown": "headless-shutdown",
+    "lifecycleGpuWindowShutdownState": "gpu-window-shutdown",
+    "descriptorEventModel": "model",
+    "descriptorEventLayoutCreated": "layout-created",
+    "descriptorEventPoolCreated": "pool-created",
+    "descriptorEventSetAllocated": "set-allocated",
+    "descriptorEventWritesUpdated": "writes-updated",
+    "pipelineEventSelected": "selected",
+    "swapchainCapabilitiesPrefix": "GPU swapchain capabilities: selected format=",
+    "swapchainCapabilitiesPresentModePrefix": " presentMode=",
+    "swapchainCapabilitiesImageCountPrefix": " imageCount=",
+    "swapchainCreatingResourcesPrefix": "GPU: creating swapchain resources ",
+    "swapchainCreated": "GPU: swapchain created",
+    "swapchainRecreateWhileMinimized": "GPU: swapchain recreate requested while minimized",
+    "swapchainRecreateAfterResize": "GPU: swapchain recreate requested after resize",
+    "swapchainOutOfDateDuringAcquire": "GPU: swapchain out of date during acquire",
+    "swapchainRecreateAfterPresent": "GPU: swapchain recreate requested after present",
+    "swapchainRecreatingResources": "GPU: recreating swapchain resources",
+    "presentedFramePrefix": "GPU: presented frame ",
+    "frameMetricsPrefix": "GPU frame metrics: frame ",
+    "renderedFramesTotalPrefix": "GPU: rendered frames total ",
+    "offscreenRenderSubmittedFramePrefix": "GPU: offscreen render submitted frame ",
+    "cameraStatePrefix": "GPU camera: ",
+    "cameraPresetPrefix": "GPU camera preset: ",
+    "renderModeStatePrefix": "GPU render mode: ",
+    "lightStatePrefix": "GPU light: ",
+    "animationStatePrefix": "GPU animation: ",
+    "animationPausedState": "paused",
+    "animationResumedState": "resumed",
+    "animationStepRequestedState": "step requested",
+    "animationStepIgnoredWhileRunningState": "step ignored while running",
+    "animationSteppedOneFrame": "GPU animation: stepped one frame",
+    "controlReasonChanged": "changed",
+    "controlReasonScripted": "scripted",
+    "scriptedInputScheduledPrefix": "GPU scripted input: scheduled ",
+    "scriptedResizeScheduledPrefix": "GPU scripted resize: scheduled ",
+    "scriptedEventCountSuffix": " events",
+    "scriptedInputFramePrefix": "GPU scripted input: frame ",
+    "scriptedInputKeySeparator": " key ",
+    "scriptedResizeFramePrefix": "GPU scripted resize: frame ",
+    "scriptedResizeSizeSeparator": " size ",
+    "windowCreated": "GPU window: WM_CREATE",
+    "windowMinimized": "GPU window: minimized",
+    "windowResizedPrefix": "GPU window: resized to ",
+    "windowDestroyed": "GPU window: WM_DESTROY",
+    "errorStatsHudOverlayCreateFailed": "failed to create stats HUD overlay",
+    "errorUnsupportedScriptedInputKeyPrefix": "unsupported scripted input key: ",
+    "errorInvalidScriptedInputExpectedFrameKey": "invalid scripted input; expected FRAME:KEY",
+    "errorInvalidScriptedInputFramePrefix": "invalid scripted input frame: ",
+    "errorInvalidScriptedResizeExpectedFrameSize": "invalid scripted resize; expected FRAME:WIDTHxHEIGHT",
+    "errorInvalidScriptedResizePrefix": "invalid scripted resize: ",
+    "errorGpuWindowCreateFailed": "failed to create GPU window",
+    "errorStatsHudBrushCreateFailed": "failed to create stats HUD brush",
+    "errorNoVulkanPhysicalDevices": "no Vulkan physical devices found",
+    "errorSwapchainTransferSourceReadbackUnsupported": "swapchain images do not support transfer source readback",
+    "errorSwapchainTransferDestinationHudUnsupported": "swapchain images do not support transfer destination HUD overlay",
+    "errorHeadlessGpuRequiresScreenshot": "--headless-gpu requires --screenshot",
+    "errorRenderPassColorAttachmentRoleInvalid": "render pass descriptor color attachment must use RenderAttachmentRole::Color",
+    "errorRenderPassColorAttachmentFormatUndefined": "render pass descriptor color attachment format is undefined",
+    "errorRenderPassDepthAttachmentRoleInvalid": "render pass descriptor depth attachment must use RenderAttachmentRole::Depth",
+    "errorRenderPassDepthAttachmentFormatUndefined": "render pass descriptor depth attachment format is undefined",
+    "errorUnsupportedFrameGraphPassKind": "unsupported frame graph pass kind",
+    "errorSceneFrameGraphPassColorAttachmentCount": "scene frame graph pass must have one color attachment",
+    "errorSceneFrameGraphPassWritesDepth": "scene frame graph pass must write depth",
+    "errorPipelineVariantCacheIndexOutOfRange": "pipeline variant cache index is out of range",
+    "errorPipelineVariantKeyFrameGraphMismatch": "pipeline variant key does not match frame graph pass",
+    "errorPipelineVariantKeyShaderInterfaceMismatch": "pipeline variant key shader interface version mismatch",
+    "errorPipelineVariantCacheKeyMismatch": "pipeline variant cache key mismatch",
+    "errorFileOpenPrefix": "failed to open ",
+    "errorOneTimeCommandRequiresFenceWaitBeforeCleanup": "one-time command submission requires fence wait before transient cleanup",
+    "errorOneTimeCommandNotInitialized": "one-time command submission is not initialized",
+    "errorVulkanLoaderNotFound": "vulkan-1.dll not found",
+    "errorVkGetInstanceProcAddrNotFound": "vkGetInstanceProcAddr not found",
+    "errorRequiredGlobalVulkanFunctionsMissing": "required global Vulkan functions missing",
+    "errorMissingVulkanFunctionPrefix": "missing vk",
+    "errorNoGraphicsPresentQueueFamily": "no graphics+present queue family found",
+    "errorNoGraphicsQueueFamily": "no graphics queue family found",
+    "errorNoCompatibleVulkanMemoryType": "no compatible Vulkan memory type found",
+    "errorGpuScreenshotOutputOpenFailed": "failed to open GPU screenshot output",
+    "errorVkResultFailureSeparator": " failed with VkResult ",
+    "validationLayerEnabled": "GPU: validation layer enabled: VK_LAYER_KHRONOS_validation",
+    "validationLayerUnavailable": "GPU: validation requested but VK_LAYER_KHRONOS_validation is not available",
+    "debugUtilsExtensionEnabled": "GPU: debug utils extension enabled",
+    "debugUtilsExtensionUnavailable": "GPU: VK_EXT_debug_utils is not available",
+    "statsHudFramebufferUploadBufferCreated": "GPU stats HUD framebuffer overlay: upload buffer created",
+    "syncFramesInFlightPrefix": "GPU sync: frames in flight ",
+    "timestampQueryEnabledPrefix": "GPU timestamp query status: enabled validBits=",
+    "timestampQueryUnavailablePrefix": "GPU timestamp query status: unavailable validBits=",
+    "timestampQueryPeriodPrefix": " periodNs=",
+    "timestampQueryFrameSlotsPrefix": " frameSlots=",
+    "visibleShutdownComplete": "GPU: shutdown complete",
+    "headlessStartupPath": "GPU: starting headless offscreen scene path",
+    "gpuMemorySummaryPrefix": "GPU memory summary: ",
+    "gpuAllocatorCreated": "GPU allocator created",
+    "gpuBufferAllocatedPrefix": "GPU buffer allocated: ",
+    "gpuImageAllocatedPrefix": "GPU image allocated: ",
+    "resourceUnregisterUnknownPrefix": "GPU resource unregister requested for unknown id: ",
+    "resourceUnregisteredPrefix": "GPU resource unregistered: ",
+    "oneTimeCommandResourcesReleasedPrefix": "GPU one-time command: resources released ",
+    "oneTimeCommandBeginPrefix": "GPU one-time command: begin ",
+    "oneTimeCommandQueueFamilySeparator": " queueFamily=",
+    "oneTimeCommandSubmitPrefix": "GPU one-time command: submit ",
+    "oneTimeCommandWaitForFenceSeparator": " waitForFence=",
+    "oneTimeCommandCompletePrefix": "GPU one-time command: complete ",
+    "oneTimeCommandWaitedTrueSuffix": " waited=true",
+    "textureUploadPlanPrefix": "GPU texture upload plan: ",
+    "textureUploadStagingReadyPrefix": "GPU texture upload: staging buffer ready bytes=",
+    "textureUploadTransitionPrefix": "GPU texture upload: transition ",
+    "textureUploadTransitionSeparator": "->",
+    "textureUploadCopyPrefix": "GPU texture upload: copy buffer-to-image bytes=",
+    "textureUploadCopyExtentSeparator": " extent=",
+    "textureUploadExtentDimensionSeparator": "x",
+    "textureUploadSubmittedPrefix": "GPU texture upload: submitted and waited fence=",
+    "textureUploadTransientResourcesReleased": "GPU texture upload: transient resources released",
+    "shaderInterfaceContractPrefix": "GPU shader interface contract: ",
+    "shaderInterfaceVersionPrefix": "version=",
+    "shaderInterfaceDescriptorSetPrefix": " descriptorSet=",
+    "shaderInterfaceDescriptorBindingsPrefix": " descriptorBindings=",
+    "shaderInterfaceVertexBindingsPrefix": " vertexBindings=",
+    "shaderInterfaceVertexAttributesPrefix": " vertexAttributes=",
+    "shaderInterfacePositionPrefix": " position=",
+    "shaderInterfaceNormalPrefix": " normal=",
+    "shaderInterfaceColorPrefix": " color=",
+    "shaderInterfaceUvPrefix": " uv=",
+    "shaderInterfaceInstanceTransformPrefix": " instanceTransform=",
+    "shaderInterfaceInstanceMaterialPrefix": " instanceMaterial=",
+    "pipelineVariantPrefix": "GPU pipeline variant: ",
+    "pipelineVariantDescriptorBindingsPrefix": " descriptorBindings=",
+    "pipelineVariantVertexBindingsPrefix": " vertexBindings=",
+    "pipelineVariantVertexAttributesPrefix": " vertexAttributes=",
+    "pipelineVariantFrameGraphPrefix": " frameGraph=",
+    "pipelineVariantColorAttachmentsPrefix": " colorAttachments=",
+    "pipelineVariantShaderInterfacePrefix": " shaderInterface=v",
+    "pipelineVariantDepthTestPrefix": " depthTest=",
+    "pipelineVariantDepthWritePrefix": " depthWrite=",
+    "pipelineVariantCacheHitPrefix": "GPU pipeline variant cache: hit ",
+    "pipelineVariantCacheMissPrefix": "GPU pipeline variant cache: miss ",
+    "pipelineVariantCacheCreatedPrefix": "GPU pipeline variant cache: created ",
+    "pipelineCacheHitsSeparator": " hits=",
+    "pipelineCacheMissesSeparator": " misses=",
+    "pipelineCacheCreatesSeparator": " creates=",
+    "textureUploadPlanFormatPrefix": "format=",
+    "textureUploadPlanExtentPrefix": " extent=",
+    "textureUploadPlanBytesPrefix": " bytes=",
+    "textureUploadPlanBytesPerTexelPrefix": " bytesPerTexel=",
+    "textureUploadPlanInitialLayoutPrefix": " initialLayout=",
+    "textureUploadPlanTransferLayoutPrefix": " transferLayout=",
+    "textureUploadPlanShaderLayoutPrefix": " shaderLayout=",
+    "textureUploadPlanWaitForUploadFencePrefix": " waitForUploadFence=",
+    "resourceRegisteredPrefix": "GPU resource registered: ",
+    "resourceLabelAppliedPrefix": "GPU resource label applied: ",
+    "bufferUploadInitialDataCopiedPrefix": "GPU buffer upload: initial data copied ",
+    "bufferUploadBytesSeparator": " bytes=",
+    "descriptorModelPrefix": "GPU descriptor model: set=0 sceneTexture=0 sceneSampler=1 cameraUniform=2 lightingUniform=3 bindings=",
+    "descriptorLayoutCreatedPrefix": "GPU descriptor layout: created set=0 bindings=",
+    "descriptorPoolCreatedPrefix": "GPU descriptor pool: created set=0 maxSets=1 poolSizes=",
+    "descriptorSetAllocated": "GPU descriptor set: allocated set=0",
+    "descriptorSetWroteBindingsPrefix": "GPU descriptor set: wrote bindings=",
+    "frameGraphPassPrefix": "GPU frame graph pass: ",
+    "frameGraphColorAttachmentsPrefix": " colorAttachments=",
+    "frameGraphHasDepthPrefix": " hasDepth=",
+    "frameGraphWritesDepthPrefix": " writesDepth=",
+    "frameGraphColorInitialPrefix": " colorInitial=",
+    "frameGraphColorFinalPrefix": " colorFinal=",
+    "frameGraphDepthFinalPrefix": " depthFinal=",
+    "liveResourcesPrefix": "Live resources: ",
+    "resourceStillLiveAtShutdownPrefix": "GPU resource still live at shutdown: ",
+    "textureSetProceduralAtlasPrefix": "GPU texture set: procedural atlas ",
+    "textureSetTexturesGridPrefix": " textures grid=",
+    "textureSetTilePrefix": " tile=",
+    "controlSummarySeparator": " ",
+    "vectorComponentSeparator": ",",
+    "cameraDistanceSummaryPrefix": "distance=",
+    "cameraFovSummaryPrefix": " fov=",
+    "cameraYawSummaryPrefix": " yaw=",
+    "cameraPitchSummaryPrefix": " pitch=",
+    "cameraPausedSummaryPrefix": " paused=",
+    "diagnosticBooleanTrue": "true",
+    "diagnosticBooleanFalse": "false",
+    "lightDirectionSummaryPrefix": "direction=",
+    "lightAmbientSummaryPrefix": " ambient=",
+    "lightDiffuseSummaryPrefix": " diffuse=",
+    "materialTintSummaryPrefix": "tint=",
+    "materialTextureMixSummaryPrefix": " textureMix=",
+    "materialEmissiveSummaryPrefix": " emissive=",
+    "materialPresetReasonPrefix": "preset-",
+    "appLogFilterConfiguration": "Log filter configuration",
+    "appRenderGraphContractPackage": "Render graph contract package",
+    "appRenderGraphContractSelfCheckFailed": "Render graph contract self-check failed",
+    "appRenderGraphContractSelfCheckPassed": "Render graph contract self-check passed",
+    "appRenderGraphRuntimeSchedule": "Render graph runtime schedule",
+    "appFatalPrefix": "fatal: ",
+    "appStartup": "Starting Vulkan Sample",
+    "appProcessIdPrefix": "Process ID: ",
+    "appScenePrefix": "Scene: ",
+    "appFramesRequestedPrefix": "Frames requested: ",
+    "appValidationRequestedPrefix": "Validation requested: ",
+    "appShowWindowPrefix": "Show window: ",
+    "appGpuPathPrefix": "GPU path: ",
+    "appHeadlessGpuPrefix": "Headless GPU: ",
+    "appHoldSecondsPrefix": "Hold seconds: ",
+    "appLightPrefix": "Light: ",
+    "appClearColorPrefix": "Clear color: ",
+    "appMaterialPrefix": "Material: ",
+    "appRenderModePrefix": "Render mode: ",
+    "appViewPresetPrefix": "View preset: ",
+    "appCameraLensPrefix": "Camera lens: ",
+    "appCustomCameraOrbitPrefix": "Custom camera orbit:",
+    "appAnimationTimePrefix": "Animation time: ",
+    "appAnimationSpeedPrefix": "Animation speed: ",
+    "appStatsHudProfilePrefix": "Stats HUD profile: ",
+    "appScriptedInputsPrefix": "Scripted inputs: ",
+    "appScriptedResizesPrefix": "Scripted resizes: ",
+    "appLogFilePrefix": "Log file: ",
+    "appScreenshotPathPrefix": "Screenshot path: ",
+    "appFrameDumpDirPrefix": "Frame dump dir: ",
+    "appShaderDirPrefix": "Shader dir: ",
+    "appUnsupportedScenePrefix": "Unsupported scene: ",
+    "appUnsupportedRenderModePrefix": "Unsupported render mode: ",
+    "appUnsupportedViewPresetPrefix": "Unsupported view preset: ",
+    "appUnsupportedStatsHudProfilePrefix": "Unsupported stats HUD profile: ",
+    "appCameraDistanceOutOfRangePrefix": "Camera distance out of range: ",
+    "appCameraFovOutOfRangePrefix": "Camera FOV out of range: ",
+    "appCameraYawOutOfRangePrefix": "Camera yaw out of range: ",
+    "appCameraPitchOutOfRangePrefix": "Camera pitch out of range: ",
+    "appAnimationTimeOutOfRangePrefix": "Animation time out of range: ",
+    "appAnimationSpeedOutOfRangePrefix": "Animation speed out of range: ",
+    "appClearColorChannelOutOfRangePrefix": "Clear color channel out of range: ",
+    "appMaterialTintChannelOutOfRangePrefix": "Material tint channel out of range: ",
+    "appMaterialTextureMixOutOfRangePrefix": "Material texture mix out of range: ",
+    "appMaterialEmissiveOutOfRangePrefix": "Material emissive out of range: ",
+    "appValidationWithoutVulkanContext": "Validation requested; CPU preview path has no Vulkan validation context",
+    "appRenderedPrefix": "Rendered ",
+    "appRenderedFrameSeparator": " frame ",
+    "appHeadlessGpuRenderPrefix": "Running headless GPU Vulkan ",
+    "appHeadlessGpuRenderSuffix": " render",
+    "appHeadlessGpuRenderCompleteSuffix": " render complete",
+    "appGpuWindowPrefix": "Showing GPU Vulkan ",
+    "appGpuWindowSuffix": " window",
+    "appGpuWindowClosedSuffix": " window closed",
+    "appVisibleTriangleWindowShowing": "Showing visible triangle window",
+    "appVisibleTriangleWindowClosed": "Visible triangle window closed",
+    "appWroteScreenshotPrefix": "Wrote screenshot: ",
+    "appShutdownState": "app-shutdown",
+    "appShutdownComplete": "Shutdown complete",
+    "appErrorInvalidNonNegativeIntegerPrefix": "invalid non-negative integer for ",
+    "appErrorInvalidPositiveIntegerPrefix": "invalid positive integer for ",
+    "appErrorInvalidFloatPrefix": "invalid float for ",
+    "appErrorInvalidVectorPrefix": "invalid vector for ",
+    "appErrorInvalidVectorExpectedSuffix": "; expected x,y,z",
+    "appErrorMissingValuePrefix": "missing value for ",
+    "appErrorUnknownArgumentPrefix": "unknown argument: ",
+    "appRenderGraphSelfCheckExpectedQueueId": "graphics",
+    "appSelfCheckPassed": "passed",
+    "appSelfCheckFailed": "failed",
+    "resourceSummaryDefaultState": "live-resource-summary",
+    "windowLogPrefix": "Window: ",
+    "windowPreviewTitle": "Vulkan Sample first runnable - visible triangle gate",
+    "windowPreviewNote": "CPU window preview; Vulkan loader probe and automated screenshot gate are active.",
+    "windowErrorGetLastErrorSeparator": " failed with GetLastError=",
+    "windowCreateReceived": "WM_CREATE received",
+    "windowCloseTimerArmedPrefix": "close timer armed for ",
+    "windowCloseTimerArmedSuffix": " seconds",
+    "windowTimerDisabled": "timer disabled; window will stay open until manually closed",
+    "windowShowWindowPrefix": "WM_SHOWWINDOW shown=",
+    "windowTimerElapsed": "timer elapsed; closing window",
+    "windowCloseReceived": "WM_CLOSE received",
+    "windowDestroyPostingQuit": "WM_DESTROY received; posting quit",
+    "windowPreparingVisiblePrefix": "preparing visible window ",
+    "windowClassAlreadyRegistered": "window class already registered",
+    "windowClassRegistered": "window class registered",
+    "windowCreateSucceeded": "CreateWindowExW succeeded",
+    "windowEnteredMessageLoop": "entered message loop",
+    "windowMessageLoopExited": "message loop exited",
+    "logErrorInvalidSeverityPrefix": "invalid log severity: ",
+    "vulkanProbeLoaderNotFound": "Vulkan loader vulkan-1.dll was not found",
+    "vulkanProbeLoaderApiPrefix": "Vulkan loader API ",
+    "vulkanProbeLoaderNoApiVersion": "Vulkan loader responded but did not return an API version",
+    "vulkanProbeEnumerateInstanceVersionUnavailable": "Vulkan loader present; vkEnumerateInstanceVersion unavailable, assuming Vulkan 1.0",
+    "vulkanProbeWindowsOnly": "Runtime Vulkan probe is currently implemented for Windows"
+  },
+  "fileFormatContracts": {
+    "screenshotImageExtension": ".ppm",
+    "screenshotMetadataExtension": ".json",
+    "sceneVertexShaderFile": "triangle.vert.spv",
+    "sceneFragmentShaderFile": "triangle.frag.spv",
+    "ppmMagicHeader": "P6\n",
+    "ppmDimensionSeparator": " ",
+    "ppmMaxValueSuffix": "\n255\n"
+  }
+}

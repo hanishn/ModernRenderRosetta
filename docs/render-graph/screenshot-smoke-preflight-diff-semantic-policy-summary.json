@@ -1,0 +1,69 @@
+{
+  "$schema": "schemas/render-graph/screenshot-smoke-preflight-diff-semantic-policy-summary.schema.json",
+  "id": "phase-9-screenshot-smoke-preflight-diff-semantic-policy-summary",
+  "sourceIndex": "docs/render-graph/screenshot-smoke-preflight-diff-semantic-policy-index.json",
+  "status": "pass",
+  "reviewerSummary": "Screenshot smoke preflight diff semantic policy coverage is complete, hash provenance is present, and no runtime capture or renderer artifact writes are enabled.",
+  "citation": "docs/render-graph/screenshot-smoke-preflight-diff-semantic-policy-summary.json",
+  "counts": {
+    "semanticKeyRows": 6,
+    "negativeCoverageRequiredRows": 4,
+    "negativeFixtureCoverageRows": 4,
+    "uncoveredRequiredRows": 0,
+    "hashProvenanceRows": 3,
+    "captureExecutionRows": 0,
+    "rendererArtifactWriteRows": 0
+  },
+  "gates": {
+    "coverageComplete": true,
+    "hashProvenanceComplete": true,
+    "runtimeUnchanged": true,
+    "captureExecutionBlocked": true,
+    "rendererArtifactWritesBlocked": true
+  },
+  "gateReasons": [
+    {
+      "gate": "coverageComplete",
+      "status": true,
+      "sourceFields": [
+        "counts.uncoveredRequiredRows",
+        "counts.negativeCoverageRequiredRows",
+        "counts.negativeFixtureCoverageRows"
+      ],
+      "reason": "4 linked negative fixture row(s) cover 4 required row(s), with 0 uncovered required row(s)."
+    },
+    {
+      "gate": "hashProvenanceComplete",
+      "status": true,
+      "sourceFields": [
+        "counts.hashProvenanceRows",
+        "hashProvenanceRows"
+      ],
+      "reason": "3 counted hash provenance row(s) and 3 materialized provenance row(s) are present."
+    },
+    {
+      "gate": "runtimeUnchanged",
+      "status": true,
+      "sourceFields": [
+        "counts.runtimeBehaviorChanged"
+      ],
+      "reason": "Runtime behavior changed is `False` in the source index."
+    },
+    {
+      "gate": "captureExecutionBlocked",
+      "status": true,
+      "sourceFields": [
+        "counts.captureExecutionRows"
+      ],
+      "reason": "0 capture execution row(s) are enabled in the source index."
+    },
+    {
+      "gate": "rendererArtifactWritesBlocked",
+      "status": true,
+      "sourceFields": [
+        "counts.rendererArtifactWriteRows"
+      ],
+      "reason": "0 renderer artifact write row(s) are enabled in the source index."
+    }
+  ]
+}

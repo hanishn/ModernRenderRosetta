@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/runtime-tuning.schema.json",
+  "resourceLabels": {
+    "sceneVertexBuffer": "scene-vertex-buffer",
+    "sceneIndexBuffer": "scene-index-buffer",
+    "cameraUniformBuffer": "camera-uniform-buffer",
+    "cameraUniformBufferFramePrefix": "camera-uniform-buffer-frame-",
+    "lightingUniformBuffer": "lighting-uniform-buffer",
+    "lightingUniformBufferFramePrefix": "lighting-uniform-buffer-frame-",
+    "instanceTransformBuffer": "instance-transform-buffer",
+    "instanceTransformBufferFramePrefix": "instance-transform-buffer-frame-",
+    "swapchainReadbackBuffer": "swapchain-readback-buffer",
+    "statsHudOverlayUploadBuffer": "stats-hud-overlay-upload-buffer",
+    "offscreenReadbackBuffer": "offscreen-readback-buffer",
+    "defaultGpuBuffer": "gpu-buffer",
+    "defaultReadbackBuffer": "readback-buffer",
+    "vmaAllocator": "vma-allocator",
+    "offscreenColorImage": "offscreen-color-image",
+    "depthImageResource": "depth-image",
+    "proceduralTextureImage": "procedural-texture-image",
+    "proceduralTextureStagingBuffer": "procedural-texture-staging-buffer"
+  }
+}

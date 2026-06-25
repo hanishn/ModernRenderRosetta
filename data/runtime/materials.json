@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schemas/runtime-tuning.schema.json",
+  "materialDefaults": {
+    "tint": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "textureMix": 1.0,
+    "emissive": 0.0
+  },
+  "materialPresets": [
+    {
+      "name": "default-white",
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "textureMix": 1.0,
+      "emissive": 0.0,
+      "textureSetIndex": 0
+    },
+    {
+      "name": "warm-copper",
+      "tint": [
+        1.18,
+        0.78,
+        0.52
+      ],
+      "textureMix": 1.0,
+      "emissive": 0.03,
+      "textureSetIndex": 1
+    },
+    {
+      "name": "cool-cyan",
+      "tint": [
+        0.52,
+        0.92,
+        1.18
+      ],
+      "textureMix": 1.0,
+      "emissive": 0.06,
+      "textureSetIndex": 2
+    },
+    {
+      "name": "golden",
+      "tint": [
+        1.05,
+        0.92,
+        0.42
+      ],
+      "textureMix": 1.0,
+      "emissive": 0.1,
+      "textureSetIndex": 3
+    }
+  ],
+  "textureAtlas": {
+    "columns": 2,
+    "rows": 2,
+    "tileSize": 64
+  }
+}

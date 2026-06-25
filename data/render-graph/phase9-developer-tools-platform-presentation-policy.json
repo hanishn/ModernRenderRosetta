@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schemas/render-graph/phase9-developer-tools-platform-presentation-policy.schema.json",
+  "markdown": {
+    "title": "Phase 9 Developer Tools Platform Acceptance Report",
+    "intro": "Generated from Phase 9 developer-tools evidence. Do not hand-edit.",
+    "sections": {
+      "gates": "Gates",
+      "validatorGatePolicy": "Validator Gate Policy",
+      "blockers": "Blockers",
+      "counts": "Counts",
+      "artifacts": "Artifacts",
+      "errors": "Errors"
+    },
+    "labels": {
+      "status": "Status",
+      "milestone": "Milestone",
+      "roadmapStatus": "Roadmap status",
+      "readyToAccept": "Ready to accept",
+      "executableCommandRows": "Executable command rows",
+      "runtimeReadyTools": "Runtime-ready tools",
+      "runtimeReadyScenarios": "Runtime-ready scenarios",
+      "source": "Source",
+      "rowsDigest": "Rows digest",
+      "rowsDigestAlgorithm": "Rows digest algorithm",
+      "rowsDigestCanonicalization": "Rows digest canonicalization",
+      "rowsDigestSource": "Rows digest source",
+      "rowsDigestRowCount": "Rows digest row count",
+      "rowsDigestCheckCommand": "Rows digest check command",
+      "passOrBlockedGates": "Pass-or-blocked gates"
+    },
+    "tables": {
+      "gates": ["Gate", "Status", "Evidence", "Repro command"],
+      "validatorGatePolicy": ["Policy gate", "Status", "Repro command"],
+      "blockers": ["Blocker", "Severity", "Priority", "Evidence"]
+    }
+  },
+  "cliSummary": {
+    "fields": [
+      {"key": "status", "source": "status.pass"},
+      {"key": "acceptanceStatus", "source": "report.status"},
+      {"key": "checked", "source": "args.check"},
+      {"key": "report", "source": "artifact.report"},
+      {"key": "markdown", "source": "artifact.markdown"},
+      {"key": "readyToAccept", "source": "milestone.readyToAccept"},
+      {"key": "roadmapStatus", "source": "milestone.roadmapStatus"},
+      {"key": "commandRows", "source": "counts.commandRows"},
+      {"key": "executableCommandRows", "source": "counts.executableCommandRows"},
+      {"key": "blockedCommandRows", "source": "counts.blockedCommandRows"},
+      {"key": "blockerRows", "source": "counts.blockerRows"},
+      {"key": "gates", "source": "gates.sorted"}
+    ],
+    "policyDigestFields": [
+      {"key": "status", "source": "status.pass"},
+      {"key": "checked", "source": "checked.policyDigest"},
+      {"key": "report", "source": "artifact.report"},
+      {"key": "rowsDigest", "source": "validatorGatePolicy.rowsDigest"},
+      {"key": "rowsDigestProvenance", "source": "validatorGatePolicy.rowsDigestProvenance"},
+      {"key": "rows", "source": "validatorGatePolicy.rows.count"}
+    ]
+  }
+}

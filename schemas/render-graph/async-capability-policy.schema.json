@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Async Capability Policy",
+  "type": "object",
+  "required": [
+    "$schema",
+    "graph",
+    "sourcePolicy",
+    "sourceSchedule",
+    "requiredGates",
+    "candidateRequiredGates",
+    "policy",
+    "backends",
+    "asyncCandidates"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "graph": {"type": "string", "minLength": 1},
+    "sourcePolicy": {"type": "string", "minLength": 1},
+    "sourceSchedule": {"type": "string", "minLength": 1},
+    "requiredGates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "candidateRequiredGates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "policy": {
+      "type": "object",
+      "required": [
+        "defaultMode",
+        "measurementRequiredBeforeAsyncDefault",
+        "truthTableRequired",
+        "fallbackRequiredForEveryAsyncCandidate"
+      ],
+      "properties": {
+        "defaultMode": {"type": "string", "minLength": 1},
+        "measurementRequiredBeforeAsyncDefault": {"type": "boolean"},
+        "truthTableRequired": {"type": "boolean"},
+        "fallbackRequiredForEveryAsyncCandidate": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "backends": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["id", "queueModel", "asyncCapability", "fallbackMode", "measuredDefault", "notes"],
+        "properties": {
+          "id": {"enum": ["vulkan", "dx12", "webgpu"]},
+          "queueModel": {"type": "string", "minLength": 1},
+          "asyncCapability": {"type": "string", "minLength": 1},
+          "fallbackMode": {"type": "string", "minLength": 1},
+          "measuredDefault": {"type": "string", "minLength": 1},
+          "notes": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "asyncCandidates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["pass", "queue", "queueKind", "fallbackQueue", "acceptanceGates", "requiredGatesCovered"],
+        "properties": {
+          "pass": {"type": "string", "minLength": 1},
+          "queue": {"type": "string", "minLength": 1},
+          "queueKind": {"enum": ["compute"]},
+          "fallbackQueue": {"type": "string", "minLength": 1},
+          "acceptanceGates": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string", "minLength": 1}
+          },
+          "requiredGatesCovered": {
+            "type": "object",
+            "additionalProperties": {"type": "boolean"}
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

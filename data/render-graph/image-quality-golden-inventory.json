@@ -1,0 +1,193 @@
+{
+  "$schema": "../../schemas/render-graph/image-quality-golden-inventory-source.schema.json",
+  "id": "phase-7-image-quality-golden-inventory",
+  "roadmap": {
+    "phase": "phase-7-image-quality-pipeline",
+    "requiredAcceptedDependencies": [
+      "phase-6-visibility-gpu-work-submission",
+      "feature-vrs"
+    ],
+    "acceptanceGates": [
+      "image-quality-goldens",
+      "vrs-fallback-policy"
+    ]
+  },
+  "policy": {
+    "runtimeImageQualityBehaviorChanged": false,
+    "runtimeVrsBehaviorChanged": false,
+    "dataDrivenImageQualityConfigRequired": true,
+    "dataDrivenTolerancePolicyRequired": true,
+    "vrsFallbackPolicyRequired": true,
+    "broadHardwareOnly": true,
+    "webgpuProductBaselineRequired": true,
+    "commercialShippingFeaturesOnly": true,
+    "researchOnlyFeaturesAllowed": false,
+    "generatedRuntimeHeaderChangeAllowed": false
+  },
+  "tweakableControls": [
+    {
+      "id": "auto-exposure-range",
+      "category": "exposure",
+      "dataType": "float-range",
+      "defaultValue": "0.25..4.0",
+      "schemaPath": "schemas/render-graph/image-quality-golden-inventory-source.schema.json#/properties/tweakableControls",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "bloom-threshold-strength",
+      "category": "bloom",
+      "dataType": "float-pair",
+      "defaultValue": "1.0,0.35",
+      "schemaPath": "schemas/render-graph/image-quality-golden-inventory-source.schema.json#/properties/tweakableControls",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "color-grade-lut-size",
+      "category": "color-grading",
+      "dataType": "integer",
+      "defaultValue": "32",
+      "schemaPath": "schemas/render-graph/image-quality-golden-inventory-source.schema.json#/properties/tweakableControls",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "ui-composition-alpha-policy",
+      "category": "ui-composition",
+      "dataType": "enum",
+      "defaultValue": "premultiplied-linear",
+      "schemaPath": "schemas/render-graph/image-quality-golden-inventory-source.schema.json#/properties/tweakableControls",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "temporal-history-blend-limit",
+      "category": "temporal-history",
+      "dataType": "float",
+      "defaultValue": "0.90",
+      "schemaPath": "schemas/render-graph/image-quality-golden-inventory-source.schema.json#/properties/tweakableControls",
+      "runtimeImplementationReady": false
+    }
+  ],
+  "toleranceProfiles": [
+    {
+      "id": "hdr-post-rgba8-perceptual",
+      "metric": "rgba8-perceptual-delta",
+      "maxMeanDelta": 1.25,
+      "maxPixelDelta": 7,
+      "maxFailingPixelRatio": 0.0005,
+      "appliesToCategories": ["bloom", "color-grading", "exposure"],
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "ui-composition-exact-alpha",
+      "metric": "rgba8-alpha-edge-delta",
+      "maxMeanDelta": 0.25,
+      "maxPixelDelta": 2,
+      "maxFailingPixelRatio": 0.0001,
+      "appliesToCategories": ["ui-composition"],
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "temporal-history-stability",
+      "metric": "frame-history-ssim",
+      "maxMeanDelta": 0.05,
+      "maxPixelDelta": 4,
+      "maxFailingPixelRatio": 0.001,
+      "appliesToCategories": ["temporal-history"],
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    }
+  ],
+  "goldenCategories": [
+    {
+      "id": "bloom",
+      "scenario": "hdr-emissive-bloom-threshold",
+      "expectedOutput": "build/image-quality-goldens/bloom-threshold.rgba8.png",
+      "toleranceProfile": "hdr-post-rgba8-perceptual",
+      "requiresVrsDisabledBaseline": true,
+      "requiresFullRateShading": true,
+      "deterministic": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "color-grading",
+      "scenario": "neutral-to-warm-lut-grade",
+      "expectedOutput": "build/image-quality-goldens/color-grade-lut.rgba8.png",
+      "toleranceProfile": "hdr-post-rgba8-perceptual",
+      "requiresVrsDisabledBaseline": true,
+      "requiresFullRateShading": true,
+      "deterministic": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "exposure",
+      "scenario": "auto-exposure-high-low-luminance",
+      "expectedOutput": "build/image-quality-goldens/exposure-range.rgba8.png",
+      "toleranceProfile": "hdr-post-rgba8-perceptual",
+      "requiresVrsDisabledBaseline": true,
+      "requiresFullRateShading": true,
+      "deterministic": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "temporal-history",
+      "scenario": "camera-pan-history-stability",
+      "expectedOutput": "build/image-quality-goldens/temporal-history-stability.rgba8.png",
+      "toleranceProfile": "temporal-history-stability",
+      "requiresVrsDisabledBaseline": true,
+      "requiresFullRateShading": true,
+      "deterministic": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "ui-composition",
+      "scenario": "linear-ui-overlay-text-edges",
+      "expectedOutput": "build/image-quality-goldens/ui-composition-alpha.rgba8.png",
+      "toleranceProfile": "ui-composition-exact-alpha",
+      "requiresVrsDisabledBaseline": true,
+      "requiresFullRateShading": true,
+      "deterministic": true,
+      "runtimeImplementationReady": false
+    }
+  ],
+  "backendParityRows": [
+    {
+      "backend": "vulkan",
+      "parityRole": "reference",
+      "requiredOutput": "image-quality-golden-baseline",
+      "fallbackWhenVrsUnavailable": "run full-rate shading with identical post-stack configuration",
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "dx12",
+      "parityRole": "architecture-parity-validator",
+      "requiredOutput": "image-quality-golden-baseline",
+      "fallbackWhenVrsUnavailable": "run full-rate shading with identical post-stack configuration",
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "webgpu",
+      "parityRole": "product-baseline",
+      "requiredOutput": "image-quality-golden-baseline",
+      "fallbackWhenVrsUnavailable": "run full-rate shading because VRS is not a WebGPU product baseline requirement",
+      "runtimeImplementationReady": false
+    }
+  ],
+  "readinessGates": [
+    {
+      "id": "image-quality-goldens",
+      "status": "planned",
+      "evidence": "Every Phase 7 image-quality category has a deterministic golden row and data-driven tolerance profile."
+    },
+    {
+      "id": "vrs-fallback-policy",
+      "status": "planned",
+      "evidence": "Every golden category requires a VRS-disabled full-rate baseline and every backend declares fallback behavior."
+    },
+    {
+      "id": "runtime-unchanged",
+      "status": "pass",
+      "evidence": "This inventory does not change runtime image-quality or VRS behavior."
+    }
+  ]
+}

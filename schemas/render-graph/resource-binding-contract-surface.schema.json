@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resource Binding Contract Surface",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "sourceBudgets",
+    "header",
+    "bindingSets",
+    "layoutRows",
+    "limitClasses",
+    "backendRows",
+    "counts",
+    "policy"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceBudgets": {"type": "string", "minLength": 1},
+    "header": {"type": "string", "minLength": 1},
+    "bindingSets": {"type": "array", "minItems": 1},
+    "layoutRows": {"type": "array", "minItems": 1},
+    "limitClasses": {"type": "array", "minItems": 1},
+    "backendRows": {"type": "array", "minItems": 3},
+    "counts": {
+      "type": "object",
+      "required": ["bindingSets", "layoutRows", "limitClasses", "backends", "runtimeReadyBackends", "overBudgetRows"],
+      "properties": {
+        "bindingSets": {"type": "integer", "minimum": 1},
+        "layoutRows": {"type": "integer", "minimum": 1},
+        "limitClasses": {"type": "integer", "minimum": 1},
+        "backends": {"type": "integer", "minimum": 3},
+        "runtimeReadyBackends": {"type": "integer", "minimum": 0},
+        "overBudgetRows": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "policy": {"type": "object"}
+  },
+  "additionalProperties": false
+}

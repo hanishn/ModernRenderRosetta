@@ -1,0 +1,68 @@
+{
+  "$schema": "../../schemas/render-graph/screenshot-smoke-runner-capability-contract-source.schema.json",
+  "id": "phase-9-screenshot-smoke-runner-capability-contract",
+  "roadmap": {
+    "phase": "phase-9-developer-tools-platform",
+    "requiredAcceptedDependencies": ["phase-8-vfx-sequencing"],
+    "requiredFreshArtifacts": [
+      "docs/render-graph/developer-tools-platform-inventory.json",
+      "docs/render-graph/developer-tools-screenshot-smoke-artifact-manifest.json",
+      "docs/render-graph/developer-tools-screenshot-smoke-command-matrix.json",
+      "build/qa/phase9-developer-tools-platform-acceptance-report.json"
+    ],
+    "acceptanceGates": ["tool-schema-validate", "tool-screenshot-smoke"]
+  },
+  "policy": {
+    "captureExecutionEnabled": false,
+    "runnerRuntimeBehaviorChanged": false,
+    "runnerRuntimeAuthoritative": false,
+    "capabilityDefinitionsDataDriven": true,
+    "schemaBackedCapabilitiesRequired": true,
+    "dryRunOnly": true,
+    "executionRequiresExplicitFutureGate": true,
+    "artifactWritesAllowed": false,
+    "realScreenshotArtifactsRequiredBeforeAcceptance": true,
+    "backendParityEvidenceRequiredBeforeAcceptance": true,
+    "broadHardwareOnly": true,
+    "webgpuProductBaselineRequired": true,
+    "commercialShippingFeaturesOnly": true,
+    "researchOnlyFeaturesAllowed": false,
+    "generatedRuntimeHeaderChangeAllowed": false
+  },
+  "readinessGates": [
+    {
+      "id": "tool-schema-validate",
+      "status": "pass",
+      "evidence": "Runner capability definitions are schema-backed and generated from data."
+    },
+    {
+      "id": "tool-screenshot-smoke",
+      "status": "blocked",
+      "evidence": "Screenshot smoke runner execution remains blocked until capture and artifact write capabilities are implemented."
+    },
+    {
+      "id": "runtime-unchanged",
+      "status": "pass",
+      "evidence": "This contract does not change renderer runtime, screenshot runtime, or artifact write behavior."
+    },
+    {
+      "id": "capture-execution",
+      "status": "blocked",
+      "evidence": "Capture execution requires a future explicit gate and real artifact validation."
+    }
+  ],
+  "capabilityRows": [
+    {"id": "capture-execution", "category": "execution", "ownerRole": "graphics-developer", "reviewRole": "qa-diagnostics", "requiredBeforeExecution": true, "implemented": false, "executableNow": false, "artifactWritesAllowed": false, "severity": "blocker", "priority": "critical", "blockedReason": "Runtime capture execution is intentionally not implemented in this contract slice.", "validationCommand": "python tools/screenshot_smoke.py --dry-run --backend vulkan --mode color-screenshot", "commercialRelevance": "Shipping renderer QA needs reliable capture execution before screenshots can be acceptance evidence.", "researchOnly": false, "broadHardwareRelevance": true, "backendPortabilityRequired": true},
+    {"id": "backend-selection", "category": "selection", "ownerRole": "graphics-developer", "reviewRole": "qa-diagnostics", "requiredBeforeExecution": true, "implemented": false, "executableNow": false, "artifactWritesAllowed": false, "severity": "critical", "priority": "high", "blockedReason": "Backend selection is represented in generated commands but not wired to runtime capture execution.", "validationCommand": "python tools/screenshot_smoke.py --dry-run --backend vulkan --mode color-screenshot", "commercialRelevance": "Vulkan, D3D12, and WebGPU parity requires explicit backend selection evidence.", "researchOnly": false, "broadHardwareRelevance": true, "backendPortabilityRequired": true},
+    {"id": "viewport-selection", "category": "selection", "ownerRole": "graphics-developer", "reviewRole": "qa-diagnostics", "requiredBeforeExecution": true, "implemented": false, "executableNow": false, "artifactWritesAllowed": false, "severity": "major", "priority": "high", "blockedReason": "Viewport selection is data-defined but not executed by a capture runner.", "validationCommand": "python tools/screenshot_smoke.py --dry-run --backend vulkan --mode color-screenshot", "commercialRelevance": "Broad hardware and browser validation need repeatable viewport coverage.", "researchOnly": false, "broadHardwareRelevance": true, "backendPortabilityRequired": true},
+    {"id": "scenario-selection", "category": "selection", "ownerRole": "graphics-developer", "reviewRole": "qa-diagnostics", "requiredBeforeExecution": true, "implemented": false, "executableNow": false, "artifactWritesAllowed": false, "severity": "major", "priority": "high", "blockedReason": "Scenario selection is present in the command matrix but not executed by the runner.", "validationCommand": "python tools/screenshot_smoke.py --dry-run --backend vulkan --mode color-screenshot", "commercialRelevance": "Commercial smoke coverage needs scenario-specific captures rather than one generic frame.", "researchOnly": false, "broadHardwareRelevance": true, "backendPortabilityRequired": true},
+    {"id": "mode-selection", "category": "selection", "ownerRole": "graphics-developer", "reviewRole": "qa-diagnostics", "requiredBeforeExecution": true, "implemented": false, "executableNow": false, "artifactWritesAllowed": false, "severity": "major", "priority": "high", "blockedReason": "Mode selection is generated but not executable outside dry-run listing.", "validationCommand": "python tools/screenshot_smoke.py --dry-run --backend vulkan --mode color-screenshot", "commercialRelevance": "Production diagnostics need selectable image, material, timing, and trace capture modes.", "researchOnly": false, "broadHardwareRelevance": true, "backendPortabilityRequired": true},
+    {"id": "artifact-hash", "category": "artifact", "ownerRole": "graphics-developer", "reviewRole": "qa-diagnostics", "requiredBeforeExecution": true, "implemented": false, "executableNow": false, "artifactWritesAllowed": false, "severity": "critical", "priority": "high", "blockedReason": "Hash artifacts are planned but no capture runner writes them yet.", "validationCommand": "python tools/render_graph/generate_developer_tools_screenshot_smoke_command_matrix.py --check", "commercialRelevance": "Acceptance evidence needs stable hashes so screenshots can be compared and audited.", "researchOnly": false, "broadHardwareRelevance": true, "backendPortabilityRequired": true},
+    {"id": "metadata-write", "category": "artifact", "ownerRole": "graphics-developer", "reviewRole": "qa-diagnostics", "requiredBeforeExecution": true, "implemented": false, "executableNow": false, "artifactWritesAllowed": false, "severity": "critical", "priority": "high", "blockedReason": "Metadata write paths are planned but disabled until execution is implemented.", "validationCommand": "python tools/render_graph/generate_developer_tools_screenshot_smoke_artifact_manifest.py --check", "commercialRelevance": "Commercial QA needs capture metadata for environment, device, driver, backend, and repro context.", "researchOnly": false, "broadHardwareRelevance": true, "backendPortabilityRequired": true},
+    {"id": "log-write", "category": "artifact", "ownerRole": "graphics-developer", "reviewRole": "qa-diagnostics", "requiredBeforeExecution": true, "implemented": false, "executableNow": false, "artifactWritesAllowed": false, "severity": "major", "priority": "high", "blockedReason": "Run log write paths exist as audit templates but are not produced by a runner.", "validationCommand": "python tools/render_graph/generate_developer_tools_screenshot_smoke_command_matrix.py --check", "commercialRelevance": "A failed commercial smoke run needs log evidence tied to the exact capture row.", "researchOnly": false, "broadHardwareRelevance": true, "backendPortabilityRequired": true},
+    {"id": "output-path-resolution", "category": "artifact", "ownerRole": "graphics-developer", "reviewRole": "qa-diagnostics", "requiredBeforeExecution": true, "implemented": false, "executableNow": false, "artifactWritesAllowed": false, "severity": "major", "priority": "high", "blockedReason": "Output paths are generated but the runner cannot resolve or create them for real captures yet.", "validationCommand": "python tools/render_graph/generate_developer_tools_screenshot_smoke_command_matrix.py --check", "commercialRelevance": "Repeatable artifact locations are required for CI, humans, and bots to review the same evidence.", "researchOnly": false, "broadHardwareRelevance": true, "backendPortabilityRequired": true},
+    {"id": "runner-config-validation", "category": "validation", "ownerRole": "graphics-developer", "reviewRole": "qa-diagnostics", "requiredBeforeExecution": true, "implemented": false, "executableNow": false, "artifactWritesAllowed": false, "severity": "critical", "priority": "critical", "blockedReason": "Runner configuration validation exists as schema policy but not as execution-time enforcement.", "validationCommand": "python tools/render_graph/generate_screenshot_smoke_runner_capability_contract.py --check", "commercialRelevance": "Bot-driven workflows need hard validation so invalid capture configuration cannot silently proceed.", "researchOnly": false, "broadHardwareRelevance": true, "backendPortabilityRequired": true},
+    {"id": "non-executing-dry-run", "category": "preview", "ownerRole": "graphics-developer", "reviewRole": "qa-diagnostics", "requiredBeforeExecution": false, "implemented": true, "executableNow": false, "artifactWritesAllowed": false, "severity": "info", "priority": "high", "blockedReason": "Dry-run can list planned rows but still cannot execute capture or write artifacts.", "validationCommand": "python tools/screenshot_smoke.py --dry-run --backend vulkan --mode color-screenshot", "commercialRelevance": "Dry-run previews let humans and bots inspect the exact planned capture workload before execution exists.", "researchOnly": false, "broadHardwareRelevance": true, "backendPortabilityRequired": true},
+    {"id": "failure-reporting", "category": "validation", "ownerRole": "graphics-developer", "reviewRole": "qa-diagnostics", "requiredBeforeExecution": true, "implemented": false, "executableNow": false, "artifactWritesAllowed": false, "severity": "critical", "priority": "high", "blockedReason": "Capture failure reporting is not implemented beyond schema and dry-run validation errors.", "validationCommand": "python tools/screenshot_smoke.py --dry-run --backend vulkan --mode unknown-mode", "commercialRelevance": "Commercial CI needs deterministic failure reporting with row identity, cause, and repro command.", "researchOnly": false, "broadHardwareRelevance": true, "backendPortabilityRequired": true}
+  ]
+}

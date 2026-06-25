@@ -1,0 +1,897 @@
+{
+  "sourceOfTruth": "repo-roadmap-data",
+  "generatedFrom": [
+    "data/roadmap/manifest.json",
+    "data/roadmap/phases.json",
+    "data/roadmap/features.json",
+    "data/roadmap/task-export.json"
+  ],
+  "tasks": [
+    {
+      "id": "feature-data-driven-everything",
+      "title": "Data-driven everything",
+      "type": "roadmap-feature",
+      "phase": "phase-0",
+      "phaseIndex": 0,
+      "phaseName": "Roadmap Contract Foundation",
+      "status": "in_progress",
+      "priority": "critical",
+      "readiness": "core",
+      "category": "workflow",
+      "owners": [
+        "graphics-developer",
+        "tools-engineer"
+      ],
+      "reviewers": [
+        "nhanish"
+      ],
+      "qaOwners": [
+        "qa-lead"
+      ],
+      "dependencies": [],
+      "deliverables": [],
+      "acceptanceGates": [
+        "magic-number-policy-expansion",
+        "schema-backed-config"
+      ],
+      "source": {
+        "kind": "roadmap-data",
+        "path": "data/roadmap/features.json",
+        "id": "feature-data-driven-everything"
+      }
+    },
+    {
+      "id": "feature-qa-report-presentation-policy-inventory",
+      "title": "QA report presentation policy inventory enforcement",
+      "type": "roadmap-feature",
+      "phase": "phase-0",
+      "phaseIndex": 0,
+      "phaseName": "Roadmap Contract Foundation",
+      "status": "accepted",
+      "priority": "critical",
+      "readiness": "core",
+      "category": "workflow",
+      "owners": [
+        "graphics-developer",
+        "tools-engineer"
+      ],
+      "reviewers": [
+        "nhanish",
+        "qa-lead"
+      ],
+      "qaOwners": [
+        "qa-lead"
+      ],
+      "dependencies": [
+        "feature-data-driven-everything"
+      ],
+      "deliverables": [],
+      "acceptanceGates": [
+        "presentation-policy-inventory-check",
+        "quality-gate-inventory-family-audit",
+        "quality-gate-pass"
+      ],
+      "source": {
+        "kind": "roadmap-data",
+        "path": "data/roadmap/features.json",
+        "id": "feature-qa-report-presentation-policy-inventory"
+      }
+    },
+    {
+      "id": "phase-0-qa-report-presentation-policy-inventory",
+      "title": "QA report presentation policy inventory",
+      "type": "roadmap-milestone",
+      "phase": "phase-0",
+      "phaseIndex": 0,
+      "phaseName": "Roadmap Contract Foundation",
+      "status": "accepted",
+      "priority": "critical",
+      "readiness": "core",
+      "owners": [
+        "graphics-developer",
+        "tools-engineer"
+      ],
+      "reviewers": [
+        "nhanish",
+        "qa-lead"
+      ],
+      "qaOwners": [
+        "qa-lead"
+      ],
+      "dependencies": [
+        "phase-0-roadmap-contract-slice-1"
+      ],
+      "deliverables": [
+        "schema-backed QA/report presentation-policy inventory",
+        "quality-gate enforced inventory check",
+        "bootstrap-safe acceptance report evidence"
+      ],
+      "acceptanceGates": [
+        "presentation-policy-inventory-check",
+        "quality-gate-inventory-family-audit",
+        "quality-gate-pass"
+      ],
+      "source": {
+        "kind": "roadmap-data",
+        "path": "data/roadmap/phases.json",
+        "id": "phase-0-qa-report-presentation-policy-inventory"
+      }
+    },
+    {
+      "id": "phase-0-roadmap-contract-slice-1",
+      "title": "Roadmap contract slice 1",
+      "type": "roadmap-milestone",
+      "phase": "phase-0",
+      "phaseIndex": 0,
+      "phaseName": "Roadmap Contract Foundation",
+      "status": "accepted",
+      "priority": "critical",
+      "readiness": "core",
+      "owners": [
+        "graphics-developer",
+        "tools-engineer"
+      ],
+      "reviewers": [
+        "nhanish",
+        "docs-engineer"
+      ],
+      "qaOwners": [
+        "qa-lead"
+      ],
+      "dependencies": [],
+      "deliverables": [
+        "roadmap manifest and JSON parts",
+        "strict Python validator",
+        "generated core roadmap docs",
+        "quality gate integration"
+      ],
+      "acceptanceGates": [
+        "roadmap-validate",
+        "roadmap-docs-fresh",
+        "quality-gate-pass"
+      ],
+      "source": {
+        "kind": "roadmap-data",
+        "path": "data/roadmap/phases.json",
+        "id": "phase-0-roadmap-contract-slice-1"
+      }
+    },
+    {
+      "id": "feature-async-compute",
+      "title": "Async compute architecture",
+      "type": "roadmap-feature",
+      "phase": "phase-1",
+      "phaseIndex": 1,
+      "phaseName": "Render Graph and Synchronization Core",
+      "status": "accepted",
+      "priority": "critical",
+      "readiness": "core",
+      "category": "architecture",
+      "owners": [
+        "graphics-developer"
+      ],
+      "reviewers": [
+        "nhanish",
+        "tools-engineer"
+      ],
+      "qaOwners": [
+        "qa-lead"
+      ],
+      "dependencies": [
+        "feature-frame-graph"
+      ],
+      "deliverables": [],
+      "acceptanceGates": [
+        "async-scheduler-validate",
+        "measured-default-policy"
+      ],
+      "source": {
+        "kind": "roadmap-data",
+        "path": "data/roadmap/features.json",
+        "id": "feature-async-compute"
+      }
+    },
+    {
+      "id": "feature-frame-graph",
+      "title": "Dynamic frame graph",
+      "type": "roadmap-feature",
+      "phase": "phase-1",
+      "phaseIndex": 1,
+      "phaseName": "Render Graph and Synchronization Core",
+      "status": "accepted",
+      "priority": "critical",
+      "readiness": "core",
+      "category": "architecture",
+      "owners": [
+        "graphics-developer"
+      ],
+      "reviewers": [
+        "nhanish",
+        "tools-engineer"
+      ],
+      "qaOwners": [
+        "qa-lead"
+      ],
+      "dependencies": [
+        "feature-data-driven-everything"
+      ],
+      "deliverables": [],
+      "acceptanceGates": [
+        "frame-graph-validate",
+        "graph-docs-fresh"
+      ],
+      "source": {
+        "kind": "roadmap-data",
+        "path": "data/roadmap/features.json",
+        "id": "feature-frame-graph"
+      }
+    },
+    {
+      "id": "phase-1-async-compute-core",
+      "title": "Core async compute scheduler",
+      "type": "roadmap-milestone",
+      "phase": "phase-1",
+      "phaseIndex": 1,
+      "phaseName": "Render Graph and Synchronization Core",
+      "status": "accepted",
+      "priority": "critical",
+      "readiness": "core",
+      "owners": [
+        "graphics-developer"
+      ],
+      "reviewers": [
+        "nhanish",
+        "tools-engineer"
+      ],
+      "qaOwners": [
+        "qa-lead"
+      ],
+      "dependencies": [
+        "phase-1-frame-graph-foundation"
+      ],
+      "deliverables": [
+        "queue eligibility declarations",
+        "fallback queue policy",
+        "multi-queue scheduling",
+        "overlap verification expectations"
+      ],
+      "acceptanceGates": [
+        "async-scheduler-validate",
+        "single-queue-fallback",
+        "measured-default-policy"
+      ],
+      "source": {
+        "kind": "roadmap-data",
+        "path": "data/roadmap/phases.json",
+        "id": "phase-1-async-compute-core"
+      }
+    },
+    {
+      "id": "phase-1-frame-graph-foundation",
+      "title": "Dynamic frame graph foundation",
+      "type": "roadmap-milestone",
+      "phase": "phase-1",
+      "phaseIndex": 1,
+      "phaseName": "Render Graph and Synchronization Core",
+      "status": "accepted",
+      "priority": "critical",
+      "readiness": "core",
+      "owners": [
+        "graphics-developer"
+      ],
+      "reviewers": [
+        "nhanish",
+        "tools-engineer"
+      ],
+      "qaOwners": [
+        "qa-lead"
+      ],
+      "dependencies": [
+        "phase-0-roadmap-contract-slice-1"
+      ],
+      "deliverables": [
+        "data-driven passes/resources",
+        "strict dependency validation",
+        "generated graph docs",
+        "manual/graph dual-path parity checks"
+      ],
+      "acceptanceGates": [
+        "frame-graph-validate",
+        "graph-docs-fresh",
+        "dual-path-parity"
+      ],
+      "source": {
+        "kind": "roadmap-data",
+        "path": "data/roadmap/phases.json",
+        "id": "phase-1-frame-graph-foundation"
+      }
+    },
+    {
+      "id": "feature-bindless-bounded-fallback",
+      "title": "Descriptor indexing and bounded fallback",
+      "type": "roadmap-feature",
+      "phase": "phase-2",
+      "phaseIndex": 2,
+      "phaseName": "Resource and Binding Architecture",
+      "status": "accepted",
+      "priority": "high",
+      "readiness": "broad",
+      "category": "architecture",
+      "owners": [
+        "graphics-developer"
+      ],
+      "reviewers": [
+        "nhanish",
+        "tools-engineer"
+      ],
+      "qaOwners": [
+        "qa-lead"
+      ],
+      "dependencies": [
+        "feature-async-compute"
+      ],
+      "deliverables": [],
+      "acceptanceGates": [
+        "binding-schema-validate",
+        "webgpu-fallback-path"
+      ],
+      "source": {
+        "kind": "roadmap-data",
+        "path": "data/roadmap/features.json",
+        "id": "feature-bindless-bounded-fallback"
+      }
+    },
+    {
+      "id": "phase-2-resource-binding-architecture",
+      "title": "Resource and binding architecture",
+      "type": "roadmap-milestone",
+      "phase": "phase-2",
+      "phaseIndex": 2,
+      "phaseName": "Resource and Binding Architecture",
+      "status": "accepted",
+      "priority": "critical",
+      "readiness": "core",
+      "owners": [
+        "graphics-developer"
+      ],
+      "reviewers": [
+        "nhanish",
+        "tools-engineer"
+      ],
+      "qaOwners": [
+        "qa-lead"
+      ],
+      "dependencies": [
+        "phase-1-async-compute-core"
+      ],
+      "deliverables": [
+        "resource lifetime model",
+        "upload paths",
+        "descriptor/bind group schema",
+        "bindless fallback policy"
+      ],
+      "acceptanceGates": [
+        "resource-lifetime-validate",
+        "binding-schema-validate"
+      ],
+      "source": {
+        "kind": "roadmap-data",
+        "path": "data/roadmap/phases.json",
+        "id": "phase-2-resource-binding-architecture"
+      }
+    },
+    {
+      "id": "phase-3-code-scrub-github-project",
+      "title": "Code scrub and GitHub project setup",
+      "type": "roadmap-milestone",
+      "phase": "phase-3",
+      "phaseIndex": 3,
+      "phaseName": "Pipeline and Shader Architecture",
+      "status": "planned",
+      "priority": "critical",
+      "readiness": "core",
+      "owners": [
+        "graphics-developer",
+        "tools-engineer"
+      ],
+      "reviewers": [
+        "nhanish",
+        "qa-lead"
+      ],
+      "qaOwners": [
+        "qa-lead"
+      ],
+      "dependencies": [
+        "phase-3-pipeline-shader-architecture"
+      ],
+      "deliverables": [
+        "source scrub audit",
+        "repository hygiene report",
+        "GitHub project setup checklist",
+        "pre-publish verification bundle"
+      ],
+      "acceptanceGates": [
+        "source-scrub-audit",
+        "github-project-ready",
+        "pre-publish-verification"
+      ],
+      "source": {
+        "kind": "roadmap-data",
+        "path": "data/roadmap/phases.json",
+        "id": "phase-3-code-scrub-github-project"
+      }
+    },
+    {
+      "id": "phase-3-pipeline-shader-architecture",
+      "title": "Pipeline and shader architecture",
+      "type": "roadmap-milestone",
+      "phase": "phase-3",
+      "phaseIndex": 3,
+      "phaseName": "Pipeline and Shader Architecture",
+      "status": "accepted",
+      "priority": "critical",
+      "readiness": "core",
+      "owners": [
+        "graphics-developer",
+        "tools-engineer"
+      ],
+      "reviewers": [
+        "nhanish",
+        "docs-engineer"
+      ],
+      "qaOwners": [
+        "qa-lead"
+      ],
+      "dependencies": [
+        "phase-2-resource-binding-architecture"
+      ],
+      "deliverables": [
+        "shader interface data",
+        "pipeline variant data",
+        "reflection validation",
+        "cache compatibility hashes"
+      ],
+      "acceptanceGates": [
+        "shader-contract-validate",
+        "pipeline-cache-hash-validate"
+      ],
+      "source": {
+        "kind": "roadmap-data",
+        "path": "data/roadmap/phases.json",
+        "id": "phase-3-pipeline-shader-architecture"
+      }
+    },
+    {
+      "id": "phase-4-commercial-visual-baseline",
+      "title": "Commercial visual baseline",
+      "type": "roadmap-milestone",
+      "phase": "phase-4",
+      "phaseIndex": 4,
+      "phaseName": "Commercial Visual Baseline",
+      "status": "accepted",
+      "priority": "high",
+      "readiness": "broad",
+      "owners": [
+        "graphics-developer"
+      ],
+      "reviewers": [
+        "nhanish",
+        "qa-lead"
+      ],
+      "qaOwners": [
+        "qa-lead"
+      ],
+      "dependencies": [
+        "phase-3-code-scrub-github-project"
+      ],
+      "deliverables": [
+        "PBR baseline",
+        "shadow baseline",
+        "HDR and tonemapping",
+        "visual golden tests"
+      ],
+      "acceptanceGates": [
+        "visual-baseline-goldens",
+        "webgpu-parity"
+      ],
+      "source": {
+        "kind": "roadmap-data",
+        "path": "data/roadmap/phases.json",
+        "id": "phase-4-commercial-visual-baseline"
+      }
+    },
+    {
+      "id": "phase-5-content-pipeline-foundation",
+      "title": "Content pipeline foundation",
+      "type": "roadmap-milestone",
+      "phase": "phase-5",
+      "phaseIndex": 5,
+      "phaseName": "Content Pipeline Foundation",
+      "status": "accepted",
+      "priority": "critical",
+      "readiness": "core",
+      "owners": [
+        "tools-engineer",
+        "graphics-developer"
+      ],
+      "reviewers": [
+        "nhanish",
+        "docs-engineer"
+      ],
+      "qaOwners": [
+        "qa-lead"
+      ],
+      "dependencies": [
+        "phase-4-commercial-visual-baseline"
+      ],
+      "deliverables": [
+        "glTF import",
+        "runtime asset manifests",
+        "asset hashes",
+        "asset validation reports"
+      ],
+      "acceptanceGates": [
+        "asset-build-reproducible",
+        "asset-report-schema"
+      ],
+      "source": {
+        "kind": "roadmap-data",
+        "path": "data/roadmap/phases.json",
+        "id": "phase-5-content-pipeline-foundation"
+      }
+    },
+    {
+      "id": "phase-6-visibility-gpu-work-submission",
+      "title": "Visibility and GPU work submission",
+      "type": "roadmap-milestone",
+      "phase": "phase-6",
+      "phaseIndex": 6,
+      "phaseName": "Visibility and GPU Work Submission",
+      "status": "accepted",
+      "priority": "high",
+      "readiness": "broad",
+      "owners": [
+        "graphics-developer"
+      ],
+      "reviewers": [
+        "nhanish",
+        "qa-lead"
+      ],
+      "qaOwners": [
+        "qa-lead"
+      ],
+      "dependencies": [
+        "phase-5-content-pipeline-foundation"
+      ],
+      "deliverables": [
+        "visibility prep",
+        "indirect draw path",
+        "batching and sorting policy",
+        "GPU timing reports"
+      ],
+      "acceptanceGates": [
+        "visibility-correctness",
+        "gpu-work-telemetry"
+      ],
+      "source": {
+        "kind": "roadmap-data",
+        "path": "data/roadmap/phases.json",
+        "id": "phase-6-visibility-gpu-work-submission"
+      }
+    },
+    {
+      "id": "feature-vrs",
+      "title": "Variable rate shading",
+      "type": "roadmap-feature",
+      "phase": "phase-7",
+      "phaseIndex": 7,
+      "phaseName": "Image Quality Pipeline",
+      "status": "accepted",
+      "priority": "medium",
+      "readiness": "optional",
+      "category": "rendering",
+      "owners": [
+        "graphics-developer"
+      ],
+      "reviewers": [
+        "nhanish"
+      ],
+      "qaOwners": [
+        "qa-lead"
+      ],
+      "dependencies": [
+        "feature-frame-graph"
+      ],
+      "deliverables": [],
+      "acceptanceGates": [
+        "capability-policy",
+        "visual-correctness-without-vrs"
+      ],
+      "source": {
+        "kind": "roadmap-data",
+        "path": "data/roadmap/features.json",
+        "id": "feature-vrs"
+      }
+    },
+    {
+      "id": "phase-7-image-quality-pipeline",
+      "title": "Image quality pipeline",
+      "type": "roadmap-milestone",
+      "phase": "phase-7",
+      "phaseIndex": 7,
+      "phaseName": "Image Quality Pipeline",
+      "status": "accepted",
+      "priority": "high",
+      "readiness": "broad",
+      "owners": [
+        "graphics-developer"
+      ],
+      "reviewers": [
+        "nhanish",
+        "qa-lead"
+      ],
+      "qaOwners": [
+        "qa-lead"
+      ],
+      "dependencies": [
+        "phase-6-visibility-gpu-work-submission"
+      ],
+      "deliverables": [
+        "post stack",
+        "color/exposure controls",
+        "VRS optional policy",
+        "image quality goldens"
+      ],
+      "acceptanceGates": [
+        "image-quality-goldens",
+        "vrs-fallback-policy"
+      ],
+      "source": {
+        "kind": "roadmap-data",
+        "path": "data/roadmap/phases.json",
+        "id": "phase-7-image-quality-pipeline"
+      }
+    },
+    {
+      "id": "phase-8-vfx-sequencing",
+      "title": "VFX sequencing",
+      "type": "roadmap-milestone",
+      "phase": "phase-8",
+      "phaseIndex": 8,
+      "phaseName": "VFX Sequencing",
+      "status": "accepted",
+      "priority": "high",
+      "readiness": "broad",
+      "owners": [
+        "nhanish",
+        "graphics-developer"
+      ],
+      "reviewers": [
+        "qa-lead",
+        "tools-engineer"
+      ],
+      "qaOwners": [
+        "qa-lead"
+      ],
+      "dependencies": [
+        "phase-7-image-quality-pipeline"
+      ],
+      "deliverables": [
+        "requirements intake",
+        "data-driven sequence model",
+        "GPU/CPU simulation hooks",
+        "transparent composition policy"
+      ],
+      "acceptanceGates": [
+        "vfx-requirements-approved",
+        "sequence-schema-validate"
+      ],
+      "source": {
+        "kind": "roadmap-data",
+        "path": "data/roadmap/phases.json",
+        "id": "phase-8-vfx-sequencing"
+      }
+    },
+    {
+      "id": "phase-9-developer-tools-platform",
+      "title": "Developer tools platform",
+      "type": "roadmap-milestone",
+      "phase": "phase-9",
+      "phaseIndex": 9,
+      "phaseName": "Developer Tools Platform",
+      "status": "planned",
+      "priority": "critical",
+      "readiness": "core",
+      "owners": [
+        "tools-engineer",
+        "graphics-developer"
+      ],
+      "reviewers": [
+        "nhanish",
+        "docs-engineer"
+      ],
+      "qaOwners": [
+        "qa-lead"
+      ],
+      "dependencies": [
+        "phase-8-vfx-sequencing"
+      ],
+      "deliverables": [
+        "tool UI schemas",
+        "frame graph viewer",
+        "capture launcher integration",
+        "scenario authoring tools"
+      ],
+      "acceptanceGates": [
+        "tool-schema-validate",
+        "tool-screenshot-smoke"
+      ],
+      "source": {
+        "kind": "roadmap-data",
+        "path": "data/roadmap/phases.json",
+        "id": "phase-9-developer-tools-platform"
+      }
+    },
+    {
+      "id": "phase-10-cross-backend-production-parity",
+      "title": "Cross-backend production parity",
+      "type": "roadmap-milestone",
+      "phase": "phase-10",
+      "phaseIndex": 10,
+      "phaseName": "Cross-Backend Production Parity",
+      "status": "planned",
+      "priority": "critical",
+      "readiness": "core",
+      "owners": [
+        "graphics-developer",
+        "qa-lead"
+      ],
+      "reviewers": [
+        "nhanish",
+        "tools-engineer"
+      ],
+      "qaOwners": [
+        "qa-lead"
+      ],
+      "dependencies": [
+        "phase-9-developer-tools-platform"
+      ],
+      "deliverables": [
+        "shared feature tests",
+        "golden artifact manifests",
+        "tolerance profiles",
+        "platform gate matrix"
+      ],
+      "acceptanceGates": [
+        "backend-parity-suite",
+        "artifact-manifest-validate"
+      ],
+      "source": {
+        "kind": "roadmap-data",
+        "path": "data/roadmap/phases.json",
+        "id": "phase-10-cross-backend-production-parity"
+      }
+    },
+    {
+      "id": "phase-11-performance-ci-release-hardening",
+      "title": "Performance, CI, and release hardening",
+      "type": "roadmap-milestone",
+      "phase": "phase-11",
+      "phaseIndex": 11,
+      "phaseName": "Performance, CI, and Release Hardening",
+      "status": "planned",
+      "priority": "critical",
+      "readiness": "core",
+      "owners": [
+        "tools-engineer",
+        "qa-lead"
+      ],
+      "reviewers": [
+        "nhanish",
+        "graphics-developer"
+      ],
+      "qaOwners": [
+        "qa-lead"
+      ],
+      "dependencies": [
+        "phase-10-cross-backend-production-parity"
+      ],
+      "deliverables": [
+        "CI matrix",
+        "perf budgets",
+        "truth table updates",
+        "release artifacts"
+      ],
+      "acceptanceGates": [
+        "ci-matrix-pass",
+        "perf-budget-report",
+        "truth-table-schema"
+      ],
+      "source": {
+        "kind": "roadmap-data",
+        "path": "data/roadmap/phases.json",
+        "id": "phase-11-performance-ci-release-hardening"
+      }
+    },
+    {
+      "id": "phase-12-rosetta-stone-curriculum",
+      "title": "Rosetta Stone curriculum",
+      "type": "roadmap-milestone",
+      "phase": "phase-12",
+      "phaseIndex": 12,
+      "phaseName": "Rosetta Stone Curriculum",
+      "status": "planned",
+      "priority": "high",
+      "readiness": "broad",
+      "owners": [
+        "docs-engineer",
+        "graphics-developer"
+      ],
+      "reviewers": [
+        "nhanish",
+        "qa-lead"
+      ],
+      "qaOwners": [
+        "qa-lead"
+      ],
+      "dependencies": [
+        "phase-11-performance-ci-release-hardening"
+      ],
+      "deliverables": [
+        "progressive learning path",
+        "API mapping lessons",
+        "staged examples",
+        "curriculum validation"
+      ],
+      "acceptanceGates": [
+        "tutorial-build",
+        "curriculum-link-check"
+      ],
+      "source": {
+        "kind": "roadmap-data",
+        "path": "data/roadmap/phases.json",
+        "id": "phase-12-rosetta-stone-curriculum"
+      }
+    },
+    {
+      "id": "phase-13-commercial-operations-loop",
+      "title": "Commercial operations loop",
+      "type": "roadmap-milestone",
+      "phase": "phase-13",
+      "phaseIndex": 13,
+      "phaseName": "Commercial Operations Loop",
+      "status": "planned",
+      "priority": "critical",
+      "readiness": "core",
+      "owners": [
+        "qa-lead",
+        "tools-engineer"
+      ],
+      "reviewers": [
+        "nhanish",
+        "graphics-developer"
+      ],
+      "qaOwners": [
+        "qa-lead"
+      ],
+      "dependencies": [
+        "phase-12-rosetta-stone-curriculum"
+      ],
+      "deliverables": [
+        "telemetry schema",
+        "support bundle schema",
+        "compatibility database process",
+        "regression intake workflow"
+      ],
+      "acceptanceGates": [
+        "support-bundle-validate",
+        "compatibility-update-workflow"
+      ],
+      "source": {
+        "kind": "roadmap-data",
+        "path": "data/roadmap/phases.json",
+        "id": "phase-13-commercial-operations-loop"
+      }
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "$schema": "schemas/render-graph/vrs-capability-fallback-policy.schema.json",
+  "id": "feature-vrs-capability-fallback-policy",
+  "sourceInventory": "data/render-graph/vrs-capability-fallback-policy.json",
+  "roadmap": {
+    "feature": "feature-vrs",
+    "requiredAcceptedDependencies": [
+      "feature-frame-graph"
+    ],
+    "acceptanceGates": [
+      "capability-policy",
+      "visual-correctness-without-vrs"
+    ]
+  },
+  "policy": {
+    "runtimeImageQualityBehaviorChanged": false,
+    "runtimeVrsBehaviorChanged": false,
+    "vrsOptionalFeatureFlagRequired": true,
+    "visualCorrectnessWithoutVrsRequired": true,
+    "fallbackRequired": true,
+    "backendParityRequired": true,
+    "broadHardwareOnly": true,
+    "webgpuProductBaselineRequired": true,
+    "commercialShippingFeaturesOnly": true,
+    "researchOnlyFeaturesAllowed": false
+  },
+  "capabilityRows": [
+    {
+      "id": "vrs-feature-flag",
+      "purpose": "single-runtime-toggle",
+      "vrsRequiredForCorrectness": false,
+      "fallbackWhenUnavailable": "disable-vrs-use-full-rate-shading",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "full-rate-correctness-baseline",
+      "purpose": "reference-image-quality-path",
+      "vrsRequiredForCorrectness": false,
+      "fallbackWhenUnavailable": "already-full-rate",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "shading-rate-selection-policy",
+      "purpose": "data-driven-rate-selection",
+      "vrsRequiredForCorrectness": false,
+      "fallbackWhenUnavailable": "all-draws-full-rate",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "per-pass-vrs-eligibility",
+      "purpose": "protect-sensitive-passes",
+      "vrsRequiredForCorrectness": false,
+      "fallbackWhenUnavailable": "mark-all-passes-ineligible",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "device-capability-truth-row",
+      "purpose": "driver-validated-availability",
+      "vrsRequiredForCorrectness": false,
+      "fallbackWhenUnavailable": "unknown-capability-disables-vrs",
+      "runtimeImplementationReady": false
+    }
+  ],
+  "visualCorrectnessRows": [
+    {
+      "id": "opaque-geometry-full-rate",
+      "protectedContent": "opaque-geometry-edges",
+      "requiresVrsDisabledBaseline": true,
+      "vrsRequiredForCorrectness": false,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "alpha-tested-content-full-rate",
+      "protectedContent": "alpha-cutout-foliage-and-fences",
+      "requiresVrsDisabledBaseline": true,
+      "vrsRequiredForCorrectness": false,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "ui-and-text-full-rate",
+      "protectedContent": "ui-text-and-hud",
+      "requiresVrsDisabledBaseline": true,
+      "vrsRequiredForCorrectness": false,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "velocity-and-depth-sensitive-full-rate",
+      "protectedContent": "motion-vectors-depth-and-thin-geometry",
+      "requiresVrsDisabledBaseline": true,
+      "vrsRequiredForCorrectness": false,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "post-processing-baseline-parity",
+      "protectedContent": "taa-bloom-tone-map-and-upscale-inputs",
+      "requiresVrsDisabledBaseline": true,
+      "vrsRequiredForCorrectness": false,
+      "runtimeImplementationReady": false
+    }
+  ],
+  "backendCapabilityRows": [
+    {
+      "backend": "vulkan",
+      "capabilitySource": "VK_KHR_fragment_shading_rate when measured available",
+      "productPolicy": "optional-enable-only-after-device-truth-row",
+      "fallbackWhenUnavailable": "full-rate-shading",
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "dx12",
+      "capabilitySource": "D3D12 variable shading rate tier when measured available",
+      "productPolicy": "architecture-parity-only-until-product-path-needs-it",
+      "fallbackWhenUnavailable": "full-rate-shading",
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "webgpu",
+      "capabilitySource": "no-core-vrs-baseline",
+      "productPolicy": "product-baseline-must-ship-without-vrs",
+      "fallbackWhenUnavailable": "full-rate-shading",
+      "runtimeImplementationReady": false
+    }
+  ],
+  "counts": {
+    "capabilityRows": 5,
+    "visualCorrectnessRows": 5,
+    "backendCapabilityRows": 3,
+    "fallbackCapabilityRows": 5,
+    "fallbackBackendRows": 3,
+    "vrsRequiredForCorrectnessRows": 0,
+    "vrsDisabledBaselineRows": 5,
+    "runtimeReadyCapabilityRows": 0,
+    "runtimeReadyVisualCorrectnessRows": 0,
+    "runtimeReadyBackends": 0
+  },
+  "readinessGates": [
+    {
+      "id": "capability-policy",
+      "status": "planned",
+      "evidence": "VRS capability is represented as an optional flag with backend fallback obligations."
+    },
+    {
+      "id": "visual-correctness-without-vrs",
+      "status": "planned",
+      "evidence": "Every visual correctness row requires a VRS-disabled full-rate baseline."
+    },
+    {
+      "id": "runtime-unchanged",
+      "status": "pass",
+      "evidence": "This policy inventory does not change runtime image-quality or VRS behavior."
+    }
+  ]
+}

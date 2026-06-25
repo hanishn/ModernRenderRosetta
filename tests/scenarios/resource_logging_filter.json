@@ -1,0 +1,35 @@
+{
+  "name": "resource-logging-filter",
+  "feature": "Runtime log filtering can isolate renderer resource lifecycle, memory, and label diagnostics while preserving structured resource and Vulkan context.",
+  "render": {
+    "mode": "headless-gpu",
+    "scene": "textured-quad",
+    "frames": 1,
+    "width": 320,
+    "height": 240,
+    "requireScreenshot": true,
+    "skipLogMarkerChecks": true
+  },
+  "log": {
+    "include": ["renderer.resource.*"],
+    "minSeverity": "debug"
+  },
+  "expectations": {
+    "events": [
+      {"category": "renderer.resource.lifecycle", "severity": "Info", "messageContains": "GPU resource registered", "context": {"resource": {"type": "buffer", "event": "registered"}}},
+      {"category": "renderer.resource.lifecycle", "severity": "Info", "messageContains": "GPU resource unregistered: vma-allocator", "context": {"resource": {"type": "allocator", "event": "unregistered", "liveResourcesAfter": 0}}},
+      {"category": "renderer.resource.memory", "severity": "Info", "messageContains": "GPU buffer allocated", "context": {"vulkan": {"handleType": "VkBuffer"}}},
+      {"category": "renderer.resource.label", "severity": "Debug", "messageContains": "GPU resource label applied"}
+    ],
+    "negative": {
+      "noSeverityAtOrAbove": ["Error"],
+      "noCategoryOutside": ["renderer.resource.*"],
+      "noValidationMessages": true,
+      "messageNotContains": ["validation error", "device lost", "leak"]
+    }
+  },
+  "report": {
+    "lastEvents": 20,
+    "hints": ["This scenario intentionally filters out app.lifecycle events; use resource categories as the diagnostic source."]
+  }
+}

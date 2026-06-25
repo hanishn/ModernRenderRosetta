@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "category": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "context": {
+      "type": "object"
+    },
+    "correlationId": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "eventId": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "level": {
+      "enum": [
+        "Trace",
+        "Debug",
+        "Info",
+        "Warning",
+        "Error",
+        "Fatal"
+      ],
+      "type": "string"
+    },
+    "message": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "runId": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "sessionId": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "subsystem": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "timestampUtc": {
+      "format": "date-time",
+      "type": "string"
+    }
+  },
+  "required": [
+    "timestampUtc",
+    "eventId",
+    "level",
+    "subsystem",
+    "category",
+    "message",
+    "context",
+    "runId",
+    "sessionId",
+    "correlationId"
+  ],
+  "title": "Diagnostic JSONL Event",
+  "type": "object"
+}

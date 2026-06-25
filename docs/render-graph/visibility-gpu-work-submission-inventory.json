@@ -1,0 +1,195 @@
+{
+  "$schema": "schemas/render-graph/visibility-gpu-work-submission-inventory.schema.json",
+  "id": "phase-6-visibility-gpu-work-submission-inventory",
+  "sourceInventory": "data/render-graph/visibility-gpu-work-submission-inventory.json",
+  "roadmap": {
+    "phase": "phase-6-visibility-gpu-work-submission",
+    "requiredAcceptedDependencies": [
+      "phase-5-content-pipeline-foundation"
+    ],
+    "acceptanceGates": [
+      "visibility-correctness",
+      "gpu-work-telemetry"
+    ]
+  },
+  "policy": {
+    "runtimeVisibilityBehaviorChanged": false,
+    "runtimeSubmissionBehaviorChanged": false,
+    "dataDrivenVisibilityRequired": true,
+    "gpuWorkTelemetryRequired": true,
+    "backendParityRequired": true,
+    "broadHardwareOnly": true,
+    "webgpuProductBaselineRequired": true,
+    "commercialShippingFeaturesOnly": true,
+    "generatedRuntimeHeaderChangeAllowed": false
+  },
+  "visibilityCategories": [
+    {
+      "id": "camera-frustum-culling",
+      "source": "view-projection-bounds",
+      "correctnessEvidence": "visible-and-hidden-object-fixtures",
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "mesh-bounds-validation",
+      "source": "asset-build-bounds",
+      "correctnessEvidence": "bounds-hash-and-transform-fixtures",
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "material-visibility-buckets",
+      "source": "material-pass-flags",
+      "correctnessEvidence": "opaque-alpha-cutout-bucket-fixtures",
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "instance-transform-culling",
+      "source": "instance-world-transforms",
+      "correctnessEvidence": "animated-and-static-instance-fixtures",
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "lod-selection-policy",
+      "source": "camera-distance-and-screen-error",
+      "correctnessEvidence": "deterministic-lod-threshold-fixtures",
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    }
+  ],
+  "submissionWorkItems": [
+    {
+      "id": "draw-batch-building",
+      "visibilityCategory": "material-visibility-buckets",
+      "submissionOutput": "draw-batch-list",
+      "telemetryRequired": true,
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "visible-instance-compaction",
+      "visibilityCategory": "instance-transform-culling",
+      "submissionOutput": "visible-instance-list",
+      "telemetryRequired": true,
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "per-pass-draw-counts",
+      "visibilityCategory": "camera-frustum-culling",
+      "submissionOutput": "pass-draw-count-table",
+      "telemetryRequired": true,
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "gpu-work-budget-rows",
+      "visibilityCategory": "lod-selection-policy",
+      "submissionOutput": "gpu-work-budget-report",
+      "telemetryRequired": true,
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "asset-bounds-upload-plan",
+      "visibilityCategory": "mesh-bounds-validation",
+      "submissionOutput": "bounds-resource-upload-plan",
+      "telemetryRequired": true,
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    }
+  ],
+  "telemetryRows": [
+    {
+      "id": "cpu-cull-time",
+      "metric": "cpuVisibilityMilliseconds",
+      "requiredScope": "frame",
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "gpu-pass-time",
+      "metric": "gpuPassMilliseconds",
+      "requiredScope": "render-pass",
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "draw-count",
+      "metric": "submittedDrawCount",
+      "requiredScope": "render-pass",
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "visible-instance-count",
+      "metric": "visibleInstanceCount",
+      "requiredScope": "frame",
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "culled-instance-count",
+      "metric": "culledInstanceCount",
+      "requiredScope": "frame",
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    }
+  ],
+  "backendParityRows": [
+    {
+      "backend": "vulkan",
+      "parityRole": "reference",
+      "requiredOutput": "visibility-and-gpu-work-report",
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "dx12",
+      "parityRole": "architecture-parity-validator",
+      "requiredOutput": "visibility-and-gpu-work-report",
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "webgpu",
+      "parityRole": "product-baseline",
+      "requiredOutput": "visibility-and-gpu-work-report",
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    }
+  ],
+  "counts": {
+    "visibilityCategories": 5,
+    "submissionWorkItems": 5,
+    "telemetryRows": 5,
+    "backendParityRows": 3,
+    "webgpuCompatibleVisibilityCategories": 5,
+    "telemetryRequiredSubmissionWorkItems": 5,
+    "webgpuCompatibleTelemetryRows": 5,
+    "runtimeReadyVisibilityCategories": 0,
+    "runtimeReadySubmissionWorkItems": 0,
+    "runtimeReadyTelemetryRows": 0,
+    "runtimeReadyBackends": 0
+  },
+  "readinessGates": [
+    {
+      "id": "visibility-correctness",
+      "status": "planned",
+      "evidence": "Visibility categories require deterministic correctness fixtures before runtime culling changes."
+    },
+    {
+      "id": "gpu-work-telemetry",
+      "status": "planned",
+      "evidence": "Submission work items require telemetry rows before runtime submission changes."
+    },
+    {
+      "id": "runtime-unchanged",
+      "status": "pass",
+      "evidence": "This inventory does not change runtime visibility or GPU submission behavior."
+    }
+  ]
+}

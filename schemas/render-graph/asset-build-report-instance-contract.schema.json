@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Asset Build Report Instance Contract",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "sourceManifest",
+    "schemaFoundation",
+    "reproducibleBuildManifest",
+    "assetBuildReportSchema",
+    "policy",
+    "sampleReports",
+    "invalidCases",
+    "counts",
+    "validationGates"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceManifest": {"type": "string", "minLength": 1},
+    "schemaFoundation": {"type": "string", "minLength": 1},
+    "reproducibleBuildManifest": {"type": "string", "minLength": 1},
+    "assetBuildReportSchema": {"type": "string", "minLength": 1},
+    "policy": {"type": "object"},
+    "sampleReports": {"type": "array", "minItems": 1},
+    "invalidCases": {"type": "array", "minItems": 1},
+    "counts": {
+      "type": "object",
+      "required": [
+        "sampleReports",
+        "invalidCases",
+        "requiredFieldsCovered",
+        "derivedCategoriesCovered",
+        "buildRowsCovered",
+        "runtimeReadySampleReports",
+        "passingInvalidCases"
+      ],
+      "properties": {
+        "sampleReports": {"type": "integer", "minimum": 1},
+        "invalidCases": {"type": "integer", "minimum": 1},
+        "requiredFieldsCovered": {"type": "integer", "minimum": 1},
+        "derivedCategoriesCovered": {"type": "integer", "minimum": 1},
+        "buildRowsCovered": {"type": "integer", "minimum": 1},
+        "runtimeReadySampleReports": {"const": 0},
+        "passingInvalidCases": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "validationGates": {"type": "array", "minItems": 1}
+  },
+  "additionalProperties": false
+}

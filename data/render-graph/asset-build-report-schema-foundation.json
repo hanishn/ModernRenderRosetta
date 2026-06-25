@@ -1,0 +1,183 @@
+{
+  "$schema": "../../schemas/render-graph/asset-build-report-schema-foundation-source.schema.json",
+  "id": "phase-5-asset-build-report-schema-foundation",
+  "sourceInventory": "docs/render-graph/content-pipeline-foundation-inventory.json",
+  "reproducibleBuildManifest": "docs/render-graph/reproducible-asset-build-manifest.json",
+  "policy": {
+    "runtimeAssetLoadingBehaviorChanged": false,
+    "assetReportSchemaRequired": true,
+    "derivedCategoryReportCoverageRequired": true,
+    "buildRowReportCoverageRequired": true,
+    "backendReportParityRequired": true,
+    "generatedRuntimeHeaderChangeAllowed": false
+  },
+  "reportFields": [
+    {
+      "id": "assetId",
+      "fieldType": "string",
+      "required": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "sourcePath",
+      "fieldType": "path",
+      "required": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "derivedPath",
+      "fieldType": "path",
+      "required": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "toolInput",
+      "fieldType": "string",
+      "required": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "toolVersion",
+      "fieldType": "string",
+      "required": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "sourceHash",
+      "fieldType": "sha256",
+      "required": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "artifactHash",
+      "fieldType": "sha256",
+      "required": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "warnings",
+      "fieldType": "array-string",
+      "required": true,
+      "runtimeImplementationReady": false
+    }
+  ],
+  "reportRows": [
+    {
+      "derivedCategory": "runtime-scene-manifest",
+      "buildRow": "build-runtime-scene-manifest",
+      "reportPath": "build/asset-reports/runtime-scene-manifest.json",
+      "requiredFields": [
+        "assetId",
+        "sourcePath",
+        "derivedPath",
+        "toolInput",
+        "toolVersion",
+        "sourceHash",
+        "artifactHash",
+        "warnings"
+      ],
+      "runtimeImplementationReady": false
+    },
+    {
+      "derivedCategory": "runtime-mesh-buffer",
+      "buildRow": "build-runtime-mesh-buffer",
+      "reportPath": "build/asset-reports/runtime-mesh-buffer.json",
+      "requiredFields": [
+        "assetId",
+        "sourcePath",
+        "derivedPath",
+        "toolInput",
+        "toolVersion",
+        "sourceHash",
+        "artifactHash",
+        "warnings"
+      ],
+      "runtimeImplementationReady": false
+    },
+    {
+      "derivedCategory": "runtime-texture-package",
+      "buildRow": "build-runtime-texture-package",
+      "reportPath": "build/asset-reports/runtime-texture-package.json",
+      "requiredFields": [
+        "assetId",
+        "sourcePath",
+        "derivedPath",
+        "toolInput",
+        "toolVersion",
+        "sourceHash",
+        "artifactHash",
+        "warnings"
+      ],
+      "runtimeImplementationReady": false
+    },
+    {
+      "derivedCategory": "runtime-material-package",
+      "buildRow": "build-runtime-material-package",
+      "reportPath": "build/asset-reports/runtime-material-package.json",
+      "requiredFields": [
+        "assetId",
+        "sourcePath",
+        "derivedPath",
+        "toolInput",
+        "toolVersion",
+        "sourceHash",
+        "artifactHash",
+        "warnings"
+      ],
+      "runtimeImplementationReady": false
+    },
+    {
+      "derivedCategory": "runtime-animation-package",
+      "buildRow": "build-runtime-animation-package",
+      "reportPath": "build/asset-reports/runtime-animation-package.json",
+      "requiredFields": [
+        "assetId",
+        "sourcePath",
+        "derivedPath",
+        "toolInput",
+        "toolVersion",
+        "sourceHash",
+        "artifactHash",
+        "warnings"
+      ],
+      "runtimeImplementationReady": false
+    }
+  ],
+  "backendReportRows": [
+    {
+      "backend": "vulkan",
+      "reportConsumer": "asset-report-validator",
+      "requiredReportRows": 5,
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "dx12",
+      "reportConsumer": "asset-report-validator",
+      "requiredReportRows": 5,
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "webgpu",
+      "reportConsumer": "asset-report-validator",
+      "requiredReportRows": 5,
+      "runtimeImplementationReady": false
+    }
+  ],
+  "validationGates": [
+    {
+      "id": "asset-report-schema",
+      "status": "planned",
+      "evidence": "Every derived asset category and build row has a report schema row."
+    },
+    {
+      "id": "asset-build-reproducible",
+      "status": "planned",
+      "evidence": "Every report row links to a reproducible build row and artifact hash row."
+    },
+    {
+      "id": "runtime-unchanged",
+      "status": "pass",
+      "evidence": "This schema foundation does not change runtime asset loading behavior."
+    }
+  ]
+}

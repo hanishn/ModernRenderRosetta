@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Async Timing Sample Manifest",
+  "type": "object",
+  "required": [
+    "$schema",
+    "schema",
+    "graph",
+    "sourceOfTruth",
+    "capturePlan",
+    "exportContract",
+    "generatedUtc",
+    "runtimeWritesEnabled",
+    "manifestPolicy",
+    "sampleFiles"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema": {"type": "string", "minLength": 1},
+    "graph": {"type": "string", "minLength": 1},
+    "sourceOfTruth": {"type": "string", "minLength": 1},
+    "capturePlan": {"type": "string", "minLength": 1},
+    "exportContract": {"type": "string", "minLength": 1},
+    "generatedUtc": {"type": "string", "minLength": 1},
+    "runtimeWritesEnabled": {"type": "boolean"},
+    "manifestPolicy": {
+      "type": "object",
+      "required": [
+        "dryRunOnly",
+        "measurementExecutionEnabled",
+        "writesTruthTableRows",
+        "manifestOutputReady",
+        "asyncDefaultAllowed"
+      ],
+      "properties": {
+        "dryRunOnly": {"type": "boolean"},
+        "measurementExecutionEnabled": {"type": "boolean"},
+        "writesTruthTableRows": {"type": "boolean"},
+        "manifestOutputReady": {"type": "boolean"},
+        "asyncDefaultAllowed": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "sampleFiles": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "backend",
+          "sampleId",
+          "deviceHash",
+          "path",
+          "schema",
+          "sampleOutputReady",
+          "asyncDefaultAllowed"
+        ],
+        "properties": {
+          "backend": {"enum": ["vulkan", "dx12", "webgpu"]},
+          "sampleId": {"type": "string", "minLength": 1},
+          "deviceHash": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "minLength": 1},
+          "schema": {"type": "string", "minLength": 1},
+          "sampleOutputReady": {"type": "boolean"},
+          "asyncDefaultAllowed": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

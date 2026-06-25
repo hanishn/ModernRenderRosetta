@@ -1,0 +1,238 @@
+{
+  "$schema": "schemas/render-graph/vfx-sequence-schema-validation.schema.json",
+  "id": "phase-8-vfx-sequence-schema-validation",
+  "sourceInventory": "data/render-graph/vfx-sequence-schema-validation.json",
+  "sourceRequirements": "docs/render-graph/vfx-sequencing-requirements.json",
+  "roadmap": {
+    "phase": "phase-8-vfx-sequencing",
+    "requiredAcceptedDependencies": [
+      "phase-7-image-quality-pipeline"
+    ],
+    "acceptanceGates": [
+      "vfx-requirements-approved",
+      "sequence-schema-validate"
+    ]
+  },
+  "policy": {
+    "runtimeVfxBehaviorChanged": false,
+    "sampleSequencesAreRuntimeAuthoritative": false,
+    "deterministicPlaybackRequired": true,
+    "dataDrivenTimingRequired": true,
+    "dataDrivenEasingRequired": true,
+    "compositionPolicyCoverageRequired": true,
+    "backendParityRequired": true,
+    "webgpuProductBaselineRequired": true,
+    "commercialShippingFeaturesOnly": true,
+    "researchOnlyFeaturesAllowed": false
+  },
+  "sampleSequenceRows": [
+    {
+      "id": "impact-spark-burst",
+      "sequenceId": "vfx.impact.spark_burst",
+      "durationSeconds": 1.25,
+      "coveredTrackTypes": [
+        "particle-spawn",
+        "material-parameter",
+        "composition-state"
+      ],
+      "coveredSchemaFields": [
+        "sequence-id",
+        "duration-seconds",
+        "track-list",
+        "event-list",
+        "easing-policy",
+        "spawn-policy",
+        "blend-policy",
+        "backend-policy"
+      ],
+      "deterministicPlaybackFixture": "build/vfx-sequence-fixtures/impact-spark-burst.playback.json",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "shield-hit-ripple",
+      "sequenceId": "vfx.shield.hit_ripple",
+      "durationSeconds": 1.5,
+      "coveredTrackTypes": [
+        "material-parameter",
+        "transform-curve",
+        "composition-state"
+      ],
+      "coveredSchemaFields": [
+        "sequence-id",
+        "duration-seconds",
+        "track-list",
+        "event-list",
+        "easing-policy",
+        "blend-policy",
+        "backend-policy"
+      ],
+      "deterministicPlaybackFixture": "build/vfx-sequence-fixtures/shield-hit-ripple.playback.json",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "charged-beam-warmup",
+      "sequenceId": "vfx.beam.charged_warmup",
+      "durationSeconds": 2.0,
+      "coveredTrackTypes": [
+        "particle-spawn",
+        "material-parameter",
+        "transform-curve",
+        "simulation-impulse",
+        "composition-state"
+      ],
+      "coveredSchemaFields": [
+        "sequence-id",
+        "duration-seconds",
+        "track-list",
+        "event-list",
+        "easing-policy",
+        "spawn-policy",
+        "blend-policy",
+        "backend-policy"
+      ],
+      "deterministicPlaybackFixture": "build/vfx-sequence-fixtures/charged-beam-warmup.playback.json",
+      "runtimeImplementationReady": false
+    }
+  ],
+  "timingValidationRows": [
+    {
+      "id": "duration-positive",
+      "jsonPath": "$.durationSeconds",
+      "rule": "duration must be positive and data-authored",
+      "failureMode": "reject",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "event-time-within-duration",
+      "jsonPath": "$.tracks[].events[].timeSeconds",
+      "rule": "event time must be inside sequence duration",
+      "failureMode": "reject",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "stable-event-order",
+      "jsonPath": "$.tracks[].events[]",
+      "rule": "events with identical time must resolve through stable data order",
+      "failureMode": "reject",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "fixed-step-playback",
+      "jsonPath": "$.playback.fixedStepSeconds",
+      "rule": "deterministic fixtures must declare fixed-step playback input",
+      "failureMode": "reject",
+      "runtimeImplementationReady": false
+    }
+  ],
+  "easingValidationRows": [
+    {
+      "id": "linear",
+      "category": "baseline",
+      "requiresDataDefinition": true,
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "ease-in",
+      "category": "curve",
+      "requiresDataDefinition": true,
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "ease-out",
+      "category": "curve",
+      "requiresDataDefinition": true,
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "hold",
+      "category": "step",
+      "requiresDataDefinition": true,
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    }
+  ],
+  "compositionPolicyRows": [
+    {
+      "id": "additive-depth-tested",
+      "blendMode": "additive",
+      "sortPolicy": "emitter-then-depth",
+      "depthPolicy": "test-no-write",
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "alpha-soft-sorted",
+      "blendMode": "alpha",
+      "sortPolicy": "back-to-front",
+      "depthPolicy": "test-no-write",
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "distortion-prepass",
+      "blendMode": "distortion",
+      "sortPolicy": "pre-transparent",
+      "depthPolicy": "sample-depth",
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    }
+  ],
+  "backendParityRows": [
+    {
+      "backend": "vulkan",
+      "parityRole": "reference",
+      "requiredOutput": "vfx-sequence-schema-validation",
+      "fallbackWhenAsyncUnavailable": "single-queue deterministic playback validation",
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "dx12",
+      "parityRole": "architecture-parity-validator",
+      "requiredOutput": "vfx-sequence-schema-validation",
+      "fallbackWhenAsyncUnavailable": "single-queue deterministic playback validation",
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "webgpu",
+      "parityRole": "product-baseline",
+      "requiredOutput": "vfx-sequence-schema-validation",
+      "fallbackWhenAsyncUnavailable": "single-queue deterministic playback validation",
+      "runtimeImplementationReady": false
+    }
+  ],
+  "counts": {
+    "sampleSequences": 3,
+    "timingValidationRows": 4,
+    "easingValidationRows": 4,
+    "compositionPolicyRows": 3,
+    "backendParityRows": 3,
+    "schemaFieldsCovered": 8,
+    "trackTypesCovered": 5,
+    "deterministicPlaybackFixtures": 3,
+    "rejectingTimingRules": 4,
+    "dataDefinedEasingRows": 4,
+    "webgpuCompatibleEasingRows": 4,
+    "webgpuCompatibleCompositionRows": 3,
+    "fallbackBackendRows": 3,
+    "runtimeReadySampleSequences": 0,
+    "runtimeReadyTimingRows": 0,
+    "runtimeReadyEasingRows": 0,
+    "runtimeReadyCompositionRows": 0,
+    "runtimeReadyBackends": 0
+  },
+  "readinessGates": [
+    {
+      "id": "sequence-schema-validate",
+      "status": "planned",
+      "evidence": "Sample VFX sequences, timing rules, easing rules, composition policies, and backend parity obligations are schema-backed."
+    },
+    {
+      "id": "runtime-unchanged",
+      "status": "pass",
+      "evidence": "This validation artifact does not change runtime VFX behavior."
+    }
+  ]
+}

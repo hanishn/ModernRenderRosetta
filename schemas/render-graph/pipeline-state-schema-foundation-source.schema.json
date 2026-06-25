@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pipeline State Schema Foundation Source",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "sourceInventory",
+    "pipelineCacheHashFoundation",
+    "policy",
+    "stateFamilies",
+    "stateRows",
+    "variantStateRows",
+    "backendStateRows",
+    "validationGates"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceInventory": {"type": "string", "minLength": 1},
+    "pipelineCacheHashFoundation": {"type": "string", "minLength": 1},
+    "policy": {
+      "type": "object",
+      "required": [
+        "runtimePipelineBehaviorChanged",
+        "pipelineStateDataDrivenRequired",
+        "cacheHashLinkageRequired",
+        "webgpuCompatibleStatesRequired",
+        "commercialHardwareOnly",
+        "generatedRuntimeHeaderChangeAllowed"
+      ],
+      "properties": {
+        "runtimePipelineBehaviorChanged": {"type": "boolean"},
+        "pipelineStateDataDrivenRequired": {"type": "boolean"},
+        "cacheHashLinkageRequired": {"type": "boolean"},
+        "webgpuCompatibleStatesRequired": {"type": "boolean"},
+        "commercialHardwareOnly": {"type": "boolean"},
+        "generatedRuntimeHeaderChangeAllowed": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "stateFamilies": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "pipelineClass", "hashInput", "stateCategory", "runtimeImplementationReady"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "pipelineClass": {"enum": ["graphics", "compute"]},
+          "hashInput": {"type": "string", "minLength": 1},
+          "stateCategory": {
+            "enum": ["render-target", "depth", "raster", "blend", "multisample", "primitive", "workgroup"]
+          },
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "stateRows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "family", "value", "webgpuCompatible", "stableForHash"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "family": {"type": "string", "minLength": 1},
+          "value": {"type": "string", "minLength": 1},
+          "webgpuCompatible": {"type": "boolean"},
+          "stableForHash": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "variantStateRows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["variantFamily", "pipelineClass", "stateFamilies", "runtimeStateReady"],
+        "properties": {
+          "variantFamily": {"type": "string", "minLength": 1},
+          "pipelineClass": {"enum": ["graphics", "compute"]},
+          "stateFamilies": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string", "minLength": 1}
+          },
+          "runtimeStateReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "backendStateRows": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["backend", "stateObject", "layoutSource", "runtimeStateReady"],
+        "properties": {
+          "backend": {"enum": ["vulkan", "dx12", "webgpu"]},
+          "stateObject": {"type": "string", "minLength": 1},
+          "layoutSource": {"type": "string", "minLength": 1},
+          "runtimeStateReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "validationGates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "evidence"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "status": {"enum": ["planned", "pass", "fail"]},
+          "evidence": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

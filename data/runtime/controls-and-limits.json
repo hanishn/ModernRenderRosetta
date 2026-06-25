@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/runtime-tuning.schema.json",
+  "camera": {
+    "defaultDistance": 2.55,
+    "defaultFovDegrees": 44.0,
+    "defaultYawRadians": 0.0,
+    "defaultPitchRadians": 0.0,
+    "distanceMin": 1.25,
+    "distanceMax": 7.5,
+    "distanceStep": 0.15,
+    "fovMinDegrees": 22.0,
+    "fovMaxDegrees": 85.0,
+    "fovStepDegrees": 2.0,
+    "orbitStepRadians": 0.08,
+    "yawMinRadians": -6.283185307179586,
+    "yawMaxRadians": 6.283185307179586,
+    "pitchMinRadians": -1.1,
+    "pitchMaxRadians": 1.1
+  },
+  "animation": {
+    "defaultTimeSeconds": 0.0,
+    "defaultSpeed": 1.0,
+    "speedMin": 0.0,
+    "speedMax": 8.0,
+    "visibleFrameClampSeconds": 0.1,
+    "pausedStepSeconds": 0.016666666666666666,
+    "rotationRadiansPerSecond": 1.6,
+    "headlessBaseAngleRadians": 0.35,
+    "headlessFrameStepSeconds": 0.2,
+    "headlessFrameAngleStepRadians": 0.32
+  },
+  "limits": {
+    "clearColorMin": 0.0,
+    "clearColorMax": 1.0,
+    "materialTintMin": 0.0,
+    "materialTintMax": 2.0,
+    "materialTextureMixMin": 0.0,
+    "materialTextureMixMax": 1.0,
+    "materialEmissiveMin": 0.0,
+    "materialEmissiveMax": 2.0,
+    "lightMin": 0.0,
+    "lightMax": 2.0,
+    "lightStep": 0.05
+  }
+}

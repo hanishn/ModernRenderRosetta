@@ -1,0 +1,690 @@
+{
+  "packageVersion": 1,
+  "sourceManifest": "data/render-graph/manifest.json",
+  "graphs": [
+    {
+      "id": "bootstrap-render-graph",
+      "source": "data/render-graph/bootstrap-graph.json",
+      "sections": {
+        "graph": {
+          "$schema": "../../schemas/render-graph/render-graph.schema.json",
+          "id": "bootstrap-render-graph",
+          "name": "Bootstrap Render Graph",
+          "purpose": "Architecture contract sample for explicit pass/resource dependencies before renderer behavior changes.",
+          "queues": [
+            {
+              "id": "graphics",
+              "kind": "graphics",
+              "fallback": null
+            },
+            {
+              "id": "compute",
+              "kind": "compute",
+              "fallback": "graphics"
+            }
+          ],
+          "resources": [
+            {
+              "id": "swapchain-color",
+              "kind": "texture",
+              "format": "swapchain",
+              "lifetime": "external"
+            },
+            {
+              "id": "scene-color",
+              "kind": "texture",
+              "format": "rgba16f",
+              "lifetime": "graph"
+            },
+            {
+              "id": "depth",
+              "kind": "texture",
+              "format": "depth24-stencil8",
+              "lifetime": "graph"
+            },
+            {
+              "id": "stats-buffer",
+              "kind": "buffer",
+              "format": "structured-stats",
+              "lifetime": "graph"
+            }
+          ],
+          "passes": [
+            {
+              "id": "scene-depth-prepass",
+              "name": "Scene depth prepass",
+              "queue": "graphics",
+              "reads": [],
+              "writes": [
+                {
+                  "resource": "depth",
+                  "usage": "depth-write"
+                }
+              ],
+              "dependencies": [],
+              "acceptanceGates": [
+                "render-graph-validate",
+                "resource-state-trace"
+              ]
+            },
+            {
+              "id": "scene-color-pass",
+              "name": "Scene color pass",
+              "queue": "graphics",
+              "reads": [
+                {
+                  "resource": "depth",
+                  "usage": "depth-read"
+                }
+              ],
+              "writes": [
+                {
+                  "resource": "scene-color",
+                  "usage": "color-attachment"
+                }
+              ],
+              "dependencies": [
+                "scene-depth-prepass"
+              ],
+              "acceptanceGates": [
+                "render-graph-validate",
+                "resource-state-trace",
+                "frame-graph-validate",
+                "dual-path-parity"
+              ]
+            },
+            {
+              "id": "stats-prepare",
+              "name": "Stats prepare",
+              "queue": "compute",
+              "reads": [
+                {
+                  "resource": "scene-color",
+                  "usage": "sampled"
+                }
+              ],
+              "writes": [
+                {
+                  "resource": "stats-buffer",
+                  "usage": "storage-write"
+                }
+              ],
+              "dependencies": [
+                "scene-color-pass"
+              ],
+              "acceptanceGates": [
+                "async-eligibility-declared",
+                "single-queue-fallback"
+              ]
+            },
+            {
+              "id": "present-composite",
+              "name": "Present composite",
+              "queue": "graphics",
+              "reads": [
+                {
+                  "resource": "scene-color",
+                  "usage": "sampled"
+                },
+                {
+                  "resource": "stats-buffer",
+                  "usage": "storage-read"
+                }
+              ],
+              "writes": [
+                {
+                  "resource": "swapchain-color",
+                  "usage": "present-write"
+                }
+              ],
+              "dependencies": [
+                "stats-prepare"
+              ],
+              "acceptanceGates": [
+                "present-path-validated",
+                "webgpu-parity"
+              ]
+            }
+          ],
+          "backendMappings": {
+            "vulkan": {
+              "status": "supported",
+              "notes": "Maps to synchronization2 barriers, dynamic rendering scopes, queue submissions, and timeline-style ordering."
+            },
+            "dx12": {
+              "status": "supported",
+              "notes": "Maps to resource states, command queues, fences, and render target/depth scopes."
+            },
+            "webgpu": {
+              "status": "supported",
+              "notes": "Maps to command encoders, render/compute passes, texture usages, and queue-constrained fallback."
+            }
+          },
+          "runtimeMappings": {
+            "frameGraphPasses": [
+              {
+                "frameGraphPass": "scene-color-depth",
+                "renderGraphPass": "scene-color-pass"
+              }
+            ],
+            "pipelineVariants": [
+              {
+                "pipelineVariant": "scene-color-depth"
+              },
+              {
+                "pipelineVariant": "scene-inspection-color-depth"
+              }
+            ],
+            "sceneShaderInterface": {
+              "version": 2,
+              "descriptorSet": 0,
+              "descriptorBindingCount": 4,
+              "vertexBindingCount": 2,
+              "vertexAttributeCount": 9,
+              "locations": {
+                "position": 0,
+                "normal": 1,
+                "color": 2,
+                "uv": 3,
+                "instanceTransform": 4,
+                "instanceMaterial": 8
+              }
+            },
+            "textureDescriptors": {
+              "set": 0,
+              "bindings": [
+                {
+                  "name": "sceneTexture",
+                  "binding": 0,
+                  "descriptorType": "sampled-image",
+                  "descriptorCount": 1,
+                  "stages": [
+                    "fragment"
+                  ]
+                },
+                {
+                  "name": "sceneSampler",
+                  "binding": 1,
+                  "descriptorType": "sampler",
+                  "descriptorCount": 1,
+                  "stages": [
+                    "fragment"
+                  ]
+                },
+                {
+                  "name": "cameraUniform",
+                  "binding": 2,
+                  "descriptorType": "uniform-buffer",
+                  "descriptorCount": 1,
+                  "stages": [
+                    "vertex"
+                  ]
+                },
+                {
+                  "name": "lightingUniform",
+                  "binding": 3,
+                  "descriptorType": "uniform-buffer",
+                  "descriptorCount": 1,
+                  "stages": [
+                    "fragment"
+                  ]
+                }
+              ]
+            },
+            "scenePipeline": {
+              "depthTest": true,
+              "depthWrite": true
+            }
+          }
+        },
+        "stateTrace": {
+          "graph": "bootstrap-render-graph",
+          "source": "data/render-graph/bootstrap-graph.json",
+          "initialState": "undefined",
+          "events": [
+            {
+              "sequence": 0,
+              "pass": "scene-depth-prepass",
+              "queue": "graphics",
+              "effectiveQueue": "graphics",
+              "fallbackQueue": null,
+              "resource": "depth",
+              "access": "write",
+              "before": "undefined",
+              "after": "depth-write",
+              "transitionRequired": true
+            },
+            {
+              "sequence": 1,
+              "pass": "scene-color-pass",
+              "queue": "graphics",
+              "effectiveQueue": "graphics",
+              "fallbackQueue": null,
+              "resource": "depth",
+              "access": "read",
+              "before": "depth-write",
+              "after": "depth-read",
+              "transitionRequired": true
+            },
+            {
+              "sequence": 2,
+              "pass": "scene-color-pass",
+              "queue": "graphics",
+              "effectiveQueue": "graphics",
+              "fallbackQueue": null,
+              "resource": "scene-color",
+              "access": "write",
+              "before": "undefined",
+              "after": "color-attachment",
+              "transitionRequired": true
+            },
+            {
+              "sequence": 3,
+              "pass": "stats-prepare",
+              "queue": "compute",
+              "effectiveQueue": "compute",
+              "fallbackQueue": "graphics",
+              "resource": "scene-color",
+              "access": "read",
+              "before": "color-attachment",
+              "after": "sampled",
+              "transitionRequired": true
+            },
+            {
+              "sequence": 4,
+              "pass": "stats-prepare",
+              "queue": "compute",
+              "effectiveQueue": "compute",
+              "fallbackQueue": "graphics",
+              "resource": "stats-buffer",
+              "access": "write",
+              "before": "undefined",
+              "after": "storage-write",
+              "transitionRequired": true
+            },
+            {
+              "sequence": 5,
+              "pass": "present-composite",
+              "queue": "graphics",
+              "effectiveQueue": "graphics",
+              "fallbackQueue": null,
+              "resource": "scene-color",
+              "access": "read",
+              "before": "sampled",
+              "after": "sampled",
+              "transitionRequired": false
+            },
+            {
+              "sequence": 6,
+              "pass": "present-composite",
+              "queue": "graphics",
+              "effectiveQueue": "graphics",
+              "fallbackQueue": null,
+              "resource": "stats-buffer",
+              "access": "read",
+              "before": "storage-write",
+              "after": "storage-read",
+              "transitionRequired": true
+            },
+            {
+              "sequence": 7,
+              "pass": "present-composite",
+              "queue": "graphics",
+              "effectiveQueue": "graphics",
+              "fallbackQueue": null,
+              "resource": "swapchain-color",
+              "access": "write",
+              "before": "undefined",
+              "after": "present-write",
+              "transitionRequired": true
+            }
+          ],
+          "finalStates": {
+            "swapchain-color": "present-write",
+            "scene-color": "sampled",
+            "depth": "depth-read",
+            "stats-buffer": "storage-read"
+          }
+        },
+        "backendBarriers": {
+          "graph": "bootstrap-render-graph",
+          "sourceTrace": "docs/render-graph/bootstrap-state-trace.json",
+          "backends": {
+            "vulkan": {
+              "barrierModel": "VkImageMemoryBarrier2/VkBufferMemoryBarrier2",
+              "queueSync": "queue family ownership plus timeline-style ordering",
+              "barriers": [
+                {
+                  "sequence": 0,
+                  "pass": "scene-depth-prepass",
+                  "resource": "depth",
+                  "queue": "graphics",
+                  "fallbackQueue": null,
+                  "before": "undefined",
+                  "after": "depth-write",
+                  "backendBefore": "VK_IMAGE_LAYOUT_UNDEFINED",
+                  "backendAfter": "VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL"
+                },
+                {
+                  "sequence": 1,
+                  "pass": "scene-color-pass",
+                  "resource": "depth",
+                  "queue": "graphics",
+                  "fallbackQueue": null,
+                  "before": "depth-write",
+                  "after": "depth-read",
+                  "backendBefore": "VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL",
+                  "backendAfter": "VK_IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL"
+                },
+                {
+                  "sequence": 2,
+                  "pass": "scene-color-pass",
+                  "resource": "scene-color",
+                  "queue": "graphics",
+                  "fallbackQueue": null,
+                  "before": "undefined",
+                  "after": "color-attachment",
+                  "backendBefore": "VK_IMAGE_LAYOUT_UNDEFINED",
+                  "backendAfter": "VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL"
+                },
+                {
+                  "sequence": 3,
+                  "pass": "stats-prepare",
+                  "resource": "scene-color",
+                  "queue": "compute",
+                  "fallbackQueue": "graphics",
+                  "before": "color-attachment",
+                  "after": "sampled",
+                  "backendBefore": "VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL",
+                  "backendAfter": "VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL"
+                },
+                {
+                  "sequence": 4,
+                  "pass": "stats-prepare",
+                  "resource": "stats-buffer",
+                  "queue": "compute",
+                  "fallbackQueue": "graphics",
+                  "before": "undefined",
+                  "after": "storage-write",
+                  "backendBefore": "VK_IMAGE_LAYOUT_UNDEFINED",
+                  "backendAfter": "VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT"
+                },
+                {
+                  "sequence": 6,
+                  "pass": "present-composite",
+                  "resource": "stats-buffer",
+                  "queue": "graphics",
+                  "fallbackQueue": null,
+                  "before": "storage-write",
+                  "after": "storage-read",
+                  "backendBefore": "VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT",
+                  "backendAfter": "VK_ACCESS_2_SHADER_STORAGE_READ_BIT"
+                },
+                {
+                  "sequence": 7,
+                  "pass": "present-composite",
+                  "resource": "swapchain-color",
+                  "queue": "graphics",
+                  "fallbackQueue": null,
+                  "before": "undefined",
+                  "after": "present-write",
+                  "backendBefore": "VK_IMAGE_LAYOUT_UNDEFINED",
+                  "backendAfter": "VK_IMAGE_LAYOUT_PRESENT_SRC_KHR"
+                }
+              ]
+            },
+            "dx12": {
+              "barrierModel": "D3D12 resource barriers",
+              "queueSync": "command queue fences",
+              "barriers": [
+                {
+                  "sequence": 0,
+                  "pass": "scene-depth-prepass",
+                  "resource": "depth",
+                  "queue": "graphics",
+                  "fallbackQueue": null,
+                  "before": "undefined",
+                  "after": "depth-write",
+                  "backendBefore": "D3D12_RESOURCE_STATE_COMMON",
+                  "backendAfter": "D3D12_RESOURCE_STATE_DEPTH_WRITE"
+                },
+                {
+                  "sequence": 1,
+                  "pass": "scene-color-pass",
+                  "resource": "depth",
+                  "queue": "graphics",
+                  "fallbackQueue": null,
+                  "before": "depth-write",
+                  "after": "depth-read",
+                  "backendBefore": "D3D12_RESOURCE_STATE_DEPTH_WRITE",
+                  "backendAfter": "D3D12_RESOURCE_STATE_DEPTH_READ"
+                },
+                {
+                  "sequence": 2,
+                  "pass": "scene-color-pass",
+                  "resource": "scene-color",
+                  "queue": "graphics",
+                  "fallbackQueue": null,
+                  "before": "undefined",
+                  "after": "color-attachment",
+                  "backendBefore": "D3D12_RESOURCE_STATE_COMMON",
+                  "backendAfter": "D3D12_RESOURCE_STATE_RENDER_TARGET"
+                },
+                {
+                  "sequence": 3,
+                  "pass": "stats-prepare",
+                  "resource": "scene-color",
+                  "queue": "compute",
+                  "fallbackQueue": "graphics",
+                  "before": "color-attachment",
+                  "after": "sampled",
+                  "backendBefore": "D3D12_RESOURCE_STATE_RENDER_TARGET",
+                  "backendAfter": "D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE"
+                },
+                {
+                  "sequence": 4,
+                  "pass": "stats-prepare",
+                  "resource": "stats-buffer",
+                  "queue": "compute",
+                  "fallbackQueue": "graphics",
+                  "before": "undefined",
+                  "after": "storage-write",
+                  "backendBefore": "D3D12_RESOURCE_STATE_COMMON",
+                  "backendAfter": "D3D12_RESOURCE_STATE_UNORDERED_ACCESS"
+                },
+                {
+                  "sequence": 6,
+                  "pass": "present-composite",
+                  "resource": "stats-buffer",
+                  "queue": "graphics",
+                  "fallbackQueue": null,
+                  "before": "storage-write",
+                  "after": "storage-read",
+                  "backendBefore": "D3D12_RESOURCE_STATE_UNORDERED_ACCESS",
+                  "backendAfter": "D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE"
+                },
+                {
+                  "sequence": 7,
+                  "pass": "present-composite",
+                  "resource": "swapchain-color",
+                  "queue": "graphics",
+                  "fallbackQueue": null,
+                  "before": "undefined",
+                  "after": "present-write",
+                  "backendBefore": "D3D12_RESOURCE_STATE_COMMON",
+                  "backendAfter": "D3D12_RESOURCE_STATE_PRESENT"
+                }
+              ]
+            },
+            "webgpu": {
+              "barrierModel": "implicit usage transitions from pass/resource usage declarations",
+              "queueSync": "single exposed queue with validated command encoder ordering",
+              "barriers": [
+                {
+                  "sequence": 0,
+                  "pass": "scene-depth-prepass",
+                  "resource": "depth",
+                  "queue": "graphics",
+                  "fallbackQueue": null,
+                  "before": "undefined",
+                  "after": "depth-write",
+                  "backendBefore": "uninitialized",
+                  "backendAfter": "RENDER_ATTACHMENT"
+                },
+                {
+                  "sequence": 1,
+                  "pass": "scene-color-pass",
+                  "resource": "depth",
+                  "queue": "graphics",
+                  "fallbackQueue": null,
+                  "before": "depth-write",
+                  "after": "depth-read",
+                  "backendBefore": "RENDER_ATTACHMENT",
+                  "backendAfter": "TEXTURE_BINDING"
+                },
+                {
+                  "sequence": 2,
+                  "pass": "scene-color-pass",
+                  "resource": "scene-color",
+                  "queue": "graphics",
+                  "fallbackQueue": null,
+                  "before": "undefined",
+                  "after": "color-attachment",
+                  "backendBefore": "uninitialized",
+                  "backendAfter": "RENDER_ATTACHMENT"
+                },
+                {
+                  "sequence": 3,
+                  "pass": "stats-prepare",
+                  "resource": "scene-color",
+                  "queue": "compute",
+                  "fallbackQueue": "graphics",
+                  "before": "color-attachment",
+                  "after": "sampled",
+                  "backendBefore": "RENDER_ATTACHMENT",
+                  "backendAfter": "TEXTURE_BINDING"
+                },
+                {
+                  "sequence": 4,
+                  "pass": "stats-prepare",
+                  "resource": "stats-buffer",
+                  "queue": "compute",
+                  "fallbackQueue": "graphics",
+                  "before": "undefined",
+                  "after": "storage-write",
+                  "backendBefore": "uninitialized",
+                  "backendAfter": "STORAGE_BINDING write"
+                },
+                {
+                  "sequence": 6,
+                  "pass": "present-composite",
+                  "resource": "stats-buffer",
+                  "queue": "graphics",
+                  "fallbackQueue": null,
+                  "before": "storage-write",
+                  "after": "storage-read",
+                  "backendBefore": "STORAGE_BINDING write",
+                  "backendAfter": "STORAGE_BINDING read"
+                },
+                {
+                  "sequence": 7,
+                  "pass": "present-composite",
+                  "resource": "swapchain-color",
+                  "queue": "graphics",
+                  "fallbackQueue": null,
+                  "before": "undefined",
+                  "after": "present-write",
+                  "backendBefore": "uninitialized",
+                  "backendAfter": "current texture attachment"
+                }
+              ]
+            }
+          }
+        },
+        "queueSchedule": {
+          "$schema": "schemas/render-graph/queue-schedule.schema.json",
+          "graph": "bootstrap-render-graph",
+          "source": "data/render-graph/bootstrap-graph.json",
+          "policy": {
+            "asyncRequiresExplicitQueue": true,
+            "fallbackRequiredForCompute": true,
+            "webgpuMayCollapseToFallback": true
+          },
+          "entries": [
+            {
+              "slot": 0,
+              "pass": "scene-depth-prepass",
+              "queue": "graphics",
+              "queueKind": "graphics",
+              "fallbackQueue": null,
+              "effectiveFallbackQueue": null,
+              "asyncCandidate": false,
+              "dependencies": [],
+              "acceptanceGates": [
+                "render-graph-validate",
+                "resource-state-trace"
+              ]
+            },
+            {
+              "slot": 1,
+              "pass": "scene-color-pass",
+              "queue": "graphics",
+              "queueKind": "graphics",
+              "fallbackQueue": null,
+              "effectiveFallbackQueue": null,
+              "asyncCandidate": false,
+              "dependencies": [
+                "scene-depth-prepass"
+              ],
+              "acceptanceGates": [
+                "render-graph-validate",
+                "resource-state-trace",
+                "frame-graph-validate",
+                "dual-path-parity"
+              ]
+            },
+            {
+              "slot": 2,
+              "pass": "stats-prepare",
+              "queue": "compute",
+              "queueKind": "compute",
+              "fallbackQueue": "graphics",
+              "effectiveFallbackQueue": "graphics",
+              "asyncCandidate": true,
+              "dependencies": [
+                "scene-color-pass"
+              ],
+              "acceptanceGates": [
+                "async-eligibility-declared",
+                "single-queue-fallback"
+              ]
+            },
+            {
+              "slot": 3,
+              "pass": "present-composite",
+              "queue": "graphics",
+              "queueKind": "graphics",
+              "fallbackQueue": null,
+              "effectiveFallbackQueue": null,
+              "asyncCandidate": false,
+              "dependencies": [
+                "stats-prepare"
+              ],
+              "acceptanceGates": [
+                "present-path-validated",
+                "webgpu-parity"
+              ]
+            }
+          ]
+        }
+      },
+      "hashes": {
+        "graph": "db069b7458bcea1bc11e193c7011d16ba4340f208a0e03fcf4b7a6333313dd77",
+        "stateTrace": "d7a97eef8478239035e6a458dcee1dbb00794e2332712b0a9d5e6ecb2bf907e5",
+        "backendBarriers": "315ac5c3b566e5972c3a9185944135510c1dbe844c2eef5a5df2c6c1635aa5dc",
+        "queueSchedule": "cf4db9856faaaa8b0fec020488c8e7c3395b14d66ea38105f3a08a52a4c99f28"
+      }
+    }
+  ],
+  "packageHash": "9cca8804ae337b28dd04989efefdecc3d828a145450c6009da560d47dc48ea21"
+}

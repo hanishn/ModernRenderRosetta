@@ -1,0 +1,445 @@
+{
+  "$schema": "../../schemas/roadmap/phases.schema.json",
+  "phases": [
+    {
+      "id": "phase-0",
+      "index": 0,
+      "name": "Roadmap Contract Foundation",
+      "focus": "Establish canonical repo-local roadmap data, generated docs, validation, quality gate integration, and agent-readable workflow policy.",
+      "owners": ["graphics-developer", "tools-engineer"],
+      "reviewers": ["nhanish", "docs-engineer"],
+      "qaOwners": ["qa-lead"],
+      "readiness": "core",
+      "milestones": [
+        {
+          "id": "phase-0-roadmap-contract-slice-1",
+          "name": "Roadmap contract slice 1",
+          "owners": ["graphics-developer", "tools-engineer"],
+          "reviewers": ["nhanish", "docs-engineer"],
+          "qaOwners": ["qa-lead"],
+          "readiness": "core",
+          "dependencies": [],
+          "deliverables": ["roadmap manifest and JSON parts", "strict Python validator", "generated core roadmap docs", "quality gate integration"],
+          "acceptanceGates": ["roadmap-validate", "roadmap-docs-fresh", "quality-gate-pass"],
+          "rosettaMappings": {
+            "vulkan": {"status": "supported", "note": "Vulkan reference contract is documented."},
+            "dx12": {"status": "supported", "note": "DX12 parity-validator role is documented."},
+            "webgpu": {"status": "supported", "note": "WebGPU product-baseline role is documented."}
+          }
+        },
+        {
+          "id": "phase-0-qa-report-presentation-policy-inventory",
+          "name": "QA report presentation policy inventory",
+          "owners": ["graphics-developer", "tools-engineer"],
+          "reviewers": ["nhanish", "qa-lead"],
+          "qaOwners": ["qa-lead"],
+          "readiness": "core",
+          "dependencies": ["phase-0-roadmap-contract-slice-1"],
+          "deliverables": ["schema-backed QA/report presentation-policy inventory", "quality-gate enforced inventory check", "bootstrap-safe acceptance report evidence"],
+          "acceptanceGates": ["presentation-policy-inventory-check", "quality-gate-inventory-family-audit", "quality-gate-pass"],
+          "rosettaMappings": {
+            "vulkan": {"status": "supported", "note": "Inventory protects Vulkan report and acceptance evidence presentation policy."},
+            "dx12": {"status": "supported", "note": "Inventory establishes the report-policy enforcement pattern for future DX12 parity evidence."},
+            "webgpu": {"status": "supported", "note": "Inventory establishes the report-policy enforcement pattern for future WebGPU product-baseline evidence."}
+          }
+        }
+      ]
+    },
+    {
+      "id": "phase-1",
+      "index": 1,
+      "name": "Render Graph and Synchronization Core",
+      "focus": "Build a strict dynamic frame graph, queue model, barrier model, async compute scheduler, dual-path parity gates, and generated graph documentation.",
+      "owners": ["graphics-developer"],
+      "reviewers": ["nhanish", "tools-engineer"],
+      "qaOwners": ["qa-lead"],
+      "readiness": "core",
+      "milestones": [
+        {
+          "id": "phase-1-frame-graph-foundation",
+          "name": "Dynamic frame graph foundation",
+          "owners": ["graphics-developer"],
+          "reviewers": ["nhanish", "tools-engineer"],
+          "qaOwners": ["qa-lead"],
+          "readiness": "core",
+          "dependencies": ["phase-0-roadmap-contract-slice-1"],
+          "deliverables": ["data-driven passes/resources", "strict dependency validation", "generated graph docs", "manual/graph dual-path parity checks"],
+          "acceptanceGates": ["frame-graph-validate", "graph-docs-fresh", "dual-path-parity"],
+          "rosettaMappings": {
+            "vulkan": {"status": "supported", "note": "Graph emits Vulkan synchronization2 and dynamic-rendering scopes."},
+            "dx12": {"status": "supported", "note": "Graph maps to command lists, resource barriers, fences, and render target scopes."},
+            "webgpu": {"status": "supported", "note": "Graph maps to command encoders, passes, texture usages, and queue submission limits."}
+          }
+        },
+        {
+          "id": "phase-1-async-compute-core",
+          "name": "Core async compute scheduler",
+          "owners": ["graphics-developer"],
+          "reviewers": ["nhanish", "tools-engineer"],
+          "qaOwners": ["qa-lead"],
+          "readiness": "core",
+          "dependencies": ["phase-1-frame-graph-foundation"],
+          "deliverables": ["queue eligibility declarations", "fallback queue policy", "multi-queue scheduling", "overlap verification expectations"],
+          "acceptanceGates": ["async-scheduler-validate", "single-queue-fallback", "measured-default-policy"],
+          "rosettaMappings": {
+            "vulkan": {"status": "supported", "note": "Uses explicit queue families, timeline synchronization, and barriers."},
+            "dx12": {"status": "supported", "note": "Uses command queues, fences, and resource states."},
+            "webgpu": {"status": "supported", "note": "Maps to WebGPU queue constraints and may collapse to fallback execution when async queues are unavailable."}
+          }
+        }
+      ]
+    },
+    {
+      "id": "phase-2",
+      "index": 2,
+      "name": "Resource and Binding Architecture",
+      "focus": "Buffers, textures, memory allocation, uploads, resource lifetime, descriptors/bind groups, bindless-style paths, and WebGPU-compatible fallback.",
+      "owners": ["graphics-developer"],
+      "reviewers": ["nhanish", "tools-engineer"],
+      "qaOwners": ["qa-lead"],
+      "readiness": "core",
+      "milestones": [
+        {
+          "id": "phase-2-resource-binding-architecture",
+          "name": "Resource and binding architecture",
+          "owners": ["graphics-developer"],
+          "reviewers": ["nhanish", "tools-engineer"],
+          "qaOwners": ["qa-lead"],
+          "readiness": "core",
+          "dependencies": ["phase-1-async-compute-core"],
+          "deliverables": ["resource lifetime model", "upload paths", "descriptor/bind group schema", "bindless fallback policy"],
+          "acceptanceGates": ["resource-lifetime-validate", "binding-schema-validate"],
+          "rosettaMappings": {
+            "vulkan": {"status": "supported", "note": "Maps to VkBuffer/VkImage/memory allocation/descriptors."},
+            "dx12": {"status": "supported", "note": "Maps to resources, heaps, descriptor heaps, and root signatures."},
+            "webgpu": {"status": "supported", "note": "Maps to buffers, textures, bind groups, and bind group layouts."}
+          }
+        }
+      ]
+    },
+    {
+      "id": "phase-3",
+      "index": 3,
+      "name": "Pipeline and Shader Architecture",
+      "focus": "Data-driven pipeline descriptions, shader-interface contracts, HLSL/WGSL targets, reflection expectations, variants, caches, and compatibility hashes.",
+      "owners": ["graphics-developer", "tools-engineer"],
+      "reviewers": ["nhanish", "docs-engineer"],
+      "qaOwners": ["qa-lead"],
+      "readiness": "core",
+      "milestones": [
+        {
+          "id": "phase-3-pipeline-shader-architecture",
+          "name": "Pipeline and shader architecture",
+          "owners": ["graphics-developer", "tools-engineer"],
+          "reviewers": ["nhanish", "docs-engineer"],
+          "qaOwners": ["qa-lead"],
+          "readiness": "core",
+          "dependencies": ["phase-2-resource-binding-architecture"],
+          "deliverables": ["shader interface data", "pipeline variant data", "reflection validation", "cache compatibility hashes"],
+          "acceptanceGates": ["shader-contract-validate", "pipeline-cache-hash-validate"],
+          "rosettaMappings": {
+            "vulkan": {"status": "supported", "note": "HLSL to SPIR-V and Vulkan pipeline contracts."},
+            "dx12": {"status": "supported", "note": "HLSL/DXIL pipeline state and root signature contracts."},
+            "webgpu": {"status": "supported", "note": "WGSL pipeline and bind group layout contracts."}
+          }
+        },
+        {
+          "id": "phase-3-code-scrub-github-project",
+          "name": "Code scrub and GitHub project setup",
+          "owners": ["graphics-developer", "tools-engineer"],
+          "reviewers": ["nhanish", "qa-lead"],
+          "qaOwners": ["qa-lead"],
+          "readiness": "core",
+          "dependencies": ["phase-3-pipeline-shader-architecture"],
+          "deliverables": ["source scrub audit", "repository hygiene report", "GitHub project setup checklist", "pre-publish verification bundle"],
+          "acceptanceGates": ["source-scrub-audit", "github-project-ready", "pre-publish-verification"],
+          "rosettaMappings": {
+            "vulkan": {"status": "supported", "note": "Vulkan reference repository is scrubbed and ready for GitHub publication."},
+            "dx12": {"status": "supported", "note": "Repository structure is prepared for future DX12 parity work."},
+            "webgpu": {"status": "supported", "note": "Repository structure is prepared for future WebGPU product-baseline work."}
+          }
+        }
+      ]
+    },
+    {
+      "id": "phase-4",
+      "index": 4,
+      "name": "Commercial Visual Baseline",
+      "focus": "Shipping-grade broad-hardware visual baseline: materials, textures, lights, shadows, HDR, tonemapping, and post stack basics.",
+      "owners": ["graphics-developer"],
+      "reviewers": ["nhanish", "qa-lead"],
+      "qaOwners": ["qa-lead"],
+      "readiness": "broad",
+      "milestones": [
+        {
+          "id": "phase-4-commercial-visual-baseline",
+          "name": "Commercial visual baseline",
+          "owners": ["graphics-developer"],
+          "reviewers": ["nhanish", "qa-lead"],
+          "qaOwners": ["qa-lead"],
+          "readiness": "broad",
+          "dependencies": ["phase-3-code-scrub-github-project"],
+          "deliverables": ["PBR baseline", "shadow baseline", "HDR and tonemapping", "visual golden tests"],
+          "acceptanceGates": ["visual-baseline-goldens", "webgpu-parity"],
+          "rosettaMappings": {
+            "vulkan": {"status": "supported", "note": "Reference implementation."},
+            "dx12": {"status": "supported", "note": "Production parity validator."},
+            "webgpu": {"status": "supported", "note": "Product baseline implementation."}
+          }
+        }
+      ]
+    },
+    {
+      "id": "phase-5",
+      "index": 5,
+      "name": "Content Pipeline Foundation",
+      "focus": "glTF-first import, processed runtime assets, manifests, hashes, validation, animation basics, and asset build reports.",
+      "owners": ["tools-engineer", "graphics-developer"],
+      "reviewers": ["nhanish", "docs-engineer"],
+      "qaOwners": ["qa-lead"],
+      "readiness": "core",
+      "milestones": [
+        {
+          "id": "phase-5-content-pipeline-foundation",
+          "name": "Content pipeline foundation",
+          "owners": ["tools-engineer", "graphics-developer"],
+          "reviewers": ["nhanish", "docs-engineer"],
+          "qaOwners": ["qa-lead"],
+          "readiness": "core",
+          "dependencies": ["phase-4-commercial-visual-baseline"],
+          "deliverables": ["glTF import", "runtime asset manifests", "asset hashes", "asset validation reports"],
+          "acceptanceGates": ["asset-build-reproducible", "asset-report-schema"],
+          "rosettaMappings": {
+            "vulkan": {"status": "supported", "note": "Runtime asset outputs feed Vulkan resources."},
+            "dx12": {"status": "supported", "note": "Runtime asset outputs feed DX12 resources."},
+            "webgpu": {"status": "supported", "note": "Runtime asset outputs feed WebGPU resources."}
+          }
+        }
+      ]
+    },
+    {
+      "id": "phase-6",
+      "index": 6,
+      "name": "Visibility and GPU Work Submission",
+      "focus": "Visibility, GPU culling, indirect draws, batching, draw sorting, async opportunities, and performance telemetry.",
+      "owners": ["graphics-developer"],
+      "reviewers": ["nhanish", "qa-lead"],
+      "qaOwners": ["qa-lead"],
+      "readiness": "broad",
+      "milestones": [
+        {
+          "id": "phase-6-visibility-gpu-work-submission",
+          "name": "Visibility and GPU work submission",
+          "owners": ["graphics-developer"],
+          "reviewers": ["nhanish", "qa-lead"],
+          "qaOwners": ["qa-lead"],
+          "readiness": "broad",
+          "dependencies": ["phase-5-content-pipeline-foundation"],
+          "deliverables": ["visibility prep", "indirect draw path", "batching and sorting policy", "GPU timing reports"],
+          "acceptanceGates": ["visibility-correctness", "gpu-work-telemetry"],
+          "rosettaMappings": {
+            "vulkan": {"status": "supported", "note": "Uses broad indirect/compute-capable Vulkan path."},
+            "dx12": {"status": "supported", "note": "Uses command signatures and compute-capable path where supported."},
+            "webgpu": {"status": "supported", "note": "Uses WebGPU-supported indirect and compute paths only."}
+          }
+        }
+      ]
+    },
+    {
+      "id": "phase-7",
+      "index": 7,
+      "name": "Image Quality Pipeline",
+      "focus": "Bloom, color grading, temporal history where commercially viable, exposure, VRS policy, UI composition, and image quality testing.",
+      "owners": ["graphics-developer"],
+      "reviewers": ["nhanish", "qa-lead"],
+      "qaOwners": ["qa-lead"],
+      "readiness": "broad",
+      "milestones": [
+        {
+          "id": "phase-7-image-quality-pipeline",
+          "name": "Image quality pipeline",
+          "owners": ["graphics-developer"],
+          "reviewers": ["nhanish", "qa-lead"],
+          "qaOwners": ["qa-lead"],
+          "readiness": "broad",
+          "dependencies": ["phase-6-visibility-gpu-work-submission"],
+          "deliverables": ["post stack", "color/exposure controls", "VRS optional policy", "image quality goldens"],
+          "acceptanceGates": ["image-quality-goldens", "vrs-fallback-policy"],
+          "rosettaMappings": {
+            "vulkan": {"status": "supported", "note": "Reference post-processing path."},
+            "dx12": {"status": "supported", "note": "Production parity validator path."},
+            "webgpu": {"status": "supported", "note": "Product baseline post-processing path."}
+          }
+        }
+      ]
+    },
+    {
+      "id": "phase-8",
+      "index": 8,
+      "name": "VFX Sequencing",
+      "focus": "Commercial VFX sequencing requirements are reserved for deeper nhanish input; initial roadmap covers data-driven sequencing, simulation hooks, transparency, and async opportunities.",
+      "owners": ["nhanish", "graphics-developer"],
+      "reviewers": ["qa-lead", "tools-engineer"],
+      "qaOwners": ["qa-lead"],
+      "readiness": "broad",
+      "milestones": [
+        {
+          "id": "phase-8-vfx-sequencing",
+          "name": "VFX sequencing",
+          "owners": ["nhanish", "graphics-developer"],
+          "reviewers": ["qa-lead", "tools-engineer"],
+          "qaOwners": ["qa-lead"],
+          "readiness": "broad",
+          "dependencies": ["phase-7-image-quality-pipeline"],
+          "deliverables": ["requirements intake", "data-driven sequence model", "GPU/CPU simulation hooks", "transparent composition policy"],
+          "acceptanceGates": ["vfx-requirements-approved", "sequence-schema-validate"],
+          "rosettaMappings": {
+            "vulkan": {"status": "supported", "note": "Reference VFX execution path."},
+            "dx12": {"status": "supported", "note": "Parity validator VFX execution path."},
+            "webgpu": {"status": "supported", "note": "Product baseline VFX execution path."}
+          }
+        }
+      ]
+    },
+    {
+      "id": "phase-9",
+      "index": 9,
+      "name": "Developer Tools Platform",
+      "focus": "Web and native tooling for inspection, frame graph views, capture launchers, asset reports, scenario authoring, and generated inspectors.",
+      "owners": ["tools-engineer", "graphics-developer"],
+      "reviewers": ["nhanish", "docs-engineer"],
+      "qaOwners": ["qa-lead"],
+      "readiness": "core",
+      "milestones": [
+        {
+          "id": "phase-9-developer-tools-platform",
+          "name": "Developer tools platform",
+          "owners": ["tools-engineer", "graphics-developer"],
+          "reviewers": ["nhanish", "docs-engineer"],
+          "qaOwners": ["qa-lead"],
+          "readiness": "core",
+          "dependencies": ["phase-8-vfx-sequencing"],
+          "deliverables": ["tool UI schemas", "frame graph viewer", "capture launcher integration", "scenario authoring tools"],
+          "acceptanceGates": ["tool-schema-validate", "tool-screenshot-smoke"],
+          "rosettaMappings": {
+            "vulkan": {"status": "supported", "note": "Tools inspect Vulkan runtime data and captures."},
+            "dx12": {"status": "supported", "note": "Tools inspect DX12 runtime data and captures."},
+            "webgpu": {"status": "supported", "note": "Tools inspect WebGPU runtime data and browser artifacts."}
+          }
+        }
+      ]
+    },
+    {
+      "id": "phase-10",
+      "index": 10,
+      "name": "Cross-Backend Production Parity",
+      "focus": "Shared test suite, backend parity, tolerance profiles, artifact manifests, platform gates, and Rosetta validation.",
+      "owners": ["graphics-developer", "qa-lead"],
+      "reviewers": ["nhanish", "tools-engineer"],
+      "qaOwners": ["qa-lead"],
+      "readiness": "core",
+      "milestones": [
+        {
+          "id": "phase-10-cross-backend-production-parity",
+          "name": "Cross-backend production parity",
+          "owners": ["graphics-developer", "qa-lead"],
+          "reviewers": ["nhanish", "tools-engineer"],
+          "qaOwners": ["qa-lead"],
+          "readiness": "core",
+          "dependencies": ["phase-9-developer-tools-platform"],
+          "deliverables": ["shared feature tests", "golden artifact manifests", "tolerance profiles", "platform gate matrix"],
+          "acceptanceGates": ["backend-parity-suite", "artifact-manifest-validate"],
+          "rosettaMappings": {
+            "vulkan": {"status": "supported", "note": "Reference backend in parity suite."},
+            "dx12": {"status": "supported", "note": "Production validator backend in parity suite."},
+            "webgpu": {"status": "supported", "note": "Product baseline backend in parity suite."}
+          }
+        }
+      ]
+    },
+    {
+      "id": "phase-11",
+      "index": 11,
+      "name": "Performance, CI, and Release Hardening",
+      "focus": "Performance budgets, CI matrix, artifact packaging, regression tracking, capability truth tables, and reproducible builds.",
+      "owners": ["tools-engineer", "qa-lead"],
+      "reviewers": ["nhanish", "graphics-developer"],
+      "qaOwners": ["qa-lead"],
+      "readiness": "core",
+      "milestones": [
+        {
+          "id": "phase-11-performance-ci-release-hardening",
+          "name": "Performance, CI, and release hardening",
+          "owners": ["tools-engineer", "qa-lead"],
+          "reviewers": ["nhanish", "graphics-developer"],
+          "qaOwners": ["qa-lead"],
+          "readiness": "core",
+          "dependencies": ["phase-10-cross-backend-production-parity"],
+          "deliverables": ["CI matrix", "perf budgets", "truth table updates", "release artifacts"],
+          "acceptanceGates": ["ci-matrix-pass", "perf-budget-report", "truth-table-schema"],
+          "rosettaMappings": {
+            "vulkan": {"status": "supported", "note": "CI and performance gates include Vulkan."},
+            "dx12": {"status": "supported", "note": "CI and performance gates include DX12."},
+            "webgpu": {"status": "supported", "note": "CI and performance gates include WebGPU."}
+          }
+        }
+      ]
+    },
+    {
+      "id": "phase-12",
+      "index": 12,
+      "name": "Rosetta Stone Curriculum",
+      "focus": "Polished generated learning path, staged examples, API mapping lessons, architecture explanations, and tutorial packaging.",
+      "owners": ["docs-engineer", "graphics-developer"],
+      "reviewers": ["nhanish", "qa-lead"],
+      "qaOwners": ["qa-lead"],
+      "readiness": "broad",
+      "milestones": [
+        {
+          "id": "phase-12-rosetta-stone-curriculum",
+          "name": "Rosetta Stone curriculum",
+          "owners": ["docs-engineer", "graphics-developer"],
+          "reviewers": ["nhanish", "qa-lead"],
+          "qaOwners": ["qa-lead"],
+          "readiness": "broad",
+          "dependencies": ["phase-11-performance-ci-release-hardening"],
+          "deliverables": ["progressive learning path", "API mapping lessons", "staged examples", "curriculum validation"],
+          "acceptanceGates": ["tutorial-build", "curriculum-link-check"],
+          "rosettaMappings": {
+            "vulkan": {"status": "supported", "note": "Tutorials include Vulkan reference explanations."},
+            "dx12": {"status": "supported", "note": "Tutorials include DX12 parity explanations."},
+            "webgpu": {"status": "supported", "note": "Tutorials include WebGPU product-baseline explanations."}
+          }
+        }
+      ]
+    },
+    {
+      "id": "phase-13",
+      "index": 13,
+      "name": "Commercial Operations Loop",
+      "focus": "Telemetry, compatibility truth tables, support bundles, regression intake, upgrade/migration policy, and maintenance workflow.",
+      "owners": ["qa-lead", "tools-engineer"],
+      "reviewers": ["nhanish", "graphics-developer"],
+      "qaOwners": ["qa-lead"],
+      "readiness": "core",
+      "milestones": [
+        {
+          "id": "phase-13-commercial-operations-loop",
+          "name": "Commercial operations loop",
+          "owners": ["qa-lead", "tools-engineer"],
+          "reviewers": ["nhanish", "graphics-developer"],
+          "qaOwners": ["qa-lead"],
+          "readiness": "core",
+          "dependencies": ["phase-12-rosetta-stone-curriculum"],
+          "deliverables": ["telemetry schema", "support bundle schema", "compatibility database process", "regression intake workflow"],
+          "acceptanceGates": ["support-bundle-validate", "compatibility-update-workflow"],
+          "rosettaMappings": {
+            "vulkan": {"status": "supported", "note": "Operations loop includes Vulkan reports."},
+            "dx12": {"status": "supported", "note": "Operations loop includes DX12 reports."},
+            "webgpu": {"status": "supported", "note": "Operations loop includes WebGPU reports."}
+          }
+        }
+      ]
+    }
+  ]
+}

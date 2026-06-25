@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VRS Capability Fallback Policy",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "sourceInventory",
+    "roadmap",
+    "policy",
+    "capabilityRows",
+    "visualCorrectnessRows",
+    "backendCapabilityRows",
+    "counts",
+    "readinessGates"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceInventory": {"type": "string", "minLength": 1},
+    "roadmap": {"type": "object"},
+    "policy": {"type": "object"},
+    "capabilityRows": {"type": "array"},
+    "visualCorrectnessRows": {"type": "array"},
+    "backendCapabilityRows": {"type": "array"},
+    "counts": {
+      "type": "object",
+      "required": [
+        "capabilityRows",
+        "visualCorrectnessRows",
+        "backendCapabilityRows",
+        "fallbackCapabilityRows",
+        "fallbackBackendRows",
+        "vrsRequiredForCorrectnessRows",
+        "vrsDisabledBaselineRows",
+        "runtimeReadyCapabilityRows",
+        "runtimeReadyVisualCorrectnessRows",
+        "runtimeReadyBackends"
+      ],
+      "properties": {
+        "capabilityRows": {"type": "integer", "minimum": 5},
+        "visualCorrectnessRows": {"type": "integer", "minimum": 5},
+        "backendCapabilityRows": {"type": "integer", "minimum": 3},
+        "fallbackCapabilityRows": {"type": "integer", "minimum": 5},
+        "fallbackBackendRows": {"type": "integer", "minimum": 3},
+        "vrsRequiredForCorrectnessRows": {"const": 0},
+        "vrsDisabledBaselineRows": {"type": "integer", "minimum": 5},
+        "runtimeReadyCapabilityRows": {"const": 0},
+        "runtimeReadyVisualCorrectnessRows": {"const": 0},
+        "runtimeReadyBackends": {"const": 0}
+      },
+      "additionalProperties": false
+    },
+    "readinessGates": {"type": "array"}
+  },
+  "additionalProperties": false
+}

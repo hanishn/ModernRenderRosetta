@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resource Binding Layout Budgets Source",
+  "type": "object",
+  "required": ["$schema", "id", "sourceFoundation", "policy", "backendBudgets", "layoutBudgets", "validationGates"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceFoundation": {"type": "string", "minLength": 1},
+    "policy": {
+      "type": "object",
+      "required": [
+        "runtimeBindingBehaviorChanged",
+        "runtimeImplementationReady",
+        "webgpuBaselineRequired",
+        "rejectOverBudgetLayouts"
+      ],
+      "properties": {
+        "runtimeBindingBehaviorChanged": {"type": "boolean"},
+        "runtimeImplementationReady": {"type": "boolean"},
+        "webgpuBaselineRequired": {"type": "boolean"},
+        "rejectOverBudgetLayouts": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "backendBudgets": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["backend", "runtimeReady", "limitClasses"],
+        "properties": {
+          "backend": {"enum": ["vulkan", "dx12", "webgpu"]},
+          "runtimeReady": {"type": "boolean"},
+          "limitClasses": {
+            "type": "object",
+            "additionalProperties": {"type": "integer", "minimum": 1}
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "layoutBudgets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["layout", "declaredCount"],
+        "properties": {
+          "layout": {"type": "string", "minLength": 1},
+          "declaredCount": {"type": "integer", "minimum": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "validationGates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "evidence"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "status": {"enum": ["planned", "pass", "fail"]},
+          "evidence": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

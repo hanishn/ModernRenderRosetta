@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Async Backend Activation Matrix",
+  "type": "object",
+  "required": [
+    "$schema",
+    "graph",
+    "sourceBackendAdapters",
+    "sourceActivationPreflight",
+    "status",
+    "globalActivationAllowed",
+    "backendRows"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "graph": {"type": "string", "minLength": 1},
+    "sourceBackendAdapters": {"type": "string", "minLength": 1},
+    "sourceActivationPreflight": {"type": "string", "minLength": 1},
+    "status": {"enum": ["blocked_for_backend_activation"]},
+    "globalActivationAllowed": {"const": false},
+    "backendRows": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "backend",
+          "adapter",
+          "pass",
+          "requestedQueue",
+          "executionQueue",
+          "fallbackQueue",
+          "adapterMode",
+          "activationDecision",
+          "activationAllowed",
+          "effectiveSchedulerMode",
+          "effectiveAsyncEnabled",
+          "fallbackCompatible",
+          "denialReasonCount"
+        ],
+        "properties": {
+          "backend": {"enum": ["vulkan", "dx12", "webgpu"]},
+          "adapter": {"type": "string", "minLength": 1},
+          "pass": {"type": "string", "minLength": 1},
+          "requestedQueue": {"type": "string", "minLength": 1},
+          "executionQueue": {"type": "string", "minLength": 1},
+          "fallbackQueue": {"type": "string", "minLength": 1},
+          "adapterMode": {"enum": ["fallback"]},
+          "activationDecision": {"enum": ["denied"]},
+          "activationAllowed": {"const": false},
+          "effectiveSchedulerMode": {"enum": ["fallback"]},
+          "effectiveAsyncEnabled": {"const": false},
+          "fallbackCompatible": {"type": "boolean"},
+          "denialReasonCount": {"type": "integer", "minimum": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

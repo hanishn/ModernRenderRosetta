@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Feature Async Compute Acceptance Report",
+  "type": "object",
+  "required": ["$schema", "status", "feature", "gates", "counts", "artifacts", "errors"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "status": {"enum": ["pass", "fail"]},
+    "feature": {
+      "type": "object",
+      "required": ["id", "roadmapStatus", "readyToAccept", "runtimeAsyncEnabled", "acceptanceGates", "dependencies"],
+      "properties": {
+        "id": {"enum": ["feature-async-compute"]},
+        "roadmapStatus": {"type": "string", "minLength": 1},
+        "readyToAccept": {"type": "boolean"},
+        "runtimeAsyncEnabled": {"const": false},
+        "acceptanceGates": {
+          "type": "array",
+          "minItems": 2,
+          "items": {"enum": ["async-scheduler-validate", "measured-default-policy"]}
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      },
+      "additionalProperties": false
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "evidence", "command"],
+        "properties": {
+          "status": {"enum": ["pass", "fail"]},
+          "evidence": {"type": "string", "minLength": 1},
+          "command": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "acceptedDependencies",
+        "acceptedMilestones",
+        "backendRows",
+        "candidateRows",
+        "qualityGateSteps"
+      ],
+      "properties": {
+        "acceptedDependencies": {"type": "integer", "minimum": 1},
+        "acceptedMilestones": {"type": "integer", "minimum": 1},
+        "backendRows": {"type": "integer", "minimum": 3},
+        "candidateRows": {"type": "integer", "minimum": 1},
+        "qualityGateSteps": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "errors": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "additionalProperties": false
+}

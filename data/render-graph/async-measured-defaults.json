@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/render-graph/async-measured-defaults-source.schema.json",
+  "graph": "bootstrap-render-graph",
+  "sourceOfTruth": "Measured-default guardrail for async compute scheduler preparation.",
+  "evidenceRequired": {
+    "deviceTruthTable": true,
+    "gpuTiming": true,
+    "cpuTiming": true,
+    "regressionWindow": "future-ci-matrix"
+  },
+  "defaultDecision": {
+    "mode": "fallback",
+    "asyncEnabledByDefault": false,
+    "reason": "No device truth-table and timing evidence has been collected yet."
+  },
+  "candidateOverrides": [
+    {
+      "pass": "stats-prepare",
+      "mode": "fallback",
+      "asyncEnabledByDefault": false,
+      "reason": "Stats preparation remains an async architecture candidate, not a default async runtime path, until measured evidence exists."
+    }
+  ]
+}

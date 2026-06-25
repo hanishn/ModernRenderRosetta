@@ -1,0 +1,12 @@
+{
+  "name": "expected_failures",
+  "description": "Diagnostic validation suite for scenarios that must fail with structured reports, logs, and visual evidence.",
+  "expectFailures": true,
+  "scenarios": [
+    "tests/scenarios/failures/invalid_schema.json",
+    "tests/scenarios/failures/invalid_render_mode_schema.json",
+    "tests/scenarios/failures/missing_shader_asset.json",
+    "tests/scenarios/failures/runtime_expectation_failure.json",
+    "tests/scenarios/failures/visual_baseline_mismatch.json"
+  ]
+}

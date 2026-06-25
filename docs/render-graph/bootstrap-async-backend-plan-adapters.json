@@ -1,0 +1,86 @@
+{
+  "$schema": "schemas/render-graph/async-backend-plan-adapters.schema.json",
+  "graph": "bootstrap-render-graph",
+  "sourceAdapters": "data/render-graph/async-backend-plan-adapters.json",
+  "sourceCapabilityPolicy": "docs/render-graph/bootstrap-async-capability-policy.json",
+  "sourceMeasuredDefaults": "docs/render-graph/bootstrap-async-measured-defaults.json",
+  "adapterPolicy": {
+    "sharedPlanRequired": true,
+    "fallbackExecutionRequired": true,
+    "backendAsyncExecutionEnabled": false
+  },
+  "backendAdapters": [
+    {
+      "backend": "vulkan",
+      "adapter": "vulkan-single-queue-fallback",
+      "queueFamilyModel": "graphics-submit-with-compute-candidate-fallback",
+      "asyncCapability": "device-dependent",
+      "requestedQueue": "compute",
+      "executionQueue": "graphics",
+      "fallbackQueue": "graphics",
+      "mode": "fallback",
+      "asyncEnabled": false,
+      "sharedPlanCompatible": true,
+      "fallbackCompatible": true,
+      "candidatePlans": [
+        {
+          "pass": "stats-prepare",
+          "requestedQueue": "compute",
+          "executionQueue": "graphics",
+          "fallbackQueue": "graphics",
+          "mode": "fallback",
+          "asyncEnabled": false
+        }
+      ],
+      "notes": "Vulkan consumes the shared scheduler plan but submits the current async candidate through graphics fallback until device truth-table and timing evidence exists."
+    },
+    {
+      "backend": "dx12",
+      "adapter": "dx12-direct-queue-fallback",
+      "queueFamilyModel": "direct-queue-submit-with-compute-candidate-fallback",
+      "asyncCapability": "device-dependent",
+      "requestedQueue": "compute",
+      "executionQueue": "graphics",
+      "fallbackQueue": "graphics",
+      "mode": "fallback",
+      "asyncEnabled": false,
+      "sharedPlanCompatible": true,
+      "fallbackCompatible": true,
+      "candidatePlans": [
+        {
+          "pass": "stats-prepare",
+          "requestedQueue": "compute",
+          "executionQueue": "graphics",
+          "fallbackQueue": "graphics",
+          "mode": "fallback",
+          "asyncEnabled": false
+        }
+      ],
+      "notes": "D3D12 consumes the same scheduler plan shape but maps the current candidate to direct/graphics fallback until adapter evidence exists."
+    },
+    {
+      "backend": "webgpu",
+      "adapter": "webgpu-single-queue-fallback",
+      "queueFamilyModel": "single-queue-ordered-fallback",
+      "asyncCapability": "fallback-only",
+      "requestedQueue": "compute",
+      "executionQueue": "graphics",
+      "fallbackQueue": "graphics",
+      "mode": "fallback",
+      "asyncEnabled": false,
+      "sharedPlanCompatible": true,
+      "fallbackCompatible": true,
+      "candidatePlans": [
+        {
+          "pass": "stats-prepare",
+          "requestedQueue": "compute",
+          "executionQueue": "graphics",
+          "fallbackQueue": "graphics",
+          "mode": "fallback",
+          "asyncEnabled": false
+        }
+      ],
+      "notes": "WebGPU shipping baseline consumes the shared plan as ordered single-queue fallback without a separate async execution path."
+    }
+  ]
+}

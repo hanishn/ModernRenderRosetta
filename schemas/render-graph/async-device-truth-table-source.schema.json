@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Async Device Truth Table Source",
+  "type": "object",
+  "required": ["$schema", "graph", "sourceOfTruth", "truthTablePolicy", "requiredEvidence", "backends"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "graph": {"type": "string", "minLength": 1},
+    "sourceOfTruth": {"type": "string", "minLength": 1},
+    "truthTablePolicy": {
+      "type": "object",
+      "required": ["measurementRequiredBeforeAsyncDefault", "allowUnknownDevices", "unknownDeviceMode", "backendAsyncExecutionEnabled"],
+      "properties": {
+        "measurementRequiredBeforeAsyncDefault": {"type": "boolean"},
+        "allowUnknownDevices": {"type": "boolean"},
+        "unknownDeviceMode": {"enum": ["fallback"]},
+        "backendAsyncExecutionEnabled": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "requiredEvidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "backends": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["id", "truthTableRequired", "measuredDevices"],
+        "properties": {
+          "id": {"enum": ["vulkan", "dx12", "webgpu"]},
+          "truthTableRequired": {"type": "boolean"},
+          "measuredDevices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "deviceIdentity",
+                "driverVersion",
+                "queueFamilyTopology",
+                "gpuTiming",
+                "cpuTiming",
+                "regressionWindow",
+                "asyncDefaultAllowed"
+              ],
+              "properties": {
+                "deviceIdentity": {
+                  "type": "object",
+                  "required": ["vendorId", "deviceId", "deviceName"],
+                  "properties": {
+                    "vendorId": {"type": "string", "minLength": 1},
+                    "deviceId": {"type": "string", "minLength": 1},
+                    "deviceName": {"type": "string", "minLength": 1}
+                  },
+                  "additionalProperties": false
+                },
+                "driverVersion": {"type": "string", "minLength": 1},
+                "queueFamilyTopology": {
+                  "type": "object",
+                  "required": [
+                    "graphicsQueueCount",
+                    "computeQueueCount",
+                    "asyncComputeQueueCount",
+                    "sharedGraphicsComputeQueue"
+                  ],
+                  "properties": {
+                    "graphicsQueueCount": {"type": "integer", "minimum": 0},
+                    "computeQueueCount": {"type": "integer", "minimum": 0},
+                    "asyncComputeQueueCount": {"type": "integer", "minimum": 0},
+                    "sharedGraphicsComputeQueue": {"type": "boolean"}
+                  },
+                  "additionalProperties": false
+                },
+                "gpuTiming": {
+                  "type": "object",
+                  "required": ["sampleCount", "medianMicroseconds", "p95Microseconds"],
+                  "properties": {
+                    "sampleCount": {"type": "integer", "minimum": 1},
+                    "medianMicroseconds": {"type": "integer", "minimum": 0},
+                    "p95Microseconds": {"type": "integer", "minimum": 0}
+                  },
+                  "additionalProperties": false
+                },
+                "cpuTiming": {
+                  "type": "object",
+                  "required": ["sampleCount", "medianMicroseconds", "p95Microseconds"],
+                  "properties": {
+                    "sampleCount": {"type": "integer", "minimum": 1},
+                    "medianMicroseconds": {"type": "integer", "minimum": 0},
+                    "p95Microseconds": {"type": "integer", "minimum": 0}
+                  },
+                  "additionalProperties": false
+                },
+                "regressionWindow": {
+                  "type": "object",
+                  "required": ["baselineId", "maxRegressionBasisPoints"],
+                  "properties": {
+                    "baselineId": {"type": "string", "minLength": 1},
+                    "maxRegressionBasisPoints": {"type": "integer", "minimum": 0}
+                  },
+                  "additionalProperties": false
+                },
+                "asyncDefaultAllowed": {"type": "boolean"}
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

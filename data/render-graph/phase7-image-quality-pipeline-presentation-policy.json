@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schemas/render-graph/phase7-image-quality-pipeline-presentation-policy.schema.json",
+  "markdown": {
+    "title": "Phase 7 Image Quality Pipeline Acceptance Report",
+    "intro": "Generated from roadmap, image-quality golden inventory, VRS fallback policy matrix, and quality-gate evidence. Do not hand-edit.",
+    "sections": {
+      "gates": "Gates",
+      "counts": "Counts",
+      "artifacts": "Artifacts",
+      "errors": "Errors"
+    },
+    "labels": {
+      "status": "Status",
+      "milestone": "Milestone",
+      "roadmapStatus": "Roadmap status",
+      "readyToAccept": "Ready to accept",
+      "runtimeImageQualityBehaviorChanged": "Runtime image-quality behavior changed",
+      "runtimeVrsBehaviorChanged": "Runtime VRS behavior changed",
+      "runtimeReadyGoldenCategories": "Runtime-ready golden categories",
+      "runtimeReadyVrsBackends": "Runtime-ready VRS backends"
+    },
+    "tables": {
+      "gates": ["Gate", "Status", "Evidence", "Repro command"]
+    }
+  },
+  "cliSummary": {
+    "fields": [
+      {"key": "status", "source": "status.pass"},
+      {"key": "checked", "source": "args.check"},
+      {"key": "report", "source": "artifact.report"},
+      {"key": "markdown", "source": "artifact.markdown"},
+      {"key": "readyToAccept", "source": "milestone.readyToAccept"},
+      {"key": "runtimeImageQualityBehaviorChanged", "source": "milestone.runtimeImageQualityBehaviorChanged"},
+      {"key": "runtimeVrsBehaviorChanged", "source": "milestone.runtimeVrsBehaviorChanged"},
+      {"key": "runtimeReadyControls", "source": "milestone.runtimeReadyControls"},
+      {"key": "runtimeReadyToleranceProfiles", "source": "milestone.runtimeReadyToleranceProfiles"},
+      {"key": "runtimeReadyGoldenCategories", "source": "milestone.runtimeReadyGoldenCategories"},
+      {"key": "runtimeReadyGoldenBackends", "source": "milestone.runtimeReadyGoldenBackends"},
+      {"key": "runtimeReadyVrsCategories", "source": "milestone.runtimeReadyVrsCategories"},
+      {"key": "runtimeReadyVrsBackends", "source": "milestone.runtimeReadyVrsBackends"},
+      {"key": "gates", "source": "gates.sorted"}
+    ]
+  }
+}

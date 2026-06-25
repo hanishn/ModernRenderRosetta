@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Quality Gate Inventory Family Audit",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "generatedBy",
+    "inventories",
+    "policySources",
+    "totals",
+    "qualityGateProjection"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "enum": [
+        "schemas/qa/quality-gate-inventory-family-audit.schema.json"
+      ]
+    },
+    "generatedBy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "inventories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "dataPath",
+          "schemaPath",
+          "collectionKey",
+          "rowCount",
+          "requiredRowCount",
+          "projectedStepCount",
+          "stageCounts"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+          },
+          "dataPath": {
+            "type": "string",
+            "minLength": 1
+          },
+          "schemaPath": {
+            "type": "string",
+            "minLength": 1
+          },
+          "collectionKey": {
+            "type": "string",
+            "enum": [
+              "commands",
+              "requirements"
+            ]
+          },
+          "rowCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "requiredRowCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "projectedStepCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "stageCounts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "stage",
+                "rowCount",
+                "requiredRowCount",
+                "projectedStepCount"
+              ],
+              "properties": {
+                "stage": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rowCount": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "requiredRowCount": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "projectedStepCount": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "policySources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "dataPath",
+          "schemaPath",
+          "policyKeys",
+          "artifactPathCount",
+          "cliSummaryFieldCount",
+          "markdownLabelCount",
+          "markdownSectionCount",
+          "contractEvidenceSectionCount"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+          },
+          "dataPath": {
+            "type": "string",
+            "minLength": 1
+          },
+          "schemaPath": {
+            "type": "string",
+            "minLength": 1
+          },
+          "policyKeys": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "artifactPathCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cliSummaryFieldCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "markdownLabelCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "markdownSectionCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "contractEvidenceSectionCount": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "inventoryCount",
+        "policySourceCount",
+        "rowCount",
+        "requiredRowCount",
+        "projectedStepCount"
+      ],
+      "properties": {
+        "inventoryCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "policySourceCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rowCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "requiredRowCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "projectedStepCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "qualityGateProjection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "preset",
+        "totalSteps",
+        "commandSteps",
+        "checkSteps",
+        "inventoryProjectedCommandSteps",
+        "nonInventoryCheckSteps"
+      ],
+      "properties": {
+        "preset": {
+          "type": "string",
+          "minLength": 1
+        },
+        "totalSteps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "commandSteps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "checkSteps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "inventoryProjectedCommandSteps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "nonInventoryCheckSteps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

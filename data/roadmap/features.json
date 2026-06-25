@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schemas/roadmap/features.schema.json",
+  "features": [
+    {
+      "id": "feature-data-driven-everything",
+      "name": "Data-driven everything",
+      "category": "workflow",
+      "phase": "phase-0",
+      "readiness": "core",
+      "owners": ["graphics-developer", "tools-engineer"],
+      "reviewers": ["nhanish"],
+      "qaOwners": ["qa-lead"],
+      "dependencies": [],
+      "acceptanceGates": ["magic-number-policy-expansion", "schema-backed-config"]
+    },
+    {
+      "id": "feature-qa-report-presentation-policy-inventory",
+      "name": "QA report presentation policy inventory enforcement",
+      "category": "workflow",
+      "phase": "phase-0",
+      "readiness": "core",
+      "owners": ["graphics-developer", "tools-engineer"],
+      "reviewers": ["nhanish", "qa-lead"],
+      "qaOwners": ["qa-lead"],
+      "dependencies": ["feature-data-driven-everything"],
+      "acceptanceGates": ["presentation-policy-inventory-check", "quality-gate-inventory-family-audit", "quality-gate-pass"]
+    },
+    {
+      "id": "feature-frame-graph",
+      "name": "Dynamic frame graph",
+      "category": "architecture",
+      "phase": "phase-1",
+      "readiness": "core",
+      "owners": ["graphics-developer"],
+      "reviewers": ["nhanish", "tools-engineer"],
+      "qaOwners": ["qa-lead"],
+      "dependencies": ["feature-data-driven-everything"],
+      "acceptanceGates": ["frame-graph-validate", "graph-docs-fresh"]
+    },
+    {
+      "id": "feature-async-compute",
+      "name": "Async compute architecture",
+      "category": "architecture",
+      "phase": "phase-1",
+      "readiness": "core",
+      "owners": ["graphics-developer"],
+      "reviewers": ["nhanish", "tools-engineer"],
+      "qaOwners": ["qa-lead"],
+      "dependencies": ["feature-frame-graph"],
+      "acceptanceGates": ["async-scheduler-validate", "measured-default-policy"]
+    },
+    {
+      "id": "feature-bindless-bounded-fallback",
+      "name": "Descriptor indexing and bounded fallback",
+      "category": "architecture",
+      "phase": "phase-2",
+      "readiness": "broad",
+      "owners": ["graphics-developer"],
+      "reviewers": ["nhanish", "tools-engineer"],
+      "qaOwners": ["qa-lead"],
+      "dependencies": ["feature-async-compute"],
+      "acceptanceGates": ["binding-schema-validate", "webgpu-fallback-path"]
+    },
+    {
+      "id": "feature-vrs",
+      "name": "Variable rate shading",
+      "category": "rendering",
+      "phase": "phase-7",
+      "readiness": "optional",
+      "owners": ["graphics-developer"],
+      "reviewers": ["nhanish"],
+      "qaOwners": ["qa-lead"],
+      "dependencies": ["feature-frame-graph"],
+      "acceptanceGates": ["capability-policy", "visual-correctness-without-vrs"]
+    }
+  ]
+}

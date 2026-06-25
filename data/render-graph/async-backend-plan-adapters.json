@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schemas/render-graph/async-backend-plan-adapters-source.schema.json",
+  "graph": "bootstrap-render-graph",
+  "sourceOfTruth": "Backend-facing async scheduler fallback adapter contract for Vulkan, DX12, and WebGPU.",
+  "adapterPolicy": {
+    "sharedPlanRequired": true,
+    "fallbackExecutionRequired": true,
+    "backendAsyncExecutionEnabled": false
+  },
+  "backends": [
+    {
+      "id": "vulkan",
+      "adapter": "vulkan-single-queue-fallback",
+      "queueFamilyModel": "graphics-submit-with-compute-candidate-fallback",
+      "requiredExecutionQueue": "graphics",
+      "notes": "Vulkan consumes the shared scheduler plan but submits the current async candidate through graphics fallback until device truth-table and timing evidence exists."
+    },
+    {
+      "id": "dx12",
+      "adapter": "dx12-direct-queue-fallback",
+      "queueFamilyModel": "direct-queue-submit-with-compute-candidate-fallback",
+      "requiredExecutionQueue": "graphics",
+      "notes": "D3D12 consumes the same scheduler plan shape but maps the current candidate to direct/graphics fallback until adapter evidence exists."
+    },
+    {
+      "id": "webgpu",
+      "adapter": "webgpu-single-queue-fallback",
+      "queueFamilyModel": "single-queue-ordered-fallback",
+      "requiredExecutionQueue": "graphics",
+      "notes": "WebGPU shipping baseline consumes the shared plan as ordered single-queue fallback without a separate async execution path."
+    }
+  ]
+}

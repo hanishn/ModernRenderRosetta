@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Phase 3 Pipeline Shader Architecture Acceptance Report",
+  "type": "object",
+  "required": ["$schema", "status", "milestone", "gates", "counts", "artifacts", "errors"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "status": {"enum": ["pass", "fail"]},
+    "milestone": {
+      "type": "object",
+      "required": [
+        "id",
+        "roadmapStatus",
+        "readyToAccept",
+        "runtimePipelineBehaviorChanged",
+        "runtimeReadyBackends",
+        "runtimeReadyVariantFamilies",
+        "runtimeReadyInterfaces",
+        "runtimeReadyVariantCaches",
+        "runtimeReadyBackendCaches",
+        "runtimeReadyVariantStates",
+        "runtimeReadyBackendStates",
+        "acceptanceGates"
+      ],
+      "properties": {
+        "id": {"enum": ["phase-3-pipeline-shader-architecture"]},
+        "roadmapStatus": {"type": "string", "minLength": 1},
+        "readyToAccept": {"type": "boolean"},
+        "runtimePipelineBehaviorChanged": {"const": false},
+        "runtimeReadyBackends": {"const": 0},
+        "runtimeReadyVariantFamilies": {"const": 0},
+        "runtimeReadyInterfaces": {"const": 0},
+        "runtimeReadyVariantCaches": {"const": 0},
+        "runtimeReadyBackendCaches": {"const": 0},
+        "runtimeReadyVariantStates": {"const": 0},
+        "runtimeReadyBackendStates": {"const": 0},
+        "acceptanceGates": {
+          "type": "array",
+          "minItems": 2,
+          "items": {"enum": ["shader-contract-validate", "pipeline-cache-hash-validate"]}
+        }
+      },
+      "additionalProperties": false
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "evidence", "command"],
+        "properties": {
+          "status": {"enum": ["pass", "fail"]},
+          "evidence": {"type": "string", "minLength": 1},
+          "command": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "pipelineClasses",
+        "variantFamilies",
+        "shaderInterfaces",
+        "descriptorBindings",
+        "vertexInputs",
+        "hashInputs",
+        "stateFamilies",
+        "stateRows",
+        "backends",
+        "runtimeReadyBackends",
+        "runtimeReadyVariantFamilies",
+        "runtimeReadyInterfaces",
+        "runtimeReadyVariantCaches",
+        "runtimeReadyBackendCaches",
+        "runtimeReadyVariantStates",
+        "runtimeReadyBackendStates",
+        "qualityGateSteps"
+      ],
+      "properties": {
+        "pipelineClasses": {"type": "integer", "minimum": 2},
+        "variantFamilies": {"type": "integer", "minimum": 3},
+        "shaderInterfaces": {"type": "integer", "minimum": 1},
+        "descriptorBindings": {"type": "integer", "minimum": 4},
+        "vertexInputs": {"type": "integer", "minimum": 9},
+        "hashInputs": {"type": "integer", "minimum": 7},
+        "stateFamilies": {"type": "integer", "minimum": 7},
+        "stateRows": {"type": "integer", "minimum": 7},
+        "backends": {"type": "integer", "minimum": 3},
+        "runtimeReadyBackends": {"const": 0},
+        "runtimeReadyVariantFamilies": {"const": 0},
+        "runtimeReadyInterfaces": {"const": 0},
+        "runtimeReadyVariantCaches": {"const": 0},
+        "runtimeReadyBackendCaches": {"const": 0},
+        "runtimeReadyVariantStates": {"const": 0},
+        "runtimeReadyBackendStates": {"const": 0},
+        "qualityGateSteps": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "errors": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "additionalProperties": false
+}

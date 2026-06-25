@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Phase 5 Content Pipeline Foundation Acceptance Report",
+  "type": "object",
+  "required": ["$schema", "status", "milestone", "gates", "counts", "artifacts", "errors"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "status": {"enum": ["pass", "fail"]},
+    "milestone": {
+      "type": "object",
+      "required": [
+        "id",
+        "roadmapStatus",
+        "readyToAccept",
+        "runtimeAssetLoadingBehaviorChanged",
+        "runtimeReadySourceCategories",
+        "runtimeReadyDerivedCategories",
+        "runtimeReadyBackends",
+        "runtimeReadyToolInputs",
+        "runtimeReadyBuildRows",
+        "runtimeReadyHashRows",
+        "runtimeReadyReportRows",
+        "runtimeReadySampleReports",
+        "acceptanceGates"
+      ],
+      "properties": {
+        "id": {"enum": ["phase-5-content-pipeline-foundation"]},
+        "roadmapStatus": {"type": "string", "minLength": 1},
+        "readyToAccept": {"type": "boolean"},
+        "runtimeAssetLoadingBehaviorChanged": {"const": false},
+        "runtimeReadySourceCategories": {"const": 0},
+        "runtimeReadyDerivedCategories": {"const": 0},
+        "runtimeReadyBackends": {"const": 0},
+        "runtimeReadyToolInputs": {"const": 0},
+        "runtimeReadyBuildRows": {"const": 0},
+        "runtimeReadyHashRows": {"const": 0},
+        "runtimeReadyReportRows": {"const": 0},
+        "runtimeReadySampleReports": {"const": 0},
+        "acceptanceGates": {
+          "type": "array",
+          "minItems": 2,
+          "items": {"enum": ["asset-build-reproducible", "asset-report-schema"]}
+        }
+      },
+      "additionalProperties": false
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "evidence", "command"],
+        "properties": {
+          "status": {"enum": ["pass", "fail"]},
+          "evidence": {"type": "string", "minLength": 1},
+          "command": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "sourceAssetCategories",
+        "derivedAssetCategories",
+        "backendParityRows",
+        "toolInputs",
+        "buildRows",
+        "artifactHashRows",
+        "reportFields",
+        "reportRows",
+        "backendReportRows",
+        "sampleReports",
+        "invalidCases",
+        "runtimeReadySourceCategories",
+        "runtimeReadyDerivedCategories",
+        "runtimeReadyBackends",
+        "runtimeReadyToolInputs",
+        "runtimeReadyBuildRows",
+        "runtimeReadyHashRows",
+        "runtimeReadyReportRows",
+        "runtimeReadySampleReports",
+        "qualityGateSteps"
+      ],
+      "properties": {
+        "sourceAssetCategories": {"type": "integer", "minimum": 5},
+        "derivedAssetCategories": {"type": "integer", "minimum": 5},
+        "backendParityRows": {"type": "integer", "minimum": 3},
+        "toolInputs": {"type": "integer", "minimum": 5},
+        "buildRows": {"type": "integer", "minimum": 5},
+        "artifactHashRows": {"type": "integer", "minimum": 5},
+        "reportFields": {"type": "integer", "minimum": 8},
+        "reportRows": {"type": "integer", "minimum": 5},
+        "backendReportRows": {"type": "integer", "minimum": 3},
+        "sampleReports": {"type": "integer", "minimum": 5},
+        "invalidCases": {"type": "integer", "minimum": 5},
+        "runtimeReadySourceCategories": {"const": 0},
+        "runtimeReadyDerivedCategories": {"const": 0},
+        "runtimeReadyBackends": {"const": 0},
+        "runtimeReadyToolInputs": {"const": 0},
+        "runtimeReadyBuildRows": {"const": 0},
+        "runtimeReadyHashRows": {"const": 0},
+        "runtimeReadyReportRows": {"const": 0},
+        "runtimeReadySampleReports": {"const": 0},
+        "qualityGateSteps": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "errors": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "additionalProperties": false
+}

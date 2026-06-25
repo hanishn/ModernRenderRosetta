@@ -1,0 +1,1694 @@
+{
+    "name": "headless-textured-cubes",
+    "feature": "Headless GPU rendering of animated textured cubes produces screenshots, frame-diff evidence, metadata, clean JSONL logs, and clean resource teardown.",
+    "render": {
+        "mode": "headless-gpu",
+        "scene": "textured-cubes",
+        "frames": 6,
+        "width": 960,
+        "height": 640,
+        "requireScreenshot": true,
+        "requireFrameDiff": true,
+        "view": "isometric",
+        "cameraDistance": "3.10",
+        "cameraFov": "38.00",
+        "animationTime": "1.25",
+        "renderMode": "normal",
+        "baseline": "tests/baselines/headless_textured_cubes_normal.ppm",
+        "baselineMaxChangedByteRatio": 0.0,
+        "baselineMaxMeanByteDelta": 0.0
+    },
+    "expectations": {
+        "events": [
+            {
+                "category": "app.lifecycle",
+                "severity": "Info",
+                "messageContains": "Log filter configuration",
+                "context": {
+                    "logFilter": {
+                        "include": [],
+                        "exclude": [],
+                        "minSeverity": "Debug"
+                    }
+                }
+            },
+            {
+                "category": "renderer.render_graph.contract",
+                "severity": "Info",
+                "messageContains": "Render graph contract package",
+                "context": {
+                    "renderGraphContract": {
+                        "packageVersion": 1,
+                        "graphId": "bootstrap-render-graph",
+                        "packagePath": "docs/render-graph/bootstrap-contract-package.json",
+                        "queueCount": 2,
+                        "resourceCount": 4,
+                        "passCount": 4,
+                        "scheduleEntryCount": 4,
+                        "queueIds": [
+                            "graphics",
+                            "compute"
+                        ],
+                        "passIds": [
+                            "scene-depth-prepass",
+                            "scene-color-pass",
+                            "stats-prepare",
+                            "present-composite"
+                        ],
+                        "schedulePassIds": [
+                            "scene-depth-prepass",
+                            "scene-color-pass",
+                            "stats-prepare",
+                            "present-composite"
+                        ],
+                        "scheduleQueueIds": [
+                            "graphics",
+                            "graphics",
+                            "compute",
+                            "graphics"
+                        ],
+                        "scheduleFallbackQueueIds": [
+                            "",
+                            "",
+                            "graphics",
+                            ""
+                        ],
+                        "scheduleAsyncCandidatePassIds": [
+                            "stats-prepare"
+                        ],
+                        "selfCheckPassed": true,
+                        "selfCheckStatus": "passed",
+                        "asyncSchedulerPlanPassIds": [
+                            "stats-prepare"
+                        ],
+                        "asyncSchedulerPlanRequestedQueueIds": [
+                            "compute"
+                        ],
+                        "asyncSchedulerPlanExecutionQueueIds": [
+                            "graphics"
+                        ],
+                        "asyncSchedulerPlanModes": [
+                            "fallback"
+                        ],
+                        "asyncSchedulerPlanFallbackReasons": [
+                            "Stats preparation remains an async architecture candidate, not a default async runtime path, until measured evidence exists."
+                        ],
+                        "asyncSchedulerPlanActivationAllowed": [
+                            false
+                        ],
+                        "asyncSchedulerPlanActivationDecisions": [
+                            "denied"
+                        ],
+                        "asyncSchedulerPlanActivationReasons": [
+                            "Async scheduler activation requires unblocked readiness, measured backend evidence, compute execution, write approval, and async defaults."
+                        ],
+                        "asyncSchedulerPlanAnyAsyncEnabled": false,
+                        "asyncSchedulerPlanSingleQueueFallback": true,
+                        "asyncBackendAdapterBackendIds": [
+                            "vulkan",
+                            "dx12",
+                            "webgpu"
+                        ],
+                        "asyncBackendAdapterAdapterIds": [
+                            "vulkan-single-queue-fallback",
+                            "dx12-direct-queue-fallback",
+                            "webgpu-single-queue-fallback"
+                        ],
+                        "asyncBackendAdapterPassIds": [
+                            "stats-prepare",
+                            "stats-prepare",
+                            "stats-prepare"
+                        ],
+                        "asyncBackendAdapterRequestedQueueIds": [
+                            "compute",
+                            "compute",
+                            "compute"
+                        ],
+                        "asyncBackendAdapterExecutionQueueIds": [
+                            "graphics",
+                            "graphics",
+                            "graphics"
+                        ],
+                        "asyncBackendAdapterFallbackQueueIds": [
+                            "graphics",
+                            "graphics",
+                            "graphics"
+                        ],
+                        "asyncBackendAdapterModes": [
+                            "fallback",
+                            "fallback",
+                            "fallback"
+                        ],
+                        "asyncBackendAdapterCapabilities": [
+                            "device-dependent",
+                            "device-dependent",
+                            "fallback-only"
+                        ],
+                        "asyncBackendAdapterAsyncEnabled": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncBackendAdapterSharedPlanCompatible": [
+                            true,
+                            true,
+                            true
+                        ],
+                        "asyncBackendAdapterFallbackCompatible": [
+                            true,
+                            true,
+                            true
+                        ],
+                        "asyncBackendActivationMatrixPath": "docs/render-graph/bootstrap-async-backend-activation-matrix.json",
+                        "asyncBackendActivationMatrixStatus": "blocked_for_backend_activation",
+                        "asyncBackendActivationMatrixGlobalActivationAllowed": false,
+                        "asyncBackendActivationMatrixBackendIds": [
+                            "vulkan",
+                            "dx12",
+                            "webgpu"
+                        ],
+                        "asyncBackendActivationMatrixAdapterIds": [
+                            "vulkan-single-queue-fallback",
+                            "dx12-direct-queue-fallback",
+                            "webgpu-single-queue-fallback"
+                        ],
+                        "asyncBackendActivationMatrixPassIds": [
+                            "stats-prepare",
+                            "stats-prepare",
+                            "stats-prepare"
+                        ],
+                        "asyncBackendActivationMatrixRequestedQueueIds": [
+                            "compute",
+                            "compute",
+                            "compute"
+                        ],
+                        "asyncBackendActivationMatrixExecutionQueueIds": [
+                            "graphics",
+                            "graphics",
+                            "graphics"
+                        ],
+                        "asyncBackendActivationMatrixFallbackQueueIds": [
+                            "graphics",
+                            "graphics",
+                            "graphics"
+                        ],
+                        "asyncBackendActivationMatrixAdapterModes": [
+                            "fallback",
+                            "fallback",
+                            "fallback"
+                        ],
+                        "asyncBackendActivationMatrixDecisions": [
+                            "denied",
+                            "denied",
+                            "denied"
+                        ],
+                        "asyncBackendActivationMatrixAllowed": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncBackendActivationMatrixEffectiveModes": [
+                            "fallback",
+                            "fallback",
+                            "fallback"
+                        ],
+                        "asyncBackendActivationMatrixEffectiveAsyncEnabled": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncBackendActivationMatrixFallbackCompatible": [
+                            true,
+                            true,
+                            true
+                        ],
+                        "asyncBackendActivationMatrixDenialReasonCounts": [
+                            6,
+                            6,
+                            6
+                        ],
+                        "asyncDeviceTruthTablePath": "docs/render-graph/bootstrap-async-device-truth-table.json",
+                        "asyncDeviceTruthTableMeasuredDeviceCount": 0,
+                        "asyncDeviceTruthTableMeasurementRequiredBeforeAsyncDefault": true,
+                        "asyncDeviceTruthTableAllowUnknownDevices": true,
+                        "asyncDeviceTruthTableUnknownDeviceMode": "fallback",
+                        "asyncDeviceTruthTableBackendAsyncExecutionEnabled": false,
+                        "asyncDeviceTruthTableAsyncDefaultAllowed": false,
+                        "asyncDeviceTruthTableRequiredEvidence": [
+                            "device-identity",
+                            "driver-version",
+                            "queue-family-topology",
+                            "gpu-timing",
+                            "cpu-timing",
+                            "regression-window"
+                        ],
+                        "asyncDeviceTruthTableBackendIds": [
+                            "vulkan",
+                            "dx12",
+                            "webgpu"
+                        ],
+                        "asyncDeviceTruthTableAsyncCapabilities": [
+                            "device-dependent",
+                            "device-dependent",
+                            "fallback-only"
+                        ],
+                        "asyncDeviceTruthTableAdapterIds": [
+                            "vulkan-single-queue-fallback",
+                            "dx12-direct-queue-fallback",
+                            "webgpu-single-queue-fallback"
+                        ],
+                        "asyncDeviceTruthTableRequired": [
+                            true,
+                            true,
+                            true
+                        ],
+                        "asyncDeviceTruthTableMeasuredDeviceCounts": [
+                            0,
+                            0,
+                            0
+                        ],
+                        "asyncDeviceTruthTableUnknownDeviceModes": [
+                            "fallback",
+                            "fallback",
+                            "fallback"
+                        ],
+                        "asyncDeviceTruthTableAsyncDefaultAllowedByBackend": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncDeviceTruthTableFallbackCompatible": [
+                            true,
+                            true,
+                            true
+                        ],
+                        "asyncDeviceIdentityCapturePath": "docs/render-graph/bootstrap-async-device-identity-capture.json",
+                        "asyncDeviceIdentityCaptureDryRunOnly": true,
+                        "asyncDeviceIdentityCaptureAllowUnknownDevices": true,
+                        "asyncDeviceIdentityCaptureUnknownDeviceMode": "fallback",
+                        "asyncDeviceIdentityCaptureBackendAsyncExecutionEnabled": false,
+                        "asyncDeviceIdentityCaptureWritesTruthTableRows": false,
+                        "asyncDeviceIdentityCaptureAsyncDefaultAllowed": false,
+                        "asyncDeviceIdentityCaptureOutputRowReadyCount": 0,
+                        "asyncDeviceIdentityCaptureRequiredEvidence": [
+                            "device-identity",
+                            "driver-version",
+                            "queue-family-topology",
+                            "gpu-timing",
+                            "cpu-timing",
+                            "regression-window"
+                        ],
+                        "asyncDeviceIdentityCaptureCapturedEvidence": [
+                            "device-identity",
+                            "driver-version",
+                            "queue-family-topology"
+                        ],
+                        "asyncDeviceIdentityCaptureDeferredEvidence": [
+                            "gpu-timing",
+                            "cpu-timing",
+                            "regression-window"
+                        ],
+                        "asyncDeviceIdentityCaptureBackendIds": [
+                            "vulkan",
+                            "dx12",
+                            "webgpu"
+                        ],
+                        "asyncDeviceIdentityCaptureModes": [
+                            "dry-run",
+                            "dry-run",
+                            "dry-run"
+                        ],
+                        "asyncDeviceIdentityCaptureDeviceIdentitySources": [
+                            "VkPhysicalDeviceProperties",
+                            "DXGI_ADAPTER_DESC",
+                            "GPUAdapterInfo"
+                        ],
+                        "asyncDeviceIdentityCaptureDriverVersionSources": [
+                            "VkPhysicalDeviceProperties.driverVersion",
+                            "DXGI adapter driver version query",
+                            "browser adapter info when available"
+                        ],
+                        "asyncDeviceIdentityCaptureQueueTopologySources": [
+                            "vkGetPhysicalDeviceQueueFamilyProperties",
+                            "D3D12 command queue capability probe",
+                            "WebGPU queue model"
+                        ],
+                        "asyncDeviceIdentityCaptureOutputRowReady": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncDeviceIdentityCaptureAsyncDefaultAllowedByBackend": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncTimingEvidenceCapturePath": "docs/render-graph/bootstrap-async-timing-evidence-capture.json",
+                        "asyncTimingEvidenceCaptureDryRunOnly": true,
+                        "asyncTimingEvidenceCaptureAllowUnknownDevices": true,
+                        "asyncTimingEvidenceCaptureUnknownDeviceMode": "fallback",
+                        "asyncTimingEvidenceCaptureBackendAsyncExecutionEnabled": false,
+                        "asyncTimingEvidenceCaptureMeasurementExecutionEnabled": false,
+                        "asyncTimingEvidenceCaptureWritesTruthTableRows": false,
+                        "asyncTimingEvidenceCaptureAsyncDefaultAllowed": false,
+                        "asyncTimingEvidenceCaptureMeasurementOutputReadyCount": 0,
+                        "asyncTimingEvidenceCaptureOutputRowReadyCount": 0,
+                        "asyncTimingEvidenceCaptureRequiredEvidence": [
+                            "device-identity",
+                            "driver-version",
+                            "queue-family-topology",
+                            "gpu-timing",
+                            "cpu-timing",
+                            "regression-window"
+                        ],
+                        "asyncTimingEvidenceCapturePrerequisiteEvidence": [
+                            "device-identity",
+                            "driver-version",
+                            "queue-family-topology"
+                        ],
+                        "asyncTimingEvidenceCaptureCapturedEvidence": [
+                            "gpu-timing",
+                            "cpu-timing",
+                            "regression-window"
+                        ],
+                        "asyncTimingEvidenceCaptureBackendIds": [
+                            "vulkan",
+                            "dx12",
+                            "webgpu"
+                        ],
+                        "asyncTimingEvidenceCaptureModes": [
+                            "dry-run",
+                            "dry-run",
+                            "dry-run"
+                        ],
+                        "asyncTimingEvidenceCaptureGpuTimingSources": [
+                            "VkQueryPool timestamp queries",
+                            "D3D12 timestamp query heap",
+                            "WebGPU timestamp query when available"
+                        ],
+                        "asyncTimingEvidenceCaptureCpuTimingSources": [
+                            "host monotonic frame phase timer",
+                            "host monotonic frame phase timer",
+                            "browser performance timeline"
+                        ],
+                        "asyncTimingEvidenceCaptureRegressionWindowSources": [
+                            "quality gate scenario timing history",
+                            "quality gate scenario timing history",
+                            "browser scenario timing history"
+                        ],
+                        "asyncTimingEvidenceCaptureMeasurementOutputReady": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncTimingEvidenceCaptureOutputRowReady": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncTimingEvidenceCaptureAsyncDefaultAllowedByBackend": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncTimingSampleExportContractPath": "data/render-graph/async-timing-sample-export-contract.json",
+                        "asyncTimingSampleExportDryRunOnly": true,
+                        "asyncTimingSampleExportRuntimeWritesEnabled": false,
+                        "asyncTimingSampleExportMeasurementExecutionEnabled": false,
+                        "asyncTimingSampleExportWritesTruthTableRows": false,
+                        "asyncTimingSampleExportAsyncDefaultAllowed": false,
+                        "asyncTimingSampleExportAllowUnknownDevices": true,
+                        "asyncTimingSampleExportUnknownDeviceMode": "fallback",
+                        "asyncTimingSampleExportRoot": "build/async-timing-samples",
+                        "asyncTimingSampleExportSampleFilePattern": "build/async-timing-samples/{backend}/{deviceHash}/timing-sample.json",
+                        "asyncTimingSampleExportManifestFile": "build/async-timing-samples/manifest.json",
+                        "asyncTimingSampleExportSchema": "schemas/render-graph/async-timing-samples.schema.json",
+                        "asyncTimingSampleExportManifestFilesRepoRelative": true,
+                        "asyncTimingSampleExportManifestFilesMatchPattern": true,
+                        "asyncTimingSampleExportManifestFilesValidateAgainstSchema": true,
+                        "asyncTimingSampleExportManifestRequiredFields": [
+                            "schema",
+                            "graph",
+                            "capturePlan",
+                            "generatedUtc",
+                            "runtimeWritesEnabled",
+                            "sampleFiles"
+                        ],
+                        "asyncTimingSampleExportBackendIds": [
+                            "vulkan",
+                            "dx12",
+                            "webgpu"
+                        ],
+                        "asyncTimingSampleExportRuntimeReady": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncTimingSampleExportSampleOutputReady": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncTimingSampleExportManifestOutputReady": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncTimingSampleExportAsyncDefaultAllowedByBackend": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncTimingSampleExportWriteGuardBackendIds": [
+                            "vulkan",
+                            "dx12",
+                            "webgpu"
+                        ],
+                        "asyncTimingSampleExportWriteGuardManifestValidated": [
+                            true,
+                            true,
+                            true
+                        ],
+                        "asyncTimingSampleExportWriteGuardPathMatchesManifest": [
+                            true,
+                            true,
+                            true
+                        ],
+                        "asyncTimingSampleExportWriteGuardSamplePayloadValidated": [
+                            true,
+                            true,
+                            true
+                        ],
+                        "asyncTimingSampleExportWriteGuardExplicitApproval": [
+                            true,
+                            true,
+                            true
+                        ],
+                        "asyncTimingSampleExportWriteGuardAllowed": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncMeasurementIngestionContractPath": "docs/render-graph/bootstrap-async-measurement-ingestion-contract.json",
+                        "asyncMeasurementIngestionDryRunOnly": true,
+                        "asyncMeasurementIngestionRuntimeWritesEnabled": false,
+                        "asyncMeasurementIngestionMeasurementExecutionEnabled": false,
+                        "asyncMeasurementIngestionWritesTruthTableRows": false,
+                        "asyncMeasurementIngestionAsyncDefaultAllowed": false,
+                        "asyncMeasurementIngestionAllowUnknownDevices": true,
+                        "asyncMeasurementIngestionUnknownDeviceMode": "fallback",
+                        "asyncMeasurementIngestionTimingSampleManifest": "build/async-timing-samples/manifest.json",
+                        "asyncMeasurementIngestionTimingSampleSchema": "schemas/render-graph/async-timing-samples.schema.json",
+                        "asyncMeasurementIngestionSourceTruthTable": "data/render-graph/async-device-truth-table.json",
+                        "asyncMeasurementIngestionTruthTableSchema": "schemas/render-graph/async-device-truth-table-source.schema.json",
+                        "asyncMeasurementIngestionStagedMeasurementRoot": "build/async-measurement-ingestion",
+                        "asyncMeasurementIngestionCandidateTruthTablePatch": "build/async-measurement-ingestion/truth-table-patch.json",
+                        "asyncMeasurementIngestionReport": "build/async-measurement-ingestion/ingestion-report.json",
+                        "asyncMeasurementIngestionReadyCount": 0,
+                        "asyncMeasurementIngestionRowsAcceptedCount": 0,
+                        "asyncMeasurementIngestionTruthTablePatchReadyCount": 0,
+                        "asyncMeasurementIngestionRequiredValidationGates": [
+                            "manifest-schema-valid",
+                            "sample-schema-valid",
+                            "backend-coverage-valid",
+                            "device-identity-valid",
+                            "driver-version-valid",
+                            "queue-family-topology-valid",
+                            "gpu-timing-valid",
+                            "cpu-timing-valid",
+                            "regression-window-valid",
+                            "async-default-denied",
+                            "truth-table-write-denied"
+                        ],
+                        "asyncMeasurementIngestionBackendIds": [
+                            "dx12",
+                            "vulkan",
+                            "webgpu"
+                        ],
+                        "asyncMeasurementIngestionManifestSampleFilePresent": [
+                            true,
+                            true,
+                            true
+                        ],
+                        "asyncMeasurementIngestionTimingSamplePresent": [
+                            true,
+                            true,
+                            true
+                        ],
+                        "asyncMeasurementIngestionTruthTableRequired": [
+                            true,
+                            true,
+                            true
+                        ],
+                        "asyncMeasurementIngestionReady": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncMeasurementIngestionRowsAccepted": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncMeasurementIngestionTruthTablePatchReady": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncMeasurementIngestionAsyncDefaultAllowedByBackend": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncMeasurementIngestionWriteGuardBackendIds": [
+                            "dx12",
+                            "vulkan",
+                            "webgpu"
+                        ],
+                        "asyncMeasurementIngestionWriteGuardManifestValidated": [
+                            true,
+                            true,
+                            true
+                        ],
+                        "asyncMeasurementIngestionWriteGuardSamplesValidated": [
+                            true,
+                            true,
+                            true
+                        ],
+                        "asyncMeasurementIngestionWriteGuardTruthTablePatchValidated": [
+                            true,
+                            true,
+                            true
+                        ],
+                        "asyncMeasurementIngestionWriteGuardExplicitApproval": [
+                            true,
+                            true,
+                            true
+                        ],
+                        "asyncMeasurementIngestionWriteGuardAllowed": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncMeasurementIngestionArtifactManifestPath": "build/async-measurement-ingestion/artifact-manifest.json",
+                        "asyncMeasurementIngestionArtifactManifestMode": "dry-run",
+                        "asyncMeasurementIngestionArtifactManifestAuthority": "non-authoritative-manifest",
+                        "asyncMeasurementIngestionArtifactManifestKind": "async-measurement-ingestion-artifact-manifest",
+                        "asyncMeasurementIngestionArtifactManifestSourceTruthTable": "data/render-graph/async-device-truth-table.json",
+                        "asyncMeasurementIngestionArtifactManifestSourceTruthTableSha256": "51afbd5785af506e0b97876218320dbda136e6095dcb7988f7589f2334ab2378",
+                        "asyncMeasurementIngestionArtifactManifestAllArtifactsShareSourceTruthTable": true,
+                        "asyncMeasurementIngestionArtifactManifestTruthTableMutationAllowed": false,
+                        "asyncMeasurementIngestionArtifactManifestWriteDecision": "denied",
+                        "asyncMeasurementIngestionArtifactManifestArtifactCount": 2,
+                        "asyncMeasurementIngestionArtifactManifestKinds": [
+                            "ingestion-report",
+                            "truth-table-patch-preview"
+                        ],
+                        "asyncMeasurementIngestionArtifactManifestPaths": [
+                            "build/async-measurement-ingestion/ingestion-report.json",
+                            "build/async-measurement-ingestion/truth-table-patch.json"
+                        ],
+                        "asyncMeasurementIngestionArtifactManifestSha256s": [
+                            "2b189ed49a0b61949c33df4fa4f64ab1c19e1b86e6467c8ee425884837c045cf",
+                            "955cea1c2bb0bbbbf4820eea15c3ffbf208fba34ac83d8fc3bc227a7dac9855a"
+                        ],
+                        "asyncMeasurementIngestionArtifactManifestSchemas": [
+                            "schemas/render-graph/async-measurement-ingestion-report.schema.json",
+                            "schemas/render-graph/async-measurement-truth-table-patch.schema.json"
+                        ],
+                        "asyncMeasurementIngestionArtifactManifestSourceTruthTables": [
+                            "data/render-graph/async-device-truth-table.json",
+                            "data/render-graph/async-device-truth-table.json"
+                        ],
+                        "asyncMeasurementIngestionArtifactManifestSourceTruthTableSha256s": [
+                            "51afbd5785af506e0b97876218320dbda136e6095dcb7988f7589f2334ab2378",
+                            "51afbd5785af506e0b97876218320dbda136e6095dcb7988f7589f2334ab2378"
+                        ],
+                        "asyncMeasurementIngestionArtifactManifestAuthorities": [
+                            "non-authoritative-report",
+                            "non-authoritative-preview"
+                        ],
+                        "asyncMeasurementIngestionArtifactManifestWriteDecisions": [
+                            "denied",
+                            "denied"
+                        ],
+                        "asyncReadinessSummaryPath": "docs/render-graph/bootstrap-async-readiness-summary.json",
+                        "asyncReadinessSummaryStatus": "blocked_for_async_enablement",
+                        "asyncReadinessSummaryBackendIds": [
+                            "dx12",
+                            "vulkan",
+                            "webgpu"
+                        ],
+                        "asyncReadinessSummarySchedulerModes": [
+                            "fallback",
+                            "fallback",
+                            "fallback"
+                        ],
+                        "asyncReadinessSummaryExecutionQueueIds": [
+                            "graphics",
+                            "graphics",
+                            "graphics"
+                        ],
+                        "asyncReadinessSummaryTruthTableMeasuredDeviceCounts": [
+                            0,
+                            0,
+                            0
+                        ],
+                        "asyncReadinessSummaryIdentityOutputRowReady": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncReadinessSummaryTimingMeasurementOutputReady": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncReadinessSummaryTimingOutputRowReady": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncReadinessSummarySampleOutputReady": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncReadinessSummaryManifestOutputReady": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncReadinessSummaryIngestionArtifactManifestPresent": [
+                            true,
+                            true,
+                            true
+                        ],
+                        "asyncReadinessSummaryIngestionArtifactManifestArtifactCounts": [
+                            2,
+                            2,
+                            2
+                        ],
+                        "asyncReadinessSummaryIngestionArtifactManifestSharesSourceTruthTable": [
+                            true,
+                            true,
+                            true
+                        ],
+                        "asyncReadinessSummaryIngestionArtifactManifestTruthTableMutationAllowed": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncReadinessSummaryIngestionArtifactManifestWriteDecisions": [
+                            "denied",
+                            "denied",
+                            "denied"
+                        ],
+                        "asyncReadinessSummaryWriteGuardAllowed": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncReadinessSummaryAsyncDefaultAllowed": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncSchedulerActivationPreflightPath": "docs/render-graph/bootstrap-async-scheduler-activation-preflight.json",
+                        "asyncSchedulerActivationPreflightStatus": "blocked_for_async_activation",
+                        "asyncSchedulerActivationAllowed": false,
+                        "asyncSchedulerActivationDecision": "denied",
+                        "asyncSchedulerActivationBackendIds": [
+                            "dx12",
+                            "vulkan",
+                            "webgpu"
+                        ],
+                        "asyncSchedulerActivationReadinessStatuses": [
+                            "blocked_for_async_enablement",
+                            "blocked_for_async_enablement",
+                            "blocked_for_async_enablement"
+                        ],
+                        "asyncSchedulerActivationSchedulerModes": [
+                            "fallback",
+                            "fallback",
+                            "fallback"
+                        ],
+                        "asyncSchedulerActivationExecutionQueueIds": [
+                            "graphics",
+                            "graphics",
+                            "graphics"
+                        ],
+                        "asyncSchedulerActivationReadinessBlocked": [
+                            true,
+                            true,
+                            true
+                        ],
+                        "asyncSchedulerActivationManifestProvenanceReady": [
+                            true,
+                            true,
+                            true
+                        ],
+                        "asyncSchedulerActivationWriteGuardAllowed": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncSchedulerActivationAsyncDefaultAllowed": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncSchedulerActivationAllowedByBackend": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncSchedulerActivationDecisions": [
+                            "denied",
+                            "denied",
+                            "denied"
+                        ],
+                        "asyncSchedulerActivationDenialReasonCounts": [
+                            6,
+                            6,
+                            6
+                        ],
+                        "asyncSchedulerCoreContractPath": "docs/render-graph/bootstrap-async-scheduler-core-contract.json",
+                        "asyncSchedulerCoreStatus": "blocked_for_async_activation",
+                        "asyncSchedulerCoreSourceContract": "data/render-graph/async-scheduler-core-contract.json",
+                        "asyncSchedulerCoreSharedDefinitionRequired": true,
+                        "asyncSchedulerCoreRuntimeActivationDefault": "denied",
+                        "asyncSchedulerCoreFallbackExecutionRequired": true,
+                        "asyncSchedulerCoreMeasuredEvidenceRequiredBeforeAsync": true,
+                        "asyncSchedulerCoreUnknownDeviceMode": "fallback",
+                        "asyncSchedulerCoreTruthTableRequired": true,
+                        "asyncSchedulerCoreBackendAsyncExecutionEnabled": false,
+                        "asyncSchedulerCoreRequiredBackends": [
+                            "dx12",
+                            "vulkan",
+                            "webgpu"
+                        ],
+                        "asyncSchedulerCoreStageIds": [
+                            "declare-candidates",
+                            "resolve-backend-adapter",
+                            "apply-measured-defaults",
+                            "verify-device-truth-table",
+                            "run-activation-preflight"
+                        ],
+                        "asyncSchedulerCoreStageOwners": [
+                            "frame-graph",
+                            "backend-adapter",
+                            "scheduler",
+                            "qa",
+                            "qa"
+                        ],
+                        "asyncSchedulerCoreStageRequiredArtifacts": [
+                            "docs/render-graph/bootstrap-async-capability-policy.json",
+                            "docs/render-graph/bootstrap-async-backend-plan-adapters.json",
+                            "docs/render-graph/bootstrap-async-measured-defaults.json",
+                            "docs/render-graph/bootstrap-async-device-truth-table.json",
+                            "docs/render-graph/bootstrap-async-scheduler-activation-preflight.json"
+                        ],
+                        "asyncSchedulerCoreStageActivationBlockers": [
+                            "candidate-policy-required",
+                            "backend-adapter-required",
+                            "measured-defaults-required",
+                            "truth-table-required",
+                            "activation-preflight-required"
+                        ],
+                        "asyncSchedulerCoreStageArtifactPresent": [
+                            true,
+                            true,
+                            true,
+                            true,
+                            true
+                        ],
+                        "asyncSchedulerCoreBackendIds": [
+                            "dx12",
+                            "vulkan",
+                            "webgpu"
+                        ],
+                        "asyncSchedulerCoreBackendQueueModels": [
+                            "direct-queue-submit-with-compute-candidate-fallback",
+                            "graphics-submit-with-compute-candidate-fallback",
+                            "single-queue-ordered-fallback"
+                        ],
+                        "asyncSchedulerCoreBackendRequiredFallbackQueues": [
+                            "graphics",
+                            "graphics",
+                            "graphics"
+                        ],
+                        "asyncSchedulerCoreBackendAdapterExecutionQueues": [
+                            "graphics",
+                            "graphics",
+                            "graphics"
+                        ],
+                        "asyncSchedulerCoreBackendPreflightExecutionQueues": [
+                            "graphics",
+                            "graphics",
+                            "graphics"
+                        ],
+                        "asyncSchedulerCoreBackendAsyncExecutionQueues": [
+                            "compute",
+                            "compute",
+                            "compute"
+                        ],
+                        "asyncSchedulerCoreBackendReadinessStatuses": [
+                            "blocked_for_async_enablement",
+                            "blocked_for_async_enablement",
+                            "blocked_for_async_enablement"
+                        ],
+                        "asyncSchedulerCoreBackendRuntimeActivationAllowed": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncSchedulerCoreBackendAsyncDefaultAllowed": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncSchedulerCoreBackendDecisions": [
+                            "denied",
+                            "denied",
+                            "denied"
+                        ],
+                        "asyncSchedulerCoreCandidatePassIds": [
+                            "stats-prepare"
+                        ],
+                        "asyncSchedulerCoreCandidateRequestedQueueIds": [
+                            "compute"
+                        ],
+                        "asyncSchedulerCoreCandidateFallbackQueueIds": [
+                            "graphics"
+                        ],
+                        "asyncSchedulerCoreCandidateAcceptanceGateCounts": [
+                            2
+                        ],
+                        "asyncSchedulerCoreCandidateRequiredGatesCovered": [
+                            true
+                        ]
+                    }
+                }
+            },
+            {
+                "category": "renderer.render_graph.contract",
+                "severity": "Info",
+                "messageContains": "Render graph contract self-check passed",
+                "context": {
+                    "renderGraphContract": {
+                        "selfCheckPassed": true,
+                        "selfCheckStatus": "passed",
+                        "asyncSchedulerPlanPassIds": [
+                            "stats-prepare"
+                        ],
+                        "asyncSchedulerPlanRequestedQueueIds": [
+                            "compute"
+                        ],
+                        "asyncSchedulerPlanExecutionQueueIds": [
+                            "graphics"
+                        ],
+                        "asyncSchedulerPlanModes": [
+                            "fallback"
+                        ],
+                        "asyncSchedulerPlanFallbackReasons": [
+                            "Stats preparation remains an async architecture candidate, not a default async runtime path, until measured evidence exists."
+                        ],
+                        "asyncSchedulerPlanActivationAllowed": [
+                            false
+                        ],
+                        "asyncSchedulerPlanActivationDecisions": [
+                            "denied"
+                        ],
+                        "asyncSchedulerPlanActivationReasons": [
+                            "Async scheduler activation requires unblocked readiness, measured backend evidence, compute execution, write approval, and async defaults."
+                        ],
+                        "asyncSchedulerPlanAnyAsyncEnabled": false,
+                        "asyncSchedulerPlanSingleQueueFallback": true,
+                        "asyncBackendAdapterBackendIds": [
+                            "vulkan",
+                            "dx12",
+                            "webgpu"
+                        ],
+                        "asyncBackendAdapterExecutionQueueIds": [
+                            "graphics",
+                            "graphics",
+                            "graphics"
+                        ],
+                        "asyncBackendAdapterAsyncEnabled": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncBackendAdapterFallbackCompatible": [
+                            true,
+                            true,
+                            true
+                        ],
+                        "asyncBackendActivationMatrixPath": "docs/render-graph/bootstrap-async-backend-activation-matrix.json",
+                        "asyncBackendActivationMatrixStatus": "blocked_for_backend_activation",
+                        "asyncBackendActivationMatrixGlobalActivationAllowed": false,
+                        "asyncBackendActivationMatrixBackendIds": [
+                            "vulkan",
+                            "dx12",
+                            "webgpu"
+                        ],
+                        "asyncBackendActivationMatrixExecutionQueueIds": [
+                            "graphics",
+                            "graphics",
+                            "graphics"
+                        ],
+                        "asyncBackendActivationMatrixAllowed": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncBackendActivationMatrixEffectiveModes": [
+                            "fallback",
+                            "fallback",
+                            "fallback"
+                        ],
+                        "asyncBackendActivationMatrixEffectiveAsyncEnabled": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncBackendActivationMatrixFallbackCompatible": [
+                            true,
+                            true,
+                            true
+                        ],
+                        "asyncDeviceTruthTableBackendIds": [
+                            "vulkan",
+                            "dx12",
+                            "webgpu"
+                        ],
+                        "asyncDeviceTruthTableMeasuredDeviceCounts": [
+                            0,
+                            0,
+                            0
+                        ],
+                        "asyncDeviceTruthTableAsyncDefaultAllowedByBackend": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncDeviceTruthTableFallbackCompatible": [
+                            true,
+                            true,
+                            true
+                        ],
+                        "asyncDeviceIdentityCaptureBackendIds": [
+                            "vulkan",
+                            "dx12",
+                            "webgpu"
+                        ],
+                        "asyncDeviceIdentityCaptureModes": [
+                            "dry-run",
+                            "dry-run",
+                            "dry-run"
+                        ],
+                        "asyncDeviceIdentityCaptureOutputRowReady": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncDeviceIdentityCaptureAsyncDefaultAllowedByBackend": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncTimingEvidenceCaptureBackendIds": [
+                            "vulkan",
+                            "dx12",
+                            "webgpu"
+                        ],
+                        "asyncTimingEvidenceCaptureModes": [
+                            "dry-run",
+                            "dry-run",
+                            "dry-run"
+                        ],
+                        "asyncTimingEvidenceCaptureMeasurementOutputReady": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncTimingEvidenceCaptureOutputRowReady": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncTimingEvidenceCaptureAsyncDefaultAllowedByBackend": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncTimingSampleExportBackendIds": [
+                            "vulkan",
+                            "dx12",
+                            "webgpu"
+                        ],
+                        "asyncTimingSampleExportRuntimeReady": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncTimingSampleExportSampleOutputReady": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncTimingSampleExportManifestOutputReady": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncTimingSampleExportAsyncDefaultAllowedByBackend": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncTimingSampleExportWriteGuardBackendIds": [
+                            "vulkan",
+                            "dx12",
+                            "webgpu"
+                        ],
+                        "asyncTimingSampleExportWriteGuardAllowed": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncReadinessSummaryStatus": "blocked_for_async_enablement",
+                        "asyncReadinessSummaryBackendIds": [
+                            "dx12",
+                            "vulkan",
+                            "webgpu"
+                        ],
+                        "asyncReadinessSummaryWriteGuardAllowed": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncReadinessSummaryAsyncDefaultAllowed": [
+                            false,
+                            false,
+                            false
+                        ]
+                    }
+                }
+            },
+            {
+                "category": "renderer.render_graph.contract",
+                "severity": "Info",
+                "messageContains": "Render graph runtime schedule",
+                "context": {
+                    "renderGraphContract": {
+                        "scheduleEntryCount": 4,
+                        "schedulePassIds": [
+                            "scene-depth-prepass",
+                            "scene-color-pass",
+                            "stats-prepare",
+                            "present-composite"
+                        ],
+                        "scheduleQueueIds": [
+                            "graphics",
+                            "graphics",
+                            "compute",
+                            "graphics"
+                        ],
+                        "scheduleAsyncCandidatePassIds": [
+                            "stats-prepare"
+                        ],
+                        "asyncSchedulerPlanPassIds": [
+                            "stats-prepare"
+                        ],
+                        "asyncSchedulerPlanRequestedQueueIds": [
+                            "compute"
+                        ],
+                        "asyncSchedulerPlanExecutionQueueIds": [
+                            "graphics"
+                        ],
+                        "asyncSchedulerPlanModes": [
+                            "fallback"
+                        ],
+                        "asyncSchedulerPlanFallbackReasons": [
+                            "Stats preparation remains an async architecture candidate, not a default async runtime path, until measured evidence exists."
+                        ],
+                        "asyncSchedulerPlanActivationAllowed": [
+                            false
+                        ],
+                        "asyncSchedulerPlanActivationDecisions": [
+                            "denied"
+                        ],
+                        "asyncSchedulerPlanActivationReasons": [
+                            "Async scheduler activation requires unblocked readiness, measured backend evidence, compute execution, write approval, and async defaults."
+                        ],
+                        "asyncSchedulerPlanAnyAsyncEnabled": false,
+                        "asyncSchedulerPlanSingleQueueFallback": true,
+                        "asyncBackendAdapterBackendIds": [
+                            "vulkan",
+                            "dx12",
+                            "webgpu"
+                        ],
+                        "asyncBackendAdapterRequestedQueueIds": [
+                            "compute",
+                            "compute",
+                            "compute"
+                        ],
+                        "asyncBackendAdapterExecutionQueueIds": [
+                            "graphics",
+                            "graphics",
+                            "graphics"
+                        ],
+                        "asyncBackendAdapterFallbackQueueIds": [
+                            "graphics",
+                            "graphics",
+                            "graphics"
+                        ],
+                        "asyncBackendAdapterModes": [
+                            "fallback",
+                            "fallback",
+                            "fallback"
+                        ],
+                        "asyncBackendAdapterAsyncEnabled": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncBackendActivationMatrixBackendIds": [
+                            "vulkan",
+                            "dx12",
+                            "webgpu"
+                        ],
+                        "asyncBackendActivationMatrixPassIds": [
+                            "stats-prepare",
+                            "stats-prepare",
+                            "stats-prepare"
+                        ],
+                        "asyncBackendActivationMatrixEffectiveAsyncEnabled": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncDeviceTruthTableUnknownDeviceMode": "fallback",
+                        "asyncDeviceTruthTableBackendAsyncExecutionEnabled": false,
+                        "asyncDeviceTruthTableAsyncDefaultAllowed": false,
+                        "asyncDeviceTruthTableMeasuredDeviceCounts": [
+                            0,
+                            0,
+                            0
+                        ],
+                        "asyncDeviceIdentityCaptureDryRunOnly": true,
+                        "asyncDeviceIdentityCaptureWritesTruthTableRows": false,
+                        "asyncDeviceIdentityCaptureOutputRowReadyCount": 0,
+                        "asyncDeviceIdentityCaptureOutputRowReady": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncTimingEvidenceCaptureDryRunOnly": true,
+                        "asyncTimingEvidenceCaptureMeasurementExecutionEnabled": false,
+                        "asyncTimingEvidenceCaptureWritesTruthTableRows": false,
+                        "asyncTimingEvidenceCaptureMeasurementOutputReadyCount": 0,
+                        "asyncTimingEvidenceCaptureOutputRowReadyCount": 0,
+                        "asyncTimingEvidenceCaptureMeasurementOutputReady": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncTimingEvidenceCaptureOutputRowReady": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncTimingSampleExportDryRunOnly": true,
+                        "asyncTimingSampleExportRuntimeWritesEnabled": false,
+                        "asyncTimingSampleExportMeasurementExecutionEnabled": false,
+                        "asyncTimingSampleExportWritesTruthTableRows": false,
+                        "asyncTimingSampleExportManifestFile": "build/async-timing-samples/manifest.json",
+                        "asyncTimingSampleExportRuntimeReady": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncTimingSampleExportSampleOutputReady": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncTimingSampleExportManifestOutputReady": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncTimingSampleExportWriteGuardAllowed": [
+                            false,
+                            false,
+                            false
+                        ],
+                        "asyncReadinessSummarySchedulerModes": [
+                            "fallback",
+                            "fallback",
+                            "fallback"
+                        ],
+                        "asyncReadinessSummaryExecutionQueueIds": [
+                            "graphics",
+                            "graphics",
+                            "graphics"
+                        ],
+                        "asyncReadinessSummaryTruthTableMeasuredDeviceCounts": [
+                            0,
+                            0,
+                            0
+                        ],
+                        "asyncReadinessSummaryWriteGuardAllowed": [
+                            false,
+                            false,
+                            false
+                        ]
+                    }
+                }
+            },
+            {
+                "category": "app.lifecycle",
+                "severity": "Info",
+                "messageContains": "Headless GPU: true"
+            },
+            {
+                "category": "renderer.device.adapter",
+                "severity": "Info",
+                "messageContains": "GPU device selected",
+                "context": {
+                    "device": {
+                        "event": "selected",
+                        "graphics": true,
+                        "present": false
+                    }
+                }
+            },
+            {
+                "category": "renderer.validation.status",
+                "severity": "Info",
+                "messageContains": "Vulkan validation status",
+                "context": {
+                    "validation": {
+                        "requested": true,
+                        "layerName": "VK_LAYER_KHRONOS_validation"
+                    }
+                }
+            },
+            {
+                "category": "renderer.material.state",
+                "severity": "Info",
+                "messageContains": "GPU material: initial",
+                "context": {
+                    "material": {
+                        "reason": "initial",
+                        "textureMix": 1,
+                        "emissive": 0
+                    }
+                }
+            },
+            {
+                "category": "renderer.material.state",
+                "severity": "Info",
+                "messageContains": "GPU material preset 3",
+                "context": {
+                    "material": {
+                        "reason": "preset-3",
+                        "tint": [
+                            1.05,
+                            0.92,
+                            0.42
+                        ],
+                        "textureMix": 1,
+                        "emissive": 0.1,
+                        "textureSetIndex": 3,
+                        "textureAtlasTile": [
+                            1,
+                            1
+                        ],
+                        "textureAtlasGrid": [
+                            2,
+                            2
+                        ]
+                    }
+                }
+            },
+            {
+                "category": "app.lifecycle",
+                "severity": "Info",
+                "messageContains": "GPU render objects: count 5 sourceInstances 5 materialIdCount 4"
+            },
+            {
+                "category": "app.lifecycle",
+                "severity": "Info",
+                "messageContains": "GPU texture upload plan: format=r8g8b8a8-unorm extent=128x128 bytes=65536 bytesPerTexel=4 initialLayout=undefined transferLayout=transfer-dst shaderLayout=shader-read-only waitForUploadFence=true",
+                "context": {
+                    "textureUpload": {
+                        "event": "plan",
+                        "format": "r8g8b8a8-unorm",
+                        "extent": [
+                            128,
+                            128
+                        ],
+                        "bytes": 65536,
+                        "bytesPerTexel": 4,
+                        "initialLayout": "undefined",
+                        "transferLayout": "transfer-dst",
+                        "shaderLayout": "shader-read-only",
+                        "waitForUploadFence": true
+                    }
+                }
+            },
+            {
+                "category": "app.lifecycle",
+                "severity": "Info",
+                "messageContains": "GPU one-time command: begin texture-upload",
+                "context": {
+                    "oneTimeCommand": {
+                        "event": "begin",
+                        "name": "texture-upload",
+                        "queueFamilyKnown": true
+                    }
+                }
+            },
+            {
+                "category": "app.lifecycle",
+                "severity": "Info",
+                "messageContains": "GPU one-time command: complete texture-upload waited=true",
+                "context": {
+                    "oneTimeCommand": {
+                        "event": "complete",
+                        "name": "texture-upload",
+                        "waitForFence": true,
+                        "submitted": true,
+                        "waited": true
+                    }
+                }
+            },
+            {
+                "category": "app.lifecycle",
+                "severity": "Info",
+                "messageContains": "GPU texture upload: copy buffer-to-image bytes=65536 extent=128x128",
+                "context": {
+                    "textureUpload": {
+                        "event": "copy-buffer-to-image",
+                        "extent": [
+                            128,
+                            128
+                        ],
+                        "bytes": 65536
+                    }
+                }
+            },
+            {
+                "category": "app.lifecycle",
+                "severity": "Info",
+                "messageContains": "GPU texture upload: submitted and waited fence=true",
+                "context": {
+                    "textureUpload": {
+                        "event": "submitted",
+                        "waitForUploadFence": true
+                    }
+                }
+            },
+            {
+                "category": "app.lifecycle",
+                "severity": "Info",
+                "messageContains": "GPU texture set: procedural atlas 4 textures grid=2x2"
+            },
+            {
+                "category": "app.lifecycle",
+                "severity": "Info",
+                "messageContains": "GPU descriptor model: set=0 sceneTexture=0 sceneSampler=1 cameraUniform=2 lightingUniform=3 bindings=4",
+                "context": {
+                    "descriptor": {
+                        "event": "model",
+                        "set": 0,
+                        "bindingCount": 4,
+                        "sceneTextureBinding": 0,
+                        "sceneSamplerBinding": 1,
+                        "cameraUniformBinding": 2,
+                        "lightingUniformBinding": 3
+                    }
+                }
+            },
+            {
+                "category": "app.lifecycle",
+                "severity": "Info",
+                "messageContains": "GPU descriptor set: wrote bindings=4",
+                "context": {
+                    "descriptor": {
+                        "event": "writes-updated",
+                        "set": 0,
+                        "bindingCount": 4,
+                        "poolSizeCount": 3,
+                        "maxSets": 1,
+                        "writeCount": 4
+                    }
+                }
+            },
+            {
+                "category": "app.lifecycle",
+                "severity": "Info",
+                "messageContains": "GPU frame graph pass: scene-color-depth colorAttachments=1 hasDepth=true writesDepth=true colorInitial=color-attachment colorFinal=transfer-src depthFinal=depth-stencil-attachment",
+                "context": {
+                    "frameGraph": {
+                        "pass": "scene-color-depth",
+                        "renderGraphPass": "scene-color-pass",
+                        "renderGraphMapped": true,
+                        "colorAttachments": 1,
+                        "hasDepth": true,
+                        "writesDepth": true,
+                        "colorInitialLayout": "color-attachment",
+                        "colorFinalLayout": "transfer-src",
+                        "depthFinalLayout": "depth-stencil-attachment"
+                    }
+                }
+            },
+            {
+                "category": "app.lifecycle",
+                "severity": "Info",
+                "messageContains": "GPU shader interface contract: version=2 descriptorSet=0 descriptorBindings=4 vertexBindings=2 vertexAttributes=9 position=0 normal=1 color=2 uv=3 instanceTransform=4 instanceMaterial=8",
+                "context": {
+                    "shaderInterface": {
+                        "version": 2,
+                        "descriptorSet": 0,
+                        "descriptorBindings": 4,
+                        "vertexBindings": 2,
+                        "vertexAttributes": 9,
+                        "instanceMaterialLocation": 8
+                    }
+                }
+            },
+            {
+                "category": "app.lifecycle",
+                "severity": "Info",
+                "messageContains": "GPU pipeline variant: scene-inspection-color-depth descriptorBindings=4 vertexBindings=2 vertexAttributes=9 frameGraph=scene-color-depth colorAttachments=1 shaderInterface=v2 depthTest=true depthWrite=true",
+                "context": {
+                    "pipeline": {
+                        "event": "selected",
+                        "variant": "scene-inspection-color-depth",
+                        "frameGraphPass": "scene-color-depth",
+                        "renderGraphPass": "scene-color-pass",
+                        "renderGraphMapped": true,
+                        "shaderInterfaceVersion": 2
+                    }
+                }
+            },
+            {
+                "category": "app.lifecycle",
+                "severity": "Info",
+                "messageContains": "GPU pipeline variant cache: miss scene-inspection-color-depth descriptorBindings=4 vertexBindings=2 vertexAttributes=9 frameGraph=scene-color-depth colorAttachments=1 shaderInterface=v2 depthTest=true depthWrite=true"
+            },
+            {
+                "category": "renderer.resource.lifecycle",
+                "severity": "Info",
+                "messageContains": "GPU resource registered",
+                "context": {
+                    "resource": {
+                        "type": "buffer"
+                    }
+                }
+            },
+            {
+                "category": "app.lifecycle",
+                "severity": "Info",
+                "messageContains": "GPU buffer upload: initial data copied scene-vertex-buffer",
+                "context": {
+                    "bufferUpload": {
+                        "event": "initial-data-copied",
+                        "name": "scene-vertex-buffer",
+                        "usage": "vertex",
+                        "initialData": true,
+                        "hostVisible": true,
+                        "hostCoherent": true,
+                        "staged": false,
+                        "waitForFence": false
+                    }
+                }
+            },
+            {
+                "category": "app.lifecycle",
+                "severity": "Info",
+                "messageContains": "GPU buffer upload: initial data copied scene-index-buffer",
+                "context": {
+                    "bufferUpload": {
+                        "event": "initial-data-copied",
+                        "name": "scene-index-buffer",
+                        "usage": "index",
+                        "initialData": true,
+                        "hostVisible": true,
+                        "hostCoherent": true,
+                        "staged": false,
+                        "waitForFence": false
+                    }
+                }
+            },
+            {
+                "category": "renderer.resource.label",
+                "severity": "Debug",
+                "messageContains": "GPU resource label applied: scene-vertex-buffer",
+                "context": {
+                    "resource": {
+                        "name": "scene-vertex-buffer",
+                        "type": "buffer"
+                    },
+                    "vulkan": {
+                        "handleType": "VkBuffer"
+                    }
+                }
+            },
+            {
+                "category": "renderer.resource.memory",
+                "severity": "Info",
+                "messageContains": "GPU image allocated",
+                "context": {
+                    "resource": {
+                        "type": "image"
+                    }
+                }
+            },
+            {
+                "category": "renderer.resource.memory",
+                "severity": "Info",
+                "messageContains": "GPU memory summary: headless-resource-ready",
+                "context": {
+                    "resource": {
+                        "type": "allocator"
+                    },
+                    "memory": {
+                        "event": "headless-resource-ready",
+                        "budgetAvailable": true
+                    }
+                }
+            },
+            {
+                "category": "app.lifecycle",
+                "severity": "Info",
+                "messageContains": "GPU: wrote offscreen readback screenshot",
+                "context": {
+                    "screenshot": {
+                        "event": "image-written",
+                        "captureKind": "headless-final",
+                        "sequence": 0,
+                        "renderMode": "normal",
+                        "viewPreset": "isometric",
+                        "width": 960,
+                        "height": 640,
+                        "format": "r8g8b8a8-unorm",
+                        "readbackBytes": 2457600,
+                        "readback": true,
+                        "metadata": true,
+                        "waitForFence": true
+                    }
+                }
+            },
+            {
+                "category": "renderer.resource.memory",
+                "severity": "Info",
+                "messageContains": "GPU memory summary: headless-shutdown",
+                "context": {
+                    "resource": {
+                        "type": "allocator"
+                    },
+                    "memory": {
+                        "event": "headless-shutdown",
+                        "budgetAvailable": true
+                    }
+                }
+            },
+            {
+                "category": "app.lifecycle",
+                "severity": "Info",
+                "messageContains": "Live resources: 0",
+                "context": {
+                    "lifecycle": {
+                        "state": "live-resource-summary",
+                        "liveResources": 0
+                    }
+                }
+            }
+        ],
+        "artifacts": [
+            {
+                "path": "textured-cubes.ppm",
+                "minBytes": 1000
+            },
+            {
+                "path": "textured-cubes.json",
+                "minBytes": 100,
+                "jsonContains": {
+                    "contracts": {
+                        "frameGraphPass": "scene-color-depth",
+                        "renderGraphPass": "scene-color-pass",
+                        "renderGraphMapped": true,
+                        "asyncScheduler": {
+                            "pass": "stats-prepare",
+                            "queue": "compute",
+                            "fallbackQueue": "graphics",
+                            "mode": "fallback",
+                            "asyncEnabledByDefault": false,
+                            "reason": "Stats preparation remains an async architecture candidate, not a default async runtime path, until measured evidence exists.",
+                            "requiresDeviceTruthTable": true,
+                            "requiresGpuTiming": true,
+                            "requiresCpuTiming": true,
+                            "regressionWindow": "future-ci-matrix"
+                        }
+                    }
+                }
+            }
+        ],
+        "negative": {
+            "noSeverityAtOrAbove": [
+                "Error"
+            ],
+            "messageNotContains": [
+                "Vulkan validation:",
+                "validation error",
+                "device lost",
+                "Live resources: 1",
+                "leak"
+            ],
+            "noValidationMessages": true,
+            "noCategoryOutside": [
+                "app.*",
+                "renderer.resource.*",
+                "renderer.validation.status",
+                "renderer.material.state",
+                "renderer.device.adapter",
+                "renderer.render_graph.contract"
+            ]
+        }
+    },
+    "log": {
+        "minSeverity": "debug"
+    },
+    "report": {
+        "lastEvents": 24,
+        "hints": [
+            "Check frame dumps and screenshot metadata first if animation or camera expectations fail."
+        ]
+    }
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Commercial Visual Baseline Inventory",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "sourceInventory",
+    "roadmap",
+    "policy",
+    "featureGroups",
+    "visualCategories",
+    "backendParityRows",
+    "counts",
+    "readinessGates"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceInventory": {"type": "string", "minLength": 1},
+    "roadmap": {"type": "object"},
+    "policy": {"type": "object"},
+    "featureGroups": {"type": "array", "minItems": 1},
+    "visualCategories": {"type": "array", "minItems": 1},
+    "backendParityRows": {"type": "array", "minItems": 3},
+    "counts": {
+      "type": "object",
+      "required": [
+        "featureGroups",
+        "visualCategories",
+        "backendParityRows",
+        "webgpuCompatibleFeatureGroups",
+        "broadHardwareFeatureGroups",
+        "runtimeReadyFeatureGroups",
+        "runtimeReadyBackends",
+        "goldenTestCategories",
+        "webgpuParityCategories"
+      ],
+      "properties": {
+        "featureGroups": {"type": "integer", "minimum": 1},
+        "visualCategories": {"type": "integer", "minimum": 1},
+        "backendParityRows": {"type": "integer", "minimum": 3},
+        "webgpuCompatibleFeatureGroups": {"type": "integer", "minimum": 1},
+        "broadHardwareFeatureGroups": {"type": "integer", "minimum": 1},
+        "runtimeReadyFeatureGroups": {"const": 0},
+        "runtimeReadyBackends": {"const": 0},
+        "goldenTestCategories": {"type": "integer", "minimum": 1},
+        "webgpuParityCategories": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "readinessGates": {"type": "array", "minItems": 1}
+  },
+  "additionalProperties": false
+}

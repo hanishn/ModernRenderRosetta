@@ -1,0 +1,18 @@
+{
+  "name": "normal",
+  "description": "Standard graphics validation suite for healthy headless, visible, resource logging, and windowed interactive scenarios.",
+  "expectFailures": false,
+  "scenarios": [
+    "tests/scenarios/headless_textured_cubes.json",
+    "tests/scenarios/headless_animation_speed.json",
+    "tests/scenarios/headless_custom_camera.json",
+    "tests/scenarios/headless_clear_color_pilot.json",
+    "tests/scenarios/headless_textured_cubes_albedo_baseline.json",
+    "tests/scenarios/headless_textured_cubes_uv_baseline.json",
+    "tests/scenarios/resource_logging_filter.json",
+    "tests/scenarios/runtime_log_filter_exclude_resource.json",
+    "tests/scenarios/visible_textured_cubes_smoke.json",
+    "tests/scenarios/visible_swapchain_recreate_stress.json",
+    "tests/scenarios/windowed_interactive_controls.json"
+  ]
+}

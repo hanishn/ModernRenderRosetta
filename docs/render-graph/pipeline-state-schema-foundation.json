@@ -1,0 +1,201 @@
+{
+  "$schema": "schemas/render-graph/pipeline-state-schema-foundation.schema.json",
+  "id": "phase-3-pipeline-state-schema-foundation",
+  "sourceFoundation": "data/render-graph/pipeline-state-schema-foundation.json",
+  "sourceInventory": "docs/render-graph/pipeline-shader-architecture-inventory.json",
+  "pipelineCacheHashFoundation": "docs/render-graph/pipeline-cache-hash-foundation.json",
+  "policy": {
+    "runtimePipelineBehaviorChanged": false,
+    "pipelineStateDataDrivenRequired": true,
+    "cacheHashLinkageRequired": true,
+    "webgpuCompatibleStatesRequired": true,
+    "commercialHardwareOnly": true,
+    "generatedRuntimeHeaderChangeAllowed": false
+  },
+  "stateFamilies": [
+    {
+      "id": "render-target-format",
+      "pipelineClass": "graphics",
+      "hashInput": "render-target-format",
+      "stateCategory": "render-target",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "depth-state",
+      "pipelineClass": "graphics",
+      "hashInput": "depth-state",
+      "stateCategory": "depth",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "raster-state",
+      "pipelineClass": "graphics",
+      "hashInput": "raster-state",
+      "stateCategory": "raster",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "blend-state",
+      "pipelineClass": "graphics",
+      "hashInput": "render-target-format",
+      "stateCategory": "blend",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "multisample-state",
+      "pipelineClass": "graphics",
+      "hashInput": "raster-state",
+      "stateCategory": "multisample",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "primitive-topology",
+      "pipelineClass": "graphics",
+      "hashInput": "raster-state",
+      "stateCategory": "primitive",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "workgroup-layout",
+      "pipelineClass": "compute",
+      "hashInput": "workgroup-layout",
+      "stateCategory": "workgroup",
+      "runtimeImplementationReady": false
+    }
+  ],
+  "stateRows": [
+    {
+      "id": "swapchain-color-srgb",
+      "family": "render-target-format",
+      "value": "rgba8-srgb",
+      "webgpuCompatible": true,
+      "stableForHash": true
+    },
+    {
+      "id": "depth-less-equal-write",
+      "family": "depth-state",
+      "value": "less-equal-write-enabled",
+      "webgpuCompatible": true,
+      "stableForHash": true
+    },
+    {
+      "id": "backface-cull-solid",
+      "family": "raster-state",
+      "value": "triangle-list-backface-cull-solid-fill",
+      "webgpuCompatible": true,
+      "stableForHash": true
+    },
+    {
+      "id": "alpha-blend-disabled",
+      "family": "blend-state",
+      "value": "blend-disabled-write-all",
+      "webgpuCompatible": true,
+      "stableForHash": true
+    },
+    {
+      "id": "single-sample",
+      "family": "multisample-state",
+      "value": "sample-count-1",
+      "webgpuCompatible": true,
+      "stableForHash": true
+    },
+    {
+      "id": "triangle-list",
+      "family": "primitive-topology",
+      "value": "triangle-list",
+      "webgpuCompatible": true,
+      "stableForHash": true
+    },
+    {
+      "id": "workgroup-8x8x1",
+      "family": "workgroup-layout",
+      "value": "8x8x1",
+      "webgpuCompatible": true,
+      "stableForHash": true
+    }
+  ],
+  "variantStateRows": [
+    {
+      "variantFamily": "scene-lit",
+      "pipelineClass": "graphics",
+      "stateFamilies": [
+        "render-target-format",
+        "depth-state",
+        "raster-state",
+        "blend-state",
+        "multisample-state",
+        "primitive-topology"
+      ],
+      "runtimeStateReady": false
+    },
+    {
+      "variantFamily": "fullscreen-post",
+      "pipelineClass": "graphics",
+      "stateFamilies": [
+        "render-target-format",
+        "depth-state",
+        "raster-state",
+        "blend-state",
+        "multisample-state",
+        "primitive-topology"
+      ],
+      "runtimeStateReady": false
+    },
+    {
+      "variantFamily": "compute-dispatch",
+      "pipelineClass": "compute",
+      "stateFamilies": [
+        "workgroup-layout"
+      ],
+      "runtimeStateReady": false
+    }
+  ],
+  "backendStateRows": [
+    {
+      "backend": "vulkan",
+      "stateObject": "VkGraphicsPipelineCreateInfo-or-VkComputePipelineCreateInfo",
+      "layoutSource": "VkPipelineLayout-from-resource-binding-contract",
+      "runtimeStateReady": false
+    },
+    {
+      "backend": "dx12",
+      "stateObject": "D3D12_GRAPHICS_PIPELINE_STATE_DESC-or-D3D12_COMPUTE_PIPELINE_STATE_DESC",
+      "layoutSource": "root-signature-from-resource-binding-contract",
+      "runtimeStateReady": false
+    },
+    {
+      "backend": "webgpu",
+      "stateObject": "GPURenderPipelineDescriptor-or-GPUComputePipelineDescriptor",
+      "layoutSource": "pipeline-layout-from-bind-group-layout-contract",
+      "runtimeStateReady": false
+    }
+  ],
+  "counts": {
+    "stateFamilies": 7,
+    "stateRows": 7,
+    "variantStateRows": 3,
+    "backendStateRows": 3,
+    "runtimeReadyStateFamilies": 0,
+    "runtimeReadyVariantStates": 0,
+    "runtimeReadyBackendStates": 0,
+    "stableStateRows": 7,
+    "webgpuCompatibleStateRows": 7
+  },
+  "validationGates": [
+    {
+      "id": "pipeline-state-schema-validate",
+      "status": "planned",
+      "evidence": "Pipeline state families and rows are declared from data for graphics and compute pipelines."
+    },
+    {
+      "id": "pipeline-cache-hash-linkage",
+      "status": "planned",
+      "evidence": "Pipeline state families link to cache-hash input rows before runtime pipeline state work."
+    },
+    {
+      "id": "runtime-unchanged",
+      "status": "pass",
+      "evidence": "This foundation does not change runtime pipeline or shader behavior."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "schemas/render-graph/async-device-identity-capture.schema.json",
+  "graph": "bootstrap-render-graph",
+  "sourceCapturePlan": "data/render-graph/async-device-identity-capture.json",
+  "sourceTruthTable": "data/render-graph/async-device-truth-table.json",
+  "capturePolicy": {
+    "dryRunOnly": true,
+    "allowUnknownDevices": true,
+    "unknownDeviceMode": "fallback",
+    "backendAsyncExecutionEnabled": false,
+    "writesTruthTableRows": false
+  },
+  "requiredTruthTableEvidence": [
+    "device-identity",
+    "driver-version",
+    "queue-family-topology",
+    "gpu-timing",
+    "cpu-timing",
+    "regression-window"
+  ],
+  "capturedEvidence": [
+    "device-identity",
+    "driver-version",
+    "queue-family-topology"
+  ],
+  "deferredEvidence": [
+    "gpu-timing",
+    "cpu-timing",
+    "regression-window"
+  ],
+  "backendRows": [
+    {
+      "backend": "vulkan",
+      "captureMode": "dry-run",
+      "deviceIdentitySource": "VkPhysicalDeviceProperties",
+      "driverVersionSource": "VkPhysicalDeviceProperties.driverVersion",
+      "queueFamilyTopologySource": "vkGetPhysicalDeviceQueueFamilyProperties",
+      "outputRowReady": false,
+      "asyncDefaultAllowed": false
+    },
+    {
+      "backend": "dx12",
+      "captureMode": "dry-run",
+      "deviceIdentitySource": "DXGI_ADAPTER_DESC",
+      "driverVersionSource": "DXGI adapter driver version query",
+      "queueFamilyTopologySource": "D3D12 command queue capability probe",
+      "outputRowReady": false,
+      "asyncDefaultAllowed": false
+    },
+    {
+      "backend": "webgpu",
+      "captureMode": "dry-run",
+      "deviceIdentitySource": "GPUAdapterInfo",
+      "driverVersionSource": "browser adapter info when available",
+      "queueFamilyTopologySource": "WebGPU queue model",
+      "outputRowReady": false,
+      "asyncDefaultAllowed": false
+    }
+  ],
+  "captureRowCount": 3,
+  "outputRowReadyCount": 0,
+  "asyncDefaultAllowed": false
+}

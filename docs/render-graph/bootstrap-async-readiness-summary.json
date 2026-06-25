@@ -1,0 +1,120 @@
+{
+  "$schema": "schemas/render-graph/async-readiness-summary.schema.json",
+  "graph": "bootstrap-render-graph",
+  "status": "blocked_for_async_enablement",
+  "sourceArtifacts": [
+    "docs/render-graph/bootstrap-async-measured-defaults.json",
+    "docs/render-graph/bootstrap-async-backend-plan-adapters.json",
+    "docs/render-graph/bootstrap-async-device-truth-table.json",
+    "docs/render-graph/bootstrap-async-device-identity-capture.json",
+    "docs/render-graph/bootstrap-async-timing-evidence-capture.json",
+    "docs/render-graph/bootstrap-async-measurement-ingestion-contract.json",
+    "build/async-measurement-ingestion/artifact-manifest.json",
+    "tests/fixtures/render-graph/async-timing-samples.json",
+    "data/render-graph/async-timing-sample-export-contract.json",
+    "tests/fixtures/render-graph/async-timing-sample-manifest.json"
+  ],
+  "requiredBackends": [
+    "dx12",
+    "vulkan",
+    "webgpu"
+  ],
+  "gates": {
+    "schedulerFallback": {
+      "status": "pass",
+      "reason": "Async scheduler default remains fallback and backend adapters execute on graphics."
+    },
+    "truthTableEvidence": {
+      "status": "pass",
+      "reason": "No measured device rows exist, so async defaults are blocked."
+    },
+    "identityCapture": {
+      "status": "pass",
+      "reason": "Device identity capture remains dry-run with no output rows."
+    },
+    "timingCapture": {
+      "status": "pass",
+      "reason": "Timing capture remains dry-run with no measurement or output rows."
+    },
+    "timingSamples": {
+      "status": "pass",
+      "reason": "Timing sample fixture rows exist for all backends but are not output-ready."
+    },
+    "exportContract": {
+      "status": "pass",
+      "reason": "Runtime writes, measurement execution, truth-table writes, and async defaults are disabled."
+    },
+    "manifestFixture": {
+      "status": "pass",
+      "reason": "Manifest fixture is dry-run and not output-ready."
+    },
+    "measurementIngestion": {
+      "status": "pass",
+      "reason": "Measurement ingestion is dry-run with no accepted rows or truth-table patch output."
+    },
+    "ingestionArtifactManifest": {
+      "status": "pass",
+      "reason": "Ingestion artifact manifest shares one source truth-table hash and denies truth-table mutation."
+    },
+    "writeGuard": {
+      "status": "pass",
+      "reason": "Generated write guard denies all backend write requests."
+    }
+  },
+  "backendRows": [
+    {
+      "backend": "dx12",
+      "schedulerMode": "fallback",
+      "executionQueue": "graphics",
+      "truthTableMeasuredDeviceCount": 0,
+      "identityOutputRowReady": false,
+      "timingMeasurementOutputReady": false,
+      "timingOutputRowReady": false,
+      "sampleOutputReady": false,
+      "manifestOutputReady": false,
+      "ingestionArtifactManifestPresent": true,
+      "ingestionArtifactManifestArtifactCount": 2,
+      "ingestionArtifactManifestSharesSourceTruthTable": true,
+      "ingestionArtifactManifestTruthTableMutationAllowed": false,
+      "ingestionArtifactManifestWriteDecision": "denied",
+      "writeGuardAllowed": false,
+      "asyncDefaultAllowed": false
+    },
+    {
+      "backend": "vulkan",
+      "schedulerMode": "fallback",
+      "executionQueue": "graphics",
+      "truthTableMeasuredDeviceCount": 0,
+      "identityOutputRowReady": false,
+      "timingMeasurementOutputReady": false,
+      "timingOutputRowReady": false,
+      "sampleOutputReady": false,
+      "manifestOutputReady": false,
+      "ingestionArtifactManifestPresent": true,
+      "ingestionArtifactManifestArtifactCount": 2,
+      "ingestionArtifactManifestSharesSourceTruthTable": true,
+      "ingestionArtifactManifestTruthTableMutationAllowed": false,
+      "ingestionArtifactManifestWriteDecision": "denied",
+      "writeGuardAllowed": false,
+      "asyncDefaultAllowed": false
+    },
+    {
+      "backend": "webgpu",
+      "schedulerMode": "fallback",
+      "executionQueue": "graphics",
+      "truthTableMeasuredDeviceCount": 0,
+      "identityOutputRowReady": false,
+      "timingMeasurementOutputReady": false,
+      "timingOutputRowReady": false,
+      "sampleOutputReady": false,
+      "manifestOutputReady": false,
+      "ingestionArtifactManifestPresent": true,
+      "ingestionArtifactManifestArtifactCount": 2,
+      "ingestionArtifactManifestSharesSourceTruthTable": true,
+      "ingestionArtifactManifestTruthTableMutationAllowed": false,
+      "ingestionArtifactManifestWriteDecision": "denied",
+      "writeGuardAllowed": false,
+      "asyncDefaultAllowed": false
+    }
+  ]
+}

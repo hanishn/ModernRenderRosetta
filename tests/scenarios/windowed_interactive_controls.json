@@ -1,0 +1,398 @@
+{
+  "name": "windowed-interactive-controls",
+  "feature": "Visible GPU controls can be driven deterministically from a JSON scenario: switch render mode, adjust animation/camera/light state, request a hotkey screenshot, write capture artifacts, emit JSONL diagnostics, and tear down cleanly.",
+  "render": {
+    "mode": "gpu",
+    "scene": "textured-cubes",
+    "frames": 18,
+    "width": 960,
+    "height": 640,
+    "holdSeconds": 3,
+    "requireScreenshot": true,
+    "view": "front",
+    "cameraDistance": "3.10",
+    "cameraFov": "38.00",
+    "animationTime": "1.25",
+    "renderMode": "lit",
+    "expectScreenshotRenderMode": "albedo",
+    "expectScreenshotView": "isometric"
+  },
+  "inputs": [
+    {
+      "frame": 3,
+      "key": "2"
+    },
+    {
+      "frame": 5,
+      "key": "F4"
+    },
+    {
+      "frame": 7,
+      "key": "Space"
+    },
+    {
+      "frame": 8,
+      "key": "N"
+    },
+    {
+      "frame": 10,
+      "key": "8"
+    },
+    {
+      "frame": 12,
+      "key": "]"
+    },
+    {
+      "frame": 14,
+      "key": "P"
+    }
+  ],
+  "expectations": {
+    "events": [
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU scripted input: scheduled 7 events",
+        "context": {
+          "input": {
+            "frame": 0,
+            "key": "scheduled"
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU shader interface contract: version=2 descriptorSet=0 descriptorBindings=4 vertexBindings=2 vertexAttributes=9 position=0 normal=1 color=2 uv=3 instanceTransform=4 instanceMaterial=8",
+        "context": {
+          "shaderInterface": {
+            "version": 2,
+            "descriptorSet": 0,
+            "descriptorBindings": 4,
+            "vertexBindings": 2,
+            "vertexAttributes": 9,
+            "instanceMaterialLocation": 8
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Debug",
+        "messageContains": "GPU pipeline variant cache: hit scene-color-depth descriptorBindings=4 vertexBindings=2 vertexAttributes=9 frameGraph=scene-color-depth colorAttachments=1 shaderInterface=v2 depthTest=true depthWrite=true hits=",
+        "context": {
+          "pipeline": {
+            "event": "hit",
+            "variant": "scene-color-depth",
+            "frameGraphPass": "scene-color-depth",
+            "renderGraphPass": "scene-color-pass",
+            "renderGraphMapped": true,
+            "shaderInterfaceVersion": 2
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU scripted input: frame 3 key 2",
+        "context": {
+          "input": {
+            "frame": 3,
+            "key": "2"
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU render mode: scripted albedo",
+        "context": {
+          "render": {
+            "reason": "scripted",
+            "mode": "albedo",
+            "viewPreset": "front"
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU pipeline variant cache: miss scene-inspection-color-depth descriptorBindings=4 vertexBindings=2 vertexAttributes=9 frameGraph=scene-color-depth colorAttachments=1 shaderInterface=v2 depthTest=true depthWrite=true hits=",
+        "context": {
+          "pipeline": {
+            "event": "miss",
+            "variant": "scene-inspection-color-depth",
+            "frameGraphPass": "scene-color-depth",
+            "renderGraphPass": "scene-color-pass",
+            "renderGraphMapped": true,
+            "shaderInterfaceVersion": 2,
+            "misses": 2
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU pipeline variant cache: created scene-inspection-color-depth descriptorBindings=4 vertexBindings=2 vertexAttributes=9 frameGraph=scene-color-depth colorAttachments=1 shaderInterface=v2 depthTest=true depthWrite=true hits=",
+        "context": {
+          "pipeline": {
+            "event": "created",
+            "variant": "scene-inspection-color-depth",
+            "frameGraphPass": "scene-color-depth",
+            "renderGraphPass": "scene-color-pass",
+            "renderGraphMapped": true,
+            "shaderInterfaceVersion": 2,
+            "creates": 2
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Debug",
+        "messageContains": "GPU pipeline variant cache: hit scene-inspection-color-depth descriptorBindings=4 vertexBindings=2 vertexAttributes=9 frameGraph=scene-color-depth colorAttachments=1 shaderInterface=v2 depthTest=true depthWrite=true hits=",
+        "context": {
+          "pipeline": {
+            "event": "hit",
+            "variant": "scene-inspection-color-depth",
+            "frameGraphPass": "scene-color-depth",
+            "renderGraphPass": "scene-color-pass",
+            "renderGraphMapped": true,
+            "shaderInterfaceVersion": 2
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU scripted input: frame 5 key F4",
+        "context": {
+          "input": {
+            "frame": 5,
+            "key": "F4"
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU camera preset: isometric",
+        "context": {
+          "camera": {
+            "viewPreset": "isometric"
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU scripted input: frame 7 key Space",
+        "context": {
+          "input": {
+            "frame": 7,
+            "key": "Space"
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU animation: paused",
+        "context": {
+          "animation": {
+            "state": "paused",
+            "paused": true,
+            "stepRequested": false
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU scripted input: frame 8 key N",
+        "context": {
+          "input": {
+            "frame": 8,
+            "key": "N"
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU animation: step requested",
+        "context": {
+          "animation": {
+            "state": "step requested",
+            "paused": true,
+            "stepRequested": true
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU scripted input: frame 10 key 8",
+        "context": {
+          "input": {
+            "frame": 10,
+            "key": "8"
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU light: scripted",
+        "context": {
+          "light": {
+            "reason": "scripted",
+            "ambient": 0.39
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU scripted input: frame 12 key ]",
+        "context": {
+          "input": {
+            "frame": 12,
+            "key": "]"
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU camera: scripted",
+        "context": {
+          "camera": {
+            "viewPreset": "isometric",
+            "fovDegrees": 36.0,
+            "paused": true
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU scripted input: frame 14 key P",
+        "context": {
+          "input": {
+            "frame": 14,
+            "key": "P"
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU screenshot: requested capture 1",
+        "context": {
+          "screenshot": {
+            "event": "requested",
+            "captureKind": "window-hotkey-request",
+            "sequence": 1,
+            "renderMode": "albedo",
+            "viewPreset": "isometric",
+            "readback": false,
+            "metadata": false,
+            "waitForFence": false
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU screenshot: wrote hotkey capture 1",
+        "context": {
+          "screenshot": {
+            "event": "image-written",
+            "captureKind": "window-hotkey",
+            "sequence": 1,
+            "renderMode": "albedo",
+            "viewPreset": "isometric",
+            "width": 960,
+            "height": 640,
+            "format": "b8g8r8a8-unorm",
+            "readbackBytes": 2457600,
+            "readback": true,
+            "metadata": true,
+            "waitForFence": true
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU: shutdown complete",
+        "context": {
+          "lifecycle": {
+            "state": "gpu-window-shutdown",
+            "liveResources": 0
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "Live resources: 0",
+        "context": {
+          "lifecycle": {
+            "state": "live-resource-summary",
+            "liveResources": 0
+          }
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "window_capture_001.ppm",
+        "minBytes": 1000
+      },
+      {
+        "path": "window_capture_001.json",
+        "minBytes": 100,
+        "jsonContains": {
+          "contracts": {
+            "frameGraphPass": "scene-color-depth",
+            "renderGraphPass": "scene-color-pass",
+            "renderGraphMapped": true,
+            "asyncScheduler": {
+              "pass": "stats-prepare",
+              "queue": "compute",
+              "fallbackQueue": "graphics",
+              "mode": "fallback",
+              "asyncEnabledByDefault": false,
+              "reason": "Stats preparation remains an async architecture candidate, not a default async runtime path, until measured evidence exists.",
+              "requiresDeviceTruthTable": true,
+              "requiresGpuTiming": true,
+              "requiresCpuTiming": true,
+              "regressionWindow": "future-ci-matrix"
+            }
+          }
+        }
+      }
+    ],
+    "negative": {
+      "noSeverityAtOrAbove": [
+        "Error"
+      ],
+      "messageNotContains": [
+        "validation error",
+        "device lost",
+        "Live resources: 1",
+        "leak"
+      ],
+      "noValidationMessages": true
+    }
+  },
+  "log": {
+    "minSeverity": "debug"
+  },
+  "report": {
+    "lastEvents": 40,
+    "hints": [
+      "Use the scripted input events and hotkey capture metadata before trusting any visible-window behavior."
+    ]
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "$schema": "../../schemas/render-graph/vfx-sequencing-requirements-source.schema.json",
+  "id": "phase-8-vfx-sequencing-requirements",
+  "roadmap": {
+    "phase": "phase-8-vfx-sequencing",
+    "requiredAcceptedDependencies": [
+      "phase-7-image-quality-pipeline"
+    ],
+    "acceptanceGates": [
+      "vfx-requirements-approved",
+      "sequence-schema-validate"
+    ]
+  },
+  "policy": {
+    "runtimeVfxBehaviorChanged": false,
+    "dataDrivenSequenceSchemaRequired": true,
+    "dataDrivenTimingRequired": true,
+    "deterministicPlaybackRequired": true,
+    "transparentCompositionPolicyRequired": true,
+    "backendNeutralExecutionRequired": true,
+    "asyncHooksAllowedOnlyWhenMeasured": true,
+    "broadHardwareOnly": true,
+    "webgpuProductBaselineRequired": true,
+    "commercialShippingFeaturesOnly": true,
+    "researchOnlyFeaturesAllowed": false,
+    "generatedRuntimeHeaderChangeAllowed": false
+  },
+  "requirementRows": [
+    {
+      "id": "timeline-authoring-model",
+      "category": "authoring",
+      "requirement": "VFX sequences must be timeline-authored from data with no hardcoded durations, offsets, easing, or trigger names.",
+      "acceptanceGate": "vfx-requirements-approved",
+      "humanTweakable": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "event-track-schema",
+      "category": "sequence-schema",
+      "requirement": "Sequence tracks and events must validate against a checked-in schema before runtime consumption.",
+      "acceptanceGate": "sequence-schema-validate",
+      "humanTweakable": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "deterministic-playback",
+      "category": "playback",
+      "requirement": "Playback order, event firing, and simulation handoff must be deterministic under fixed time input.",
+      "acceptanceGate": "sequence-schema-validate",
+      "humanTweakable": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "transparent-composition-policy",
+      "category": "composition",
+      "requirement": "Transparent VFX composition must declare blend mode, sorting policy, and depth interaction in data.",
+      "acceptanceGate": "vfx-requirements-approved",
+      "humanTweakable": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "simulation-hook-contract",
+      "category": "simulation",
+      "requirement": "CPU/GPU simulation hooks must be explicit sequence events and may only use async paths after measured evidence.",
+      "acceptanceGate": "sequence-schema-validate",
+      "humanTweakable": true,
+      "runtimeImplementationReady": false
+    }
+  ],
+  "sequenceSchemaFields": [
+    {
+      "id": "sequence-id",
+      "jsonPath": "$.id",
+      "dataType": "string",
+      "required": true,
+      "humanTweakable": true,
+      "schemaPath": "schemas/render-graph/vfx-sequencing-requirements-source.schema.json#/properties/sequenceSchemaFields",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "duration-seconds",
+      "jsonPath": "$.durationSeconds",
+      "dataType": "float-seconds",
+      "required": true,
+      "humanTweakable": true,
+      "schemaPath": "schemas/render-graph/vfx-sequencing-requirements-source.schema.json#/properties/sequenceSchemaFields",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "track-list",
+      "jsonPath": "$.tracks[]",
+      "dataType": "array",
+      "required": true,
+      "humanTweakable": true,
+      "schemaPath": "schemas/render-graph/vfx-sequencing-requirements-source.schema.json#/properties/sequenceSchemaFields",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "event-list",
+      "jsonPath": "$.tracks[].events[]",
+      "dataType": "array",
+      "required": true,
+      "humanTweakable": true,
+      "schemaPath": "schemas/render-graph/vfx-sequencing-requirements-source.schema.json#/properties/sequenceSchemaFields",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "easing-policy",
+      "jsonPath": "$.tracks[].events[].easing",
+      "dataType": "enum",
+      "required": true,
+      "humanTweakable": true,
+      "schemaPath": "schemas/render-graph/vfx-sequencing-requirements-source.schema.json#/properties/sequenceSchemaFields",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "spawn-policy",
+      "jsonPath": "$.tracks[].events[].spawnPolicy",
+      "dataType": "object",
+      "required": true,
+      "humanTweakable": true,
+      "schemaPath": "schemas/render-graph/vfx-sequencing-requirements-source.schema.json#/properties/sequenceSchemaFields",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "blend-policy",
+      "jsonPath": "$.tracks[].composition.blendMode",
+      "dataType": "enum",
+      "required": true,
+      "humanTweakable": true,
+      "schemaPath": "schemas/render-graph/vfx-sequencing-requirements-source.schema.json#/properties/sequenceSchemaFields",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "backend-policy",
+      "jsonPath": "$.backendPolicy",
+      "dataType": "object",
+      "required": true,
+      "humanTweakable": true,
+      "schemaPath": "schemas/render-graph/vfx-sequencing-requirements-source.schema.json#/properties/sequenceSchemaFields",
+      "runtimeImplementationReady": false
+    }
+  ],
+  "trackTypeRows": [
+    {
+      "id": "particle-spawn",
+      "category": "spawn",
+      "requiredFields": ["timeSeconds", "emitter", "count", "spawnPolicy"],
+      "deterministicPlaybackRequired": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "material-parameter",
+      "category": "material",
+      "requiredFields": ["timeSeconds", "parameter", "value", "easing"],
+      "deterministicPlaybackRequired": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "transform-curve",
+      "category": "transform",
+      "requiredFields": ["timeSeconds", "target", "transform", "easing"],
+      "deterministicPlaybackRequired": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "simulation-impulse",
+      "category": "simulation",
+      "requiredFields": ["timeSeconds", "simulationTarget", "impulse", "executionPolicy"],
+      "deterministicPlaybackRequired": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "composition-state",
+      "category": "composition",
+      "requiredFields": ["timeSeconds", "blendMode", "sortPolicy", "depthPolicy"],
+      "deterministicPlaybackRequired": true,
+      "runtimeImplementationReady": false
+    }
+  ],
+  "backendParityRows": [
+    {
+      "backend": "vulkan",
+      "parityRole": "reference",
+      "requiredOutput": "deterministic-vfx-sequence-evidence",
+      "asyncPolicy": "disabled-until-measured",
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "dx12",
+      "parityRole": "architecture-parity-validator",
+      "requiredOutput": "deterministic-vfx-sequence-evidence",
+      "asyncPolicy": "disabled-until-measured",
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "webgpu",
+      "parityRole": "product-baseline",
+      "requiredOutput": "deterministic-vfx-sequence-evidence",
+      "asyncPolicy": "full-rate-single-queue-baseline",
+      "runtimeImplementationReady": false
+    }
+  ],
+  "readinessGates": [
+    {
+      "id": "vfx-requirements-approved",
+      "status": "planned",
+      "evidence": "Initial VFX sequencing requirements are captured as data for nhanish review and later expansion."
+    },
+    {
+      "id": "sequence-schema-validate",
+      "status": "planned",
+      "evidence": "Sequence schema fields, track types, timing, easing, composition, and backend policy are represented as schema-backed data."
+    },
+    {
+      "id": "runtime-unchanged",
+      "status": "pass",
+      "evidence": "This requirements foundation does not change runtime VFX behavior."
+    }
+  ]
+}

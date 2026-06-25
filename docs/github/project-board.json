@@ -1,0 +1,50 @@
+{
+  "title": "Vulkan Renderer Roadmap",
+  "description": "Data-driven renderer roadmap board for QA-first Vulkan, DirectX 12, and WebGPU architecture work.",
+  "columns": [
+    {
+      "id": "intake",
+      "name": "Intake",
+      "mappedStatuses": []
+    },
+    {
+      "id": "ready",
+      "name": "Ready",
+      "mappedStatuses": [
+        "planned"
+      ]
+    },
+    {
+      "id": "in-progress",
+      "name": "In Progress",
+      "mappedStatuses": [
+        "in_progress"
+      ]
+    },
+    {
+      "id": "validation",
+      "name": "Validation",
+      "mappedStatuses": [
+        "ready_for_review"
+      ]
+    },
+    {
+      "id": "blocked",
+      "name": "Blocked",
+      "mappedStatuses": [
+        "blocked"
+      ]
+    },
+    {
+      "id": "done",
+      "name": "Done",
+      "mappedStatuses": [
+        "accepted",
+        "rejected"
+      ]
+    }
+  ],
+  "sourceBacklog": "docs/roadmap/task-backlog.json",
+  "taskCount": 23,
+  "issueSeedCount": 7
+}

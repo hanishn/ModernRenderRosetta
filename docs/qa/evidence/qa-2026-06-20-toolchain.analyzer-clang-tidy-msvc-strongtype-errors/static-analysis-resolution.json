@@ -1,0 +1,56 @@
+{
+  "capturedAt": "2026-06-20T14:49:00Z",
+  "sourceReport": "build/quality-gate/quality-gate-report.json",
+  "qualityGateStatus": "pass",
+  "staticAnalysisStep": {
+    "name": "C:\\Users\\hanis\\AppData\\Local\\Programs\\Python\\Python311\\python.exe tools/check_static_analysis.py --preset ninja-debug-compile-db",
+    "status": "pass",
+    "stdoutJson": {
+      "status": "skipped",
+      "tool": "C:\\Program Files\\LLVM\\bin\\clang-tidy.exe",
+      "preset": "ninja-debug-compile-db",
+      "compileCommands": "G:\\Projects\\Vulkan Sample\\build\\ninja-debug-compile-db\\compile_commands.json",
+      "reasons": [
+        "C:\\Program Files\\LLVM\\bin\\clang-tidy.exe is LLVM/clang-tidy 11; this MSVC toolset requires clang-tidy 17 or newer"
+      ],
+      "toolDiscovery": {
+        "requested": "clang-tidy",
+        "path": "C:\\Program Files\\LLVM\\bin\\clang-tidy.exe",
+        "source": "known-location",
+        "candidates": [
+          {
+            "path": "C:\\Program Files\\LLVM\\bin\\clang-tidy.exe",
+            "source": "known-location",
+            "exists": true
+          }
+        ]
+      },
+      "toolVersion": {
+        "returncode": 0,
+        "major": 11,
+        "text": [
+          "LLVM (http://llvm.org/):",
+          "  LLVM version 11.0.0",
+          "  Optimized build.",
+          "  Default target: x86_64-pc-windows-msvc",
+          "  Host CPU: broadwell"
+        ]
+      },
+      "minimumMajorVersion": 17,
+      "setup": [
+        "Install LLVM/clang-tidy and ensure clang-tidy is available on PATH.",
+        "Use clang-tidy 17 or newer with the current MSVC toolset.",
+        "Run python tools/configure_compile_database.py to generate build/ninja-debug-compile-db/compile_commands.json.",
+        "Run python tools/check_static_analysis.py --preset ninja-debug-compile-db --require-tool --require-compile-commands once tooling is installed."
+      ],
+      "filesDiscovered": 5,
+      "filesChecked": 0,
+      "failures": []
+    }
+  },
+  "verification": {
+    "command": "python tools/quality_gate.py",
+    "result": "pass",
+    "runManifest": "build/qa/quality-gate-run-manifest.json"
+  }
+}

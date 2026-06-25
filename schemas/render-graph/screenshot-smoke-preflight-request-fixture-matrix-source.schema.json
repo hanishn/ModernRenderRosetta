@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Screenshot Smoke Preflight Request Fixture Matrix Source",
+  "type": "object",
+  "required": ["$schema", "id", "roadmap", "policy", "fixtureRows"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "roadmap": {"type": "object"},
+    "policy": {"type": "object"},
+    "fixtureRows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "backend",
+          "viewport",
+          "scenario",
+          "mode",
+          "expectedArtifacts",
+          "expectedError",
+          "unknownFields",
+          "unknownReason",
+          "outputRoot",
+          "captureTimeout",
+          "failurePolicy",
+          "validationCommand",
+          "commercialRelevance",
+          "researchOnly",
+          "broadHardwareRelevance",
+          "backendPortabilityRequired",
+          "executableNow",
+          "artifactWritesAllowed"
+        ],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "kind": {"enum": ["positive", "negative"]},
+          "backend": {"type": "string", "minLength": 1},
+          "viewport": {"type": "string", "minLength": 1},
+          "scenario": {"type": "string", "minLength": 1},
+          "mode": {"type": "string", "minLength": 1},
+          "expectedArtifacts": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "expectedError": {"type": "string"},
+          "unknownFields": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "unknownReason": {"type": "string"},
+          "outputRoot": {"type": "string", "minLength": 1},
+          "captureTimeout": {"type": "string", "minLength": 1},
+          "failurePolicy": {"type": "string", "minLength": 1},
+          "validationCommand": {"type": "string", "minLength": 1},
+          "commercialRelevance": {"type": "string", "minLength": 1},
+          "researchOnly": {"type": "boolean"},
+          "broadHardwareRelevance": {"type": "boolean"},
+          "backendPortabilityRequired": {"type": "boolean"},
+          "executableNow": {"type": "boolean"},
+          "artifactWritesAllowed": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

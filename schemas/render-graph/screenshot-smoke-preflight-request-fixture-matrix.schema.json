@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Screenshot Smoke Preflight Request Fixture Matrix",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "sourceContract",
+    "sourceCommandMatrix",
+    "sourceRunnerCapabilityContract",
+    "sourcePreflightRequestContract",
+    "roadmap",
+    "policy",
+    "fixtureRows",
+    "counts"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceContract": {"type": "string", "minLength": 1},
+    "sourceCommandMatrix": {"type": "string", "minLength": 1},
+    "sourceRunnerCapabilityContract": {"type": "string", "minLength": 1},
+    "sourcePreflightRequestContract": {"type": "string", "minLength": 1},
+    "roadmap": {"type": "object"},
+    "policy": {"type": "object"},
+    "fixtureRows": {"type": "array", "minItems": 12},
+    "counts": {
+      "type": "object",
+      "required": [
+        "fixtureRows",
+        "positiveFixtureRows",
+        "negativeFixtureRows",
+        "expectedErrorRows",
+        "unknownWithReasonRows",
+        "runtimeBehaviorChanged",
+        "executableFixtureRows",
+        "artifactWriteRowsEnabled",
+        "researchOnlyFixtures",
+        "commercialRelevanceRows",
+        "commandMatrixRows",
+        "commandMatrixExecutableRows",
+        "runnerCapabilityRows",
+        "runnerImplementedExecutionCapabilities",
+        "preflightRequestFieldRows",
+        "preflightAllowUnknownRows",
+        "preflightExecutableRows"
+      ],
+      "properties": {
+        "fixtureRows": {"type": "integer", "minimum": 12},
+        "positiveFixtureRows": {"type": "integer", "minimum": 4},
+        "negativeFixtureRows": {"type": "integer", "minimum": 8},
+        "expectedErrorRows": {"type": "integer", "minimum": 8},
+        "unknownWithReasonRows": {"type": "integer", "minimum": 1},
+        "runtimeBehaviorChanged": {"const": false},
+        "executableFixtureRows": {"const": 0},
+        "artifactWriteRowsEnabled": {"const": 0},
+        "researchOnlyFixtures": {"const": 0},
+        "commercialRelevanceRows": {"type": "integer", "minimum": 12},
+        "commandMatrixRows": {"type": "integer", "minimum": 648},
+        "commandMatrixExecutableRows": {"const": 0},
+        "runnerCapabilityRows": {"type": "integer", "minimum": 12},
+        "runnerImplementedExecutionCapabilities": {"const": 0},
+        "preflightRequestFieldRows": {"type": "integer", "minimum": 16},
+        "preflightAllowUnknownRows": {"type": "integer", "minimum": 3},
+        "preflightExecutableRows": {"const": 0}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

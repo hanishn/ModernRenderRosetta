@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Async Measurement Ingestion Contract Source",
+  "type": "object",
+  "required": [
+    "$schema",
+    "graph",
+    "sourceOfTruth",
+    "ingestionPolicy",
+    "inputs",
+    "outputs",
+    "requiredValidationGates",
+    "backends"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "graph": {"type": "string", "minLength": 1},
+    "sourceOfTruth": {"type": "string", "minLength": 1},
+    "ingestionPolicy": {
+      "type": "object",
+      "required": [
+        "dryRunOnly",
+        "runtimeWritesEnabled",
+        "measurementExecutionEnabled",
+        "writesTruthTableRows",
+        "asyncDefaultAllowed",
+        "allowUnknownDevices",
+        "unknownDeviceMode"
+      ],
+      "properties": {
+        "dryRunOnly": {"type": "boolean"},
+        "runtimeWritesEnabled": {"type": "boolean"},
+        "measurementExecutionEnabled": {"type": "boolean"},
+        "writesTruthTableRows": {"type": "boolean"},
+        "asyncDefaultAllowed": {"type": "boolean"},
+        "allowUnknownDevices": {"type": "boolean"},
+        "unknownDeviceMode": {"enum": ["fallback"]}
+      },
+      "additionalProperties": false
+    },
+    "inputs": {
+      "type": "object",
+      "required": ["timingSampleManifest", "timingSampleSchema", "sourceTruthTable", "truthTableSchema"],
+      "properties": {
+        "timingSampleManifest": {"type": "string", "minLength": 1},
+        "timingSampleSchema": {"type": "string", "minLength": 1},
+        "sourceTruthTable": {"type": "string", "minLength": 1},
+        "truthTableSchema": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "outputs": {
+      "type": "object",
+      "required": ["stagedMeasurementRoot", "candidateTruthTablePatch", "ingestionReport"],
+      "properties": {
+        "stagedMeasurementRoot": {"type": "string", "minLength": 1},
+        "candidateTruthTablePatch": {"type": "string", "minLength": 1},
+        "ingestionReport": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "requiredValidationGates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "backends": {
+      "type": "array",
+      "minItems": 3,
+      "items": {"$ref": "#/$defs/backend"}
+    }
+  },
+  "$defs": {
+    "backend": {
+      "type": "object",
+      "required": [
+        "id",
+        "ingestionReady",
+        "measurementRowsAccepted",
+        "truthTablePatchReady",
+        "asyncDefaultAllowed"
+      ],
+      "properties": {
+        "id": {"enum": ["vulkan", "dx12", "webgpu"]},
+        "ingestionReady": {"type": "boolean"},
+        "measurementRowsAccepted": {"type": "boolean"},
+        "truthTablePatchReady": {"type": "boolean"},
+        "asyncDefaultAllowed": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

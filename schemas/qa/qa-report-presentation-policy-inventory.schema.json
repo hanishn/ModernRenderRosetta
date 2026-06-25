@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QA Report Presentation Policy Inventory",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "generatedBy", "rows", "counts"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "enum": ["schemas/qa/qa-report-presentation-policy-inventory.schema.json"]
+    },
+    "generatedBy": {"type": "string", "minLength": 1},
+    "rows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "generatorPath",
+          "outputKind",
+          "policyStatus",
+          "presentationPolicyPath",
+          "presentationPolicySchemaPath",
+          "priority",
+          "nextAction"
+        ],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "generatorPath": {"type": "string", "minLength": 1},
+          "outputKind": {"type": "string", "enum": ["json", "json+markdown"]},
+          "policyStatus": {"type": "string", "enum": ["policyBacked", "hardcoded", "partial"]},
+          "presentationPolicyPath": {"type": "string"},
+          "presentationPolicySchemaPath": {"type": "string"},
+          "priority": {"type": "string", "enum": ["high", "medium", "low"]},
+          "nextAction": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "totalRows",
+        "policyBackedRows",
+        "hardcodedRows",
+        "partialRows",
+        "highPriorityHardcodedRows"
+      ],
+      "properties": {
+        "totalRows": {"type": "integer", "minimum": 0},
+        "policyBackedRows": {"type": "integer", "minimum": 0},
+        "hardcodedRows": {"type": "integer", "minimum": 0},
+        "partialRows": {"type": "integer", "minimum": 0},
+        "highPriorityHardcodedRows": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

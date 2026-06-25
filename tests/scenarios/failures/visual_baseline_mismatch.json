@@ -1,0 +1,37 @@
+{
+  "name": "visual-baseline-mismatch-diagnostics",
+  "feature": "Expected failure fixture: valid render must fail with clear visual baseline mismatch metrics while preserving logs and resource cleanup evidence.",
+  "render": {
+    "mode": "headless-gpu",
+    "scene": "textured-cubes",
+    "frames": 6,
+    "width": 960,
+    "height": 640,
+    "requireScreenshot": true,
+    "requireFrameDiff": true,
+    "view": "isometric",
+    "cameraDistance": "3.10",
+    "cameraFov": "38.00",
+    "animationTime": "1.25",
+    "renderMode": "normal",
+    "baseline": "tests/baselines/intentional_mismatch_960x640.ppm",
+    "baselineMaxChangedByteRatio": 0.0,
+    "baselineMaxMeanByteDelta": 0.0
+  },
+  "expectations": {
+    "events": [
+      {"category": "app.lifecycle", "severity": "Info", "messageContains": "Live resources: 0"}
+    ],
+    "negative": {
+      "noSeverityAtOrAbove": ["Error"],
+      "messageNotContains": ["validation error", "device lost", "Live resources: 1", "leak"]
+    }
+  },
+  "log": {
+    "minSeverity": "debug"
+  },
+  "report": {
+    "lastEvents": 24,
+    "hints": ["This fixture should render and clean up normally, then fail only because the baseline image is intentionally wrong."]
+  }
+}

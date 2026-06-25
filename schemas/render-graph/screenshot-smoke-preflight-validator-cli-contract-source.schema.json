@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Screenshot Smoke Preflight Validator CLI Contract Source",
+  "type": "object",
+  "required": ["$schema", "id", "roadmap", "policy", "cliRows"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "roadmap": {"type": "object"},
+    "policy": {"type": "object"},
+    "cliRows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "fixture", "command", "expectedProcessStatus", "expectedValidationStatus", "expectedError", "commercialRelevance", "researchOnly", "broadHardwareRelevance", "backendPortabilityRequired", "executableNow", "artifactWritesAllowed"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "fixture": {"type": "string", "minLength": 1},
+          "command": {"type": "string", "minLength": 1},
+          "expectedProcessStatus": {"enum": ["pass", "fail"]},
+          "expectedValidationStatus": {"enum": ["pass", "fail", "blocked"]},
+          "expectedError": {"type": "string"},
+          "commercialRelevance": {"type": "string", "minLength": 1},
+          "researchOnly": {"type": "boolean"},
+          "broadHardwareRelevance": {"type": "boolean"},
+          "backendPortabilityRequired": {"type": "boolean"},
+          "executableNow": {"type": "boolean"},
+          "artifactWritesAllowed": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

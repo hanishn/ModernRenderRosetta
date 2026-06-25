@@ -1,0 +1,53 @@
+{
+  "$schema": "schemas/render-graph/async-measured-defaults.schema.json",
+  "graph": "bootstrap-render-graph",
+  "sourceDefaults": "data/render-graph/async-measured-defaults.json",
+  "sourceCapabilityPolicy": "docs/render-graph/bootstrap-async-capability-policy.json",
+  "evidenceRequired": {
+    "deviceTruthTable": true,
+    "gpuTiming": true,
+    "cpuTiming": true,
+    "regressionWindow": "future-ci-matrix"
+  },
+  "defaultDecision": {
+    "mode": "fallback",
+    "asyncEnabledByDefault": false,
+    "reason": "No device truth-table and timing evidence has been collected yet."
+  },
+  "backendDefaults": [
+    {
+      "backend": "vulkan",
+      "asyncCapability": "device-dependent",
+      "measuredDefault": "fallback-until-device-truth-table-passes",
+      "mode": "fallback",
+      "asyncEnabledByDefault": false,
+      "reason": "No device truth-table and timing evidence has been collected yet."
+    },
+    {
+      "backend": "dx12",
+      "asyncCapability": "device-dependent",
+      "measuredDefault": "fallback-until-device-truth-table-passes",
+      "mode": "fallback",
+      "asyncEnabledByDefault": false,
+      "reason": "No device truth-table and timing evidence has been collected yet."
+    },
+    {
+      "backend": "webgpu",
+      "asyncCapability": "fallback-only",
+      "measuredDefault": "fallback-required",
+      "mode": "fallback",
+      "asyncEnabledByDefault": false,
+      "reason": "No device truth-table and timing evidence has been collected yet."
+    }
+  ],
+  "candidateDefaults": [
+    {
+      "pass": "stats-prepare",
+      "queue": "compute",
+      "fallbackQueue": "graphics",
+      "mode": "fallback",
+      "asyncEnabledByDefault": false,
+      "reason": "Stats preparation remains an async architecture candidate, not a default async runtime path, until measured evidence exists."
+    }
+  ]
+}

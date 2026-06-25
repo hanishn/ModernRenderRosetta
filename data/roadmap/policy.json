@@ -1,0 +1,84 @@
+{
+  "$schema": "../../schemas/roadmap/policy.schema.json",
+  "policy": {
+    "identity": {
+      "rendererIdentity": "hybrid-production-first",
+      "vulkanRole": "explicit-api-reference",
+      "webgpuRole": "shipping-product-baseline",
+      "dx12Role": "production-parity-validator"
+    },
+    "platformTiers": [
+      {"tier": "tier-1", "platform": "windows-native", "backends": ["vulkan", "dx12"]},
+      {"tier": "tier-1", "platform": "macos-native", "backends": ["webgpu"]},
+      {"tier": "tier-1", "platform": "browser", "backends": ["webgpu"]},
+      {"tier": "tier-2", "platform": "ios", "backends": ["webgpu"]}
+    ],
+    "outOfScopePlatforms": [
+      {"platform": "linux", "reason": "Not a target market for this commercial roadmap."}
+    ],
+    "readinessTiers": ["core", "broad", "optional", "experimental", "rejected"],
+    "normalPhaseAllowedReadiness": ["core", "broad", "optional"],
+    "hardRules": [
+      "Repo roadmap data is canonical; Clairvoyance tracking is pointer/status only.",
+      "WebGPU parity-first gates the main commercial roadmap.",
+      "No R&D-only features in normal roadmap phases.",
+      "Every user-facing or human-tweakable value that can be data-driven must be data-driven.",
+      "No hardcoded user-facing/tweakable magic numbers or strings in code.",
+      "Generated docs must be committed and freshness-checked.",
+      "Cross-API mappings fail validation unless explicit or strictly marked unsupported."
+    ],
+    "crossApiMapping": {
+      "requiredBackends": ["vulkan", "dx12", "webgpu"],
+      "allowedStatuses": ["supported", "unsupported", "rejected"],
+      "unsupportedRequiredFields": ["reason", "impact", "fallback", "verification"]
+    },
+    "rejectedFeatures": [
+      {
+        "id": "ray-tracing",
+        "name": "Ray Tracing",
+        "readiness": "rejected",
+        "reason": "Not commercially interesting for this broad WebGPU-first roadmap.",
+        "reviewPolicy": "volatile-trigger",
+        "reviewTrigger": "Revisit only if WebGPU and broadly adopted commercial hardware support materially change."
+      },
+      {
+        "id": "mesh-shaders",
+        "name": "Mesh Shaders",
+        "readiness": "rejected",
+        "reason": "Not broad enough across the WebGPU-first shipping path.",
+        "reviewPolicy": "volatile-trigger",
+        "reviewTrigger": "Revisit only if WebGPU and broadly adopted commercial hardware support materially change."
+      },
+      {
+        "id": "metal-backend",
+        "name": "Metal Backend",
+        "readiness": "rejected",
+        "reason": "Out of scope unless a future commercial requirement justifies another backend column.",
+        "reviewPolicy": "commercial-requirement-only",
+        "reviewTrigger": "Reopen only for a concrete product/platform requirement."
+      },
+      {
+        "id": "moltenvk",
+        "name": "MoltenVK",
+        "readiness": "rejected",
+        "reason": "Out of scope unless a future commercial requirement justifies Vulkan translation on Apple platforms.",
+        "reviewPolicy": "commercial-requirement-only",
+        "reviewTrigger": "Reopen only for a concrete product/platform requirement."
+      }
+    ],
+    "qaEvidenceDefaults": {
+      "required": ["logTrail", "reproCommand", "rootCause", "fix", "verificationRun"],
+      "rootCauseMayBeUnknownInitially": true,
+      "partialAllowedWithAuditTrail": true
+    },
+    "artifactLayout": {
+      "reports": "build/reports",
+      "logs": "build/logs",
+      "screenshots": "build/screenshots",
+      "traces": "build/traces",
+      "generatedDocs": "docs/roadmap",
+      "reproManifests": "build/qa",
+      "triageBundles": "build/triage"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Asset Build Report",
+  "type": "object",
+  "required": [
+    "assetId",
+    "sourcePath",
+    "derivedPath",
+    "toolInput",
+    "toolVersion",
+    "sourceHash",
+    "artifactHash",
+    "warnings"
+  ],
+  "properties": {
+    "assetId": {"type": "string", "minLength": 1},
+    "sourcePath": {"type": "string", "minLength": 1},
+    "derivedPath": {"type": "string", "minLength": 1},
+    "toolInput": {"type": "string", "minLength": 1},
+    "toolVersion": {"type": "string", "minLength": 1},
+    "sourceHash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "artifactHash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "warnings": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "additionalProperties": false
+}

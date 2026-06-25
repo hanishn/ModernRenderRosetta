@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schemas/render-graph/screenshot-smoke-preflight-batch-result-artifact-manifest-source.schema.json",
+  "id": "phase-9-screenshot-smoke-preflight-batch-result-artifact-manifest",
+  "roadmap": {
+    "phase": "phase-9-developer-tools-platform",
+    "requiredAcceptedDependencies": ["phase-8-vfx-sequencing"],
+    "requiredFreshArtifacts": [
+      "docs/render-graph/screenshot-smoke-preflight-request-batch-contract.json",
+      "build/qa/phase9-developer-tools-platform-acceptance-report.json"
+    ],
+    "acceptanceGates": ["tool-schema-validate", "tool-screenshot-smoke"]
+  },
+  "policy": {
+    "captureExecutionEnabled": false,
+    "rendererArtifactWritesAllowed": false,
+    "resultArtifactManifestRuntimeBehaviorChanged": false,
+    "schemaBackedResultArtifactsRequired": true,
+    "persistedDryRunEvidenceRequired": true,
+    "diffableJsonRequired": true,
+    "executionRequiresExplicitFutureGate": true,
+    "broadHardwareOnly": true,
+    "webgpuProductBaselineRequired": true,
+    "commercialShippingFeaturesOnly": true,
+    "researchOnlyFeaturesAllowed": false,
+    "generatedRuntimeHeaderChangeAllowed": false
+  },
+  "artifactRows": [
+    {
+      "id": "default-smoke-batch-result",
+      "path": "data/render-graph/screenshot-smoke-preflight-batch-results/default-smoke-batch-result.json",
+      "batch": "data/render-graph/screenshot-smoke-preflight-request-batches/default-smoke-batch.json",
+      "producerCommand": "python tools/screenshot_smoke.py --preflight-validate --batch data/render-graph/screenshot-smoke-preflight-request-batches/default-smoke-batch.json",
+      "expectedValidationStatus": "fail",
+      "expectedPassRows": 1,
+      "expectedFailRows": 1,
+      "expectedError": "batch-contained-request-validation-failures",
+      "commercialRelevance": "A persisted dry-run result artifact gives humans and bots diffable preflight evidence without enabling renderer screenshot capture.",
+      "persistedDryRunEvidence": true,
+      "captureArtifact": false,
+      "rendererArtifactWrite": false,
+      "researchOnly": false
+    }
+  ]
+}

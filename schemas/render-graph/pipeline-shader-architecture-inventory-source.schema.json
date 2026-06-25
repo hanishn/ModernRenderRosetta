@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pipeline Shader Architecture Inventory Source",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "roadmap",
+    "policy",
+    "shaderStages",
+    "pipelineClasses",
+    "variantFamilies",
+    "backends",
+    "readinessGates"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "roadmap": {
+      "type": "object",
+      "required": ["phase", "requiredAcceptedDependencies", "acceptanceGates"],
+      "properties": {
+        "phase": {"type": "string", "minLength": 1},
+        "requiredAcceptedDependencies": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "acceptanceGates": {
+          "type": "array",
+          "minItems": 2,
+          "items": {"type": "string", "minLength": 1}
+        }
+      },
+      "additionalProperties": false
+    },
+    "policy": {
+      "type": "object",
+      "required": [
+        "runtimePipelineBehaviorChanged",
+        "dataDrivenPipelineSchemaRequired",
+        "shaderInterfaceReflectionRequired",
+        "pipelineCacheHashRequired",
+        "webgpuProductBaselineRequired",
+        "commercialHardwareOnly"
+      ],
+      "properties": {
+        "runtimePipelineBehaviorChanged": {"type": "boolean"},
+        "dataDrivenPipelineSchemaRequired": {"type": "boolean"},
+        "shaderInterfaceReflectionRequired": {"type": "boolean"},
+        "pipelineCacheHashRequired": {"type": "boolean"},
+        "webgpuProductBaselineRequired": {"type": "boolean"},
+        "commercialHardwareOnly": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "shaderStages": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["id", "shaderModel", "webgpuStage", "reflectionRequired"],
+        "properties": {
+          "id": {"enum": ["vertex", "fragment", "compute"]},
+          "shaderModel": {"type": "string", "minLength": 1},
+          "webgpuStage": {"enum": ["vertex", "fragment", "compute"]},
+          "reflectionRequired": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "pipelineClasses": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["id", "requiredStages", "bindingContract", "cacheHashInputs", "webgpuCompatible"],
+        "properties": {
+          "id": {"enum": ["graphics", "compute"]},
+          "requiredStages": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"enum": ["vertex", "fragment", "compute"]}
+          },
+          "bindingContract": {"type": "string", "minLength": 1},
+          "cacheHashInputs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string", "minLength": 1}
+          },
+          "webgpuCompatible": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "variantFamilies": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "pipelineClass", "materialInputs", "cacheHashPolicy", "runtimeImplementationReady"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "pipelineClass": {"enum": ["graphics", "compute"]},
+          "materialInputs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string", "minLength": 1}
+          },
+          "cacheHashPolicy": {"type": "string", "minLength": 1},
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "backends": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "shaderInputs",
+          "compiledTargets",
+          "pipelineObject",
+          "layoutContract",
+          "cacheMechanism",
+          "reflectionSource",
+          "commercialBaseline",
+          "webgpuCompatible",
+          "runtimeImplementationReady",
+          "notes"
+        ],
+        "properties": {
+          "id": {"enum": ["vulkan", "dx12", "webgpu"]},
+          "shaderInputs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"enum": ["hlsl", "wgsl"]}
+          },
+          "compiledTargets": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"enum": ["spirv", "dxil", "wgsl"]}
+          },
+          "pipelineObject": {"type": "string", "minLength": 1},
+          "layoutContract": {"type": "string", "minLength": 1},
+          "cacheMechanism": {"type": "string", "minLength": 1},
+          "reflectionSource": {"type": "string", "minLength": 1},
+          "commercialBaseline": {"type": "boolean"},
+          "webgpuCompatible": {"type": "boolean"},
+          "runtimeImplementationReady": {"type": "boolean"},
+          "notes": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "readinessGates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "evidence"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "status": {"enum": ["planned", "pass", "fail"]},
+          "evidence": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

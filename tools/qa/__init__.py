@@ -1,0 +1,1 @@
+"""QA diagnostic contract tooling."""

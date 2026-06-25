@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GPU Work Telemetry Manifest",
+  "type": "object",
+  "required": ["$schema", "id", "sourceManifest", "sourceInventory", "policy", "telemetryMetricRows", "backendTelemetryRows", "counts", "readinessGates"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceManifest": {"type": "string", "minLength": 1},
+    "sourceInventory": {"type": "string", "minLength": 1},
+    "policy": {"type": "object"},
+    "telemetryMetricRows": {"type": "array", "minItems": 1},
+    "backendTelemetryRows": {"type": "array", "minItems": 3},
+    "counts": {
+      "type": "object",
+      "required": [
+        "telemetryMetricRows",
+        "inventoryTelemetryRowsCovered",
+        "backendTelemetryRows",
+        "fallbackMetricRows",
+        "fallbackBackendRows",
+        "runtimeReadyMetricRows",
+        "runtimeReadyBackends"
+      ],
+      "properties": {
+        "telemetryMetricRows": {"type": "integer", "minimum": 1},
+        "inventoryTelemetryRowsCovered": {"type": "integer", "minimum": 1},
+        "backendTelemetryRows": {"type": "integer", "minimum": 3},
+        "fallbackMetricRows": {"type": "integer", "minimum": 1},
+        "fallbackBackendRows": {"type": "integer", "minimum": 3},
+        "runtimeReadyMetricRows": {"const": 0},
+        "runtimeReadyBackends": {"const": 0}
+      },
+      "additionalProperties": false
+    },
+    "readinessGates": {"type": "array", "minItems": 1}
+  },
+  "additionalProperties": false
+}

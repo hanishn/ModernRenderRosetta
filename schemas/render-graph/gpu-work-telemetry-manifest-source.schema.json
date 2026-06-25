@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GPU Work Telemetry Manifest Source",
+  "type": "object",
+  "required": ["$schema", "id", "sourceInventory", "policy", "telemetryMetricRows", "backendTelemetryRows", "readinessGates"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceInventory": {"type": "string", "minLength": 1},
+    "policy": {
+      "type": "object",
+      "required": [
+        "runtimeTelemetryBehaviorChanged",
+        "telemetryRowsAreRuntimeAuthoritative",
+        "cpuTimingRequired",
+        "gpuTimingRequiredWhenAvailable",
+        "drawAndInstanceCountsRequired",
+        "backendFallbackRequired",
+        "webgpuProductBaselineRequired",
+        "commercialShippingFeaturesOnly"
+      ],
+      "properties": {
+        "runtimeTelemetryBehaviorChanged": {"type": "boolean"},
+        "telemetryRowsAreRuntimeAuthoritative": {"type": "boolean"},
+        "cpuTimingRequired": {"type": "boolean"},
+        "gpuTimingRequiredWhenAvailable": {"type": "boolean"},
+        "drawAndInstanceCountsRequired": {"type": "boolean"},
+        "backendFallbackRequired": {"type": "boolean"},
+        "webgpuProductBaselineRequired": {"type": "boolean"},
+        "commercialShippingFeaturesOnly": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "telemetryMetricRows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "inventoryTelemetryRow",
+          "metric",
+          "sourceClock",
+          "requiredScope",
+          "fallbackWhenUnavailable",
+          "runtimeImplementationReady"
+        ],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "inventoryTelemetryRow": {"type": "string", "minLength": 1},
+          "metric": {"type": "string", "minLength": 1},
+          "sourceClock": {"type": "string", "minLength": 1},
+          "requiredScope": {"type": "string", "minLength": 1},
+          "fallbackWhenUnavailable": {"type": "string", "minLength": 1},
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "backendTelemetryRows": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["backend", "timestampSource", "fallbackWhenUnavailable", "requiredOutput", "runtimeImplementationReady"],
+        "properties": {
+          "backend": {"enum": ["vulkan", "dx12", "webgpu"]},
+          "timestampSource": {"type": "string", "minLength": 1},
+          "fallbackWhenUnavailable": {"type": "string", "minLength": 1},
+          "requiredOutput": {"type": "string", "minLength": 1},
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "readinessGates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "evidence"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "status": {"enum": ["planned", "pass", "fail"]},
+          "evidence": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

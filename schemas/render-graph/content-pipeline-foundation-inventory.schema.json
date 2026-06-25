@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Content Pipeline Foundation Inventory",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "sourceInventory",
+    "roadmap",
+    "policy",
+    "sourceAssetCategories",
+    "derivedAssetCategories",
+    "backendParityRows",
+    "counts",
+    "readinessGates"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceInventory": {"type": "string", "minLength": 1},
+    "roadmap": {"type": "object"},
+    "policy": {"type": "object"},
+    "sourceAssetCategories": {"type": "array", "minItems": 1},
+    "derivedAssetCategories": {"type": "array", "minItems": 1},
+    "backendParityRows": {"type": "array", "minItems": 3},
+    "counts": {
+      "type": "object",
+      "required": [
+        "sourceAssetCategories",
+        "derivedAssetCategories",
+        "backendParityRows",
+        "webgpuCompatibleSourceCategories",
+        "hashRequiredDerivedCategories",
+        "reportRequiredDerivedCategories",
+        "runtimeReadySourceCategories",
+        "runtimeReadyDerivedCategories",
+        "runtimeReadyBackends"
+      ],
+      "properties": {
+        "sourceAssetCategories": {"type": "integer", "minimum": 1},
+        "derivedAssetCategories": {"type": "integer", "minimum": 1},
+        "backendParityRows": {"type": "integer", "minimum": 3},
+        "webgpuCompatibleSourceCategories": {"type": "integer", "minimum": 1},
+        "hashRequiredDerivedCategories": {"type": "integer", "minimum": 1},
+        "reportRequiredDerivedCategories": {"type": "integer", "minimum": 1},
+        "runtimeReadySourceCategories": {"const": 0},
+        "runtimeReadyDerivedCategories": {"const": 0},
+        "runtimeReadyBackends": {"const": 0}
+      },
+      "additionalProperties": false
+    },
+    "readinessGates": {"type": "array", "minItems": 1}
+  },
+  "additionalProperties": false
+}

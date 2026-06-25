@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Asset Build Report Instance Contract Source",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "schemaFoundation",
+    "reproducibleBuildManifest",
+    "assetBuildReportSchema",
+    "policy",
+    "sampleReports",
+    "invalidCases",
+    "validationGates"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "schemaFoundation": {"type": "string", "minLength": 1},
+    "reproducibleBuildManifest": {"type": "string", "minLength": 1},
+    "assetBuildReportSchema": {"type": "string", "minLength": 1},
+    "policy": {
+      "type": "object",
+      "required": [
+        "runtimeAssetLoadingBehaviorChanged",
+        "allDerivedCategoriesRequireSampleReport",
+        "allBuildRowsRequireSampleReport",
+        "artifactHashMustBeSha256",
+        "sourceHashMustBeSha256",
+        "generatedRuntimeHeaderChangeAllowed"
+      ],
+      "properties": {
+        "runtimeAssetLoadingBehaviorChanged": {"type": "boolean"},
+        "allDerivedCategoriesRequireSampleReport": {"type": "boolean"},
+        "allBuildRowsRequireSampleReport": {"type": "boolean"},
+        "artifactHashMustBeSha256": {"type": "boolean"},
+        "sourceHashMustBeSha256": {"type": "boolean"},
+        "generatedRuntimeHeaderChangeAllowed": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "sampleReports": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "derivedCategory",
+          "buildRow",
+          "reportPath",
+          "report",
+          "runtimeImplementationReady"
+        ],
+        "properties": {
+          "derivedCategory": {"type": "string", "minLength": 1},
+          "buildRow": {"type": "string", "minLength": 1},
+          "reportPath": {"type": "string", "minLength": 1},
+          "report": {"type": "object"},
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "invalidCases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "sampleReport", "operation", "field", "expectedError"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "sampleReport": {"type": "string", "minLength": 1},
+          "operation": {"enum": ["remove-field", "set-field"]},
+          "field": {"type": "string", "minLength": 1},
+          "value": {},
+          "expectedError": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "validationGates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "evidence"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "status": {"enum": ["planned", "pass", "fail"]},
+          "evidence": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,104 @@
+{
+  "$schema": "schemas/render-graph/screenshot-smoke-preflight-validator-cli-contract.schema.json",
+  "id": "phase-9-screenshot-smoke-preflight-validator-cli-contract",
+  "sourceContract": "data/render-graph/screenshot-smoke-preflight-validator-cli-contract.json",
+  "sourceValidatorContract": "docs/render-graph/screenshot-smoke-preflight-validator-contract.json",
+  "roadmap": {
+    "phase": "phase-9-developer-tools-platform",
+    "requiredAcceptedDependencies": [
+      "phase-8-vfx-sequencing"
+    ],
+    "requiredFreshArtifacts": [
+      "docs/render-graph/screenshot-smoke-preflight-validator-contract.json",
+      "build/qa/phase9-developer-tools-platform-acceptance-report.json"
+    ],
+    "acceptanceGates": [
+      "tool-schema-validate",
+      "tool-screenshot-smoke"
+    ]
+  },
+  "policy": {
+    "captureExecutionEnabled": false,
+    "artifactWritesAllowed": false,
+    "cliRuntimeBehaviorChanged": false,
+    "cliRuntimeAuthoritative": false,
+    "schemaBackedCliRequired": true,
+    "deterministicJsonRequired": true,
+    "fixtureArgumentRequired": true,
+    "reproCommandRequired": true,
+    "executionRequiresExplicitFutureGate": true,
+    "broadHardwareOnly": true,
+    "webgpuProductBaselineRequired": true,
+    "commercialShippingFeaturesOnly": true,
+    "researchOnlyFeaturesAllowed": false,
+    "generatedRuntimeHeaderChangeAllowed": false
+  },
+  "cliRows": [
+    {
+      "id": "valid-vulkan-color-smoke-dry-run",
+      "fixture": "valid-vulkan-color-smoke",
+      "command": "python tools/screenshot_smoke.py --preflight-validate --fixture valid-vulkan-color-smoke",
+      "expectedProcessStatus": "pass",
+      "expectedValidationStatus": "pass",
+      "expectedError": "",
+      "commercialRelevance": "A positive Vulkan dry-run proves humans and bots can invoke validator semantics without capture execution.",
+      "researchOnly": false,
+      "broadHardwareRelevance": true,
+      "backendPortabilityRequired": true,
+      "executableNow": false,
+      "artifactWritesAllowed": false
+    },
+    {
+      "id": "valid-webgpu-metadata-dry-run",
+      "fixture": "valid-webgpu-metadata-dry-run",
+      "command": "python tools/screenshot_smoke.py --preflight-validate --fixture valid-webgpu-metadata-dry-run",
+      "expectedProcessStatus": "pass",
+      "expectedValidationStatus": "pass",
+      "expectedError": "",
+      "commercialRelevance": "A positive WebGPU dry-run keeps browser baseline validation available before runtime capture exists.",
+      "researchOnly": false,
+      "broadHardwareRelevance": true,
+      "backendPortabilityRequired": true,
+      "executableNow": false,
+      "artifactWritesAllowed": false
+    },
+    {
+      "id": "invalid-backend-dry-run",
+      "fixture": "invalid-backend",
+      "command": "python tools/screenshot_smoke.py --preflight-validate --fixture invalid-backend",
+      "expectedProcessStatus": "pass",
+      "expectedValidationStatus": "fail",
+      "expectedError": "backend-not-in-command-matrix",
+      "commercialRelevance": "A negative backend dry-run proves unsupported rendering APIs fail deterministically before capture execution.",
+      "researchOnly": false,
+      "broadHardwareRelevance": true,
+      "backendPortabilityRequired": true,
+      "executableNow": false,
+      "artifactWritesAllowed": false
+    },
+    {
+      "id": "unknown-device-without-reason-dry-run",
+      "fixture": "unknown-device-without-reason",
+      "command": "python tools/screenshot_smoke.py --preflight-validate --fixture unknown-device-without-reason",
+      "expectedProcessStatus": "pass",
+      "expectedValidationStatus": "fail",
+      "expectedError": "unknown-field-requires-reason",
+      "commercialRelevance": "A negative unknown-device dry-run proves future driver truth-table inputs cannot omit reasons.",
+      "researchOnly": false,
+      "broadHardwareRelevance": true,
+      "backendPortabilityRequired": true,
+      "executableNow": false,
+      "artifactWritesAllowed": false
+    }
+  ],
+  "counts": {
+    "cliRows": 4,
+    "positiveCliRows": 2,
+    "negativeCliRows": 2,
+    "expectedErrorRows": 2,
+    "runtimeBehaviorChanged": false,
+    "executableCliRows": 0,
+    "artifactWriteRowsEnabled": 0,
+    "validatorResultRowsConsumed": 12
+  }
+}

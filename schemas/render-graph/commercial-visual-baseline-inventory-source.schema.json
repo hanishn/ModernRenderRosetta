@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Commercial Visual Baseline Inventory Source",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "roadmap",
+    "policy",
+    "featureGroups",
+    "visualCategories",
+    "backendParityRows",
+    "readinessGates"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "roadmap": {
+      "type": "object",
+      "required": ["phase", "requiredAcceptedDependencies", "acceptanceGates"],
+      "properties": {
+        "phase": {"type": "string", "minLength": 1},
+        "requiredAcceptedDependencies": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "acceptanceGates": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      },
+      "additionalProperties": false
+    },
+    "policy": {
+      "type": "object",
+      "required": [
+        "runtimeVisualBehaviorChanged",
+        "dataDrivenVisualConfigRequired",
+        "broadHardwareOnly",
+        "webgpuProductBaselineRequired",
+        "commercialShippingFeaturesOnly",
+        "researchOnlyFeaturesAllowed",
+        "generatedRuntimeHeaderChangeAllowed"
+      ],
+      "properties": {
+        "runtimeVisualBehaviorChanged": {"type": "boolean"},
+        "dataDrivenVisualConfigRequired": {"type": "boolean"},
+        "broadHardwareOnly": {"type": "boolean"},
+        "webgpuProductBaselineRequired": {"type": "boolean"},
+        "commercialShippingFeaturesOnly": {"type": "boolean"},
+        "researchOnlyFeaturesAllowed": {"type": "boolean"},
+        "generatedRuntimeHeaderChangeAllowed": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "featureGroups": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "category", "baseline", "webgpuCompatible", "broadHardwareReady", "runtimeImplementationReady"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "category": {"enum": ["material", "lighting", "shadow", "post"]},
+          "baseline": {"type": "string", "minLength": 1},
+          "webgpuCompatible": {"type": "boolean"},
+          "broadHardwareReady": {"type": "boolean"},
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "visualCategories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "featureGroups", "goldenTestRequired", "webgpuParityRequired"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "featureGroups": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string", "minLength": 1}
+          },
+          "goldenTestRequired": {"type": "boolean"},
+          "webgpuParityRequired": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "backendParityRows": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["backend", "parityRole", "requiredOutput", "webgpuCompatible", "runtimeImplementationReady"],
+        "properties": {
+          "backend": {"enum": ["vulkan", "dx12", "webgpu"]},
+          "parityRole": {"type": "string", "minLength": 1},
+          "requiredOutput": {"type": "string", "minLength": 1},
+          "webgpuCompatible": {"type": "boolean"},
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "readinessGates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "evidence"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "status": {"enum": ["planned", "pass", "fail"]},
+          "evidence": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

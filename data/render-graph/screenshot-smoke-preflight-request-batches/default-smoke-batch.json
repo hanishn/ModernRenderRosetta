@@ -1,0 +1,11 @@
+{
+  "$schema": "../../../schemas/render-graph/screenshot-smoke-preflight-request-batch.schema.json",
+  "id": "default-smoke-batch",
+  "description": "Dry-run validate the canonical positive and negative screenshot smoke preflight request instances without capture execution.",
+  "requests": [
+    "data/render-graph/screenshot-smoke-preflight-requests/valid-vulkan-color-smoke.json",
+    "data/render-graph/screenshot-smoke-preflight-requests/invalid-backend.json"
+  ],
+  "captureExecutionEnabled": false,
+  "artifactWritesAllowed": false
+}

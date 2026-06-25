@@ -1,0 +1,56 @@
+{
+  "$schema": "schemas/render-graph/async-device-truth-table.schema.json",
+  "graph": "bootstrap-render-graph",
+  "sourceTruthTable": "data/render-graph/async-device-truth-table.json",
+  "sourceCapabilityPolicy": "docs/render-graph/bootstrap-async-capability-policy.json",
+  "sourceMeasuredDefaults": "docs/render-graph/bootstrap-async-measured-defaults.json",
+  "sourceBackendAdapters": "docs/render-graph/bootstrap-async-backend-plan-adapters.json",
+  "truthTablePolicy": {
+    "measurementRequiredBeforeAsyncDefault": true,
+    "allowUnknownDevices": true,
+    "unknownDeviceMode": "fallback",
+    "backendAsyncExecutionEnabled": false
+  },
+  "requiredEvidence": [
+    "device-identity",
+    "driver-version",
+    "queue-family-topology",
+    "gpu-timing",
+    "cpu-timing",
+    "regression-window"
+  ],
+  "backendRows": [
+    {
+      "backend": "vulkan",
+      "asyncCapability": "device-dependent",
+      "adapter": "vulkan-single-queue-fallback",
+      "truthTableRequired": true,
+      "measuredDeviceCount": 0,
+      "unknownDeviceMode": "fallback",
+      "asyncDefaultAllowed": false,
+      "fallbackCompatible": true
+    },
+    {
+      "backend": "dx12",
+      "asyncCapability": "device-dependent",
+      "adapter": "dx12-direct-queue-fallback",
+      "truthTableRequired": true,
+      "measuredDeviceCount": 0,
+      "unknownDeviceMode": "fallback",
+      "asyncDefaultAllowed": false,
+      "fallbackCompatible": true
+    },
+    {
+      "backend": "webgpu",
+      "asyncCapability": "fallback-only",
+      "adapter": "webgpu-single-queue-fallback",
+      "truthTableRequired": true,
+      "measuredDeviceCount": 0,
+      "unknownDeviceMode": "fallback",
+      "asyncDefaultAllowed": false,
+      "fallbackCompatible": true
+    }
+  ],
+  "measuredDeviceCount": 0,
+  "asyncDefaultAllowed": false
+}

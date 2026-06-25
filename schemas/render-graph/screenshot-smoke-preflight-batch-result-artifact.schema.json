@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Screenshot Smoke Preflight Batch Result Artifact",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "batch",
+    "status",
+    "validationStatus",
+    "expectedError",
+    "counts",
+    "captureExecutionEnabled",
+    "artifactWritesAllowed",
+    "rendererCaptureArtifact",
+    "rows"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "batch": {"type": "string", "minLength": 1},
+    "status": {"enum": ["pass"]},
+    "validationStatus": {"enum": ["pass", "fail"]},
+    "expectedError": {"type": "string"},
+    "counts": {
+      "type": "object",
+      "required": ["total", "passed", "failed"],
+      "properties": {
+        "total": {"type": "integer", "minimum": 1},
+        "passed": {"type": "integer", "minimum": 0},
+        "failed": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "captureExecutionEnabled": {"const": false},
+    "artifactWritesAllowed": {"const": false},
+    "rendererCaptureArtifact": {"const": false},
+    "rows": {"type": "array", "minItems": 1}
+  },
+  "additionalProperties": false
+}

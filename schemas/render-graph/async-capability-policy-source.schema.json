@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Async Capability Policy Source",
+  "type": "object",
+  "required": ["$schema", "graph", "sourceOfTruth", "requiredGates", "candidateRequiredGates", "policy", "backends"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "graph": {"type": "string", "minLength": 1},
+    "sourceOfTruth": {"type": "string", "minLength": 1},
+    "requiredGates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "candidateRequiredGates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "policy": {
+      "type": "object",
+      "required": [
+        "defaultMode",
+        "measurementRequiredBeforeAsyncDefault",
+        "truthTableRequired",
+        "fallbackRequiredForEveryAsyncCandidate"
+      ],
+      "properties": {
+        "defaultMode": {"enum": ["fallback-until-measured"]},
+        "measurementRequiredBeforeAsyncDefault": {"type": "boolean"},
+        "truthTableRequired": {"type": "boolean"},
+        "fallbackRequiredForEveryAsyncCandidate": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "backends": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["id", "queueModel", "asyncCapability", "fallbackMode", "measuredDefault", "notes"],
+        "properties": {
+          "id": {"enum": ["vulkan", "dx12", "webgpu"]},
+          "queueModel": {"enum": ["explicit-multi-queue", "single-queue-constrained"]},
+          "asyncCapability": {"enum": ["device-dependent", "fallback-only"]},
+          "fallbackMode": {"enum": ["graphics-queue"]},
+          "measuredDefault": {
+            "enum": ["fallback-until-device-truth-table-passes", "fallback-required"]
+          },
+          "notes": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

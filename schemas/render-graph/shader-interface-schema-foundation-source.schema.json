@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shader Interface Schema Foundation Source",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "sourceInventory",
+    "resourceBindingContract",
+    "policy",
+    "shaderInterfaces",
+    "descriptorBindings",
+    "vertexInputs",
+    "backendReflection",
+    "validationGates"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceInventory": {"type": "string", "minLength": 1},
+    "resourceBindingContract": {"type": "string", "minLength": 1},
+    "policy": {
+      "type": "object",
+      "required": [
+        "runtimePipelineBehaviorChanged",
+        "shaderInterfaceReflectionRequired",
+        "resourceBindingContractRequired",
+        "webgpuCompatibleLayoutsRequired",
+        "generatedRuntimeHeaderChangeAllowed"
+      ],
+      "properties": {
+        "runtimePipelineBehaviorChanged": {"type": "boolean"},
+        "shaderInterfaceReflectionRequired": {"type": "boolean"},
+        "resourceBindingContractRequired": {"type": "boolean"},
+        "webgpuCompatibleLayoutsRequired": {"type": "boolean"},
+        "generatedRuntimeHeaderChangeAllowed": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "shaderInterfaces": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "variantFamily",
+          "version",
+          "descriptorSet",
+          "descriptorBindingCount",
+          "vertexBindingCount",
+          "vertexAttributeCount",
+          "runtimeImplementationReady"
+        ],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "variantFamily": {"type": "string", "minLength": 1},
+          "version": {"type": "integer", "minimum": 1},
+          "descriptorSet": {"type": "string", "minLength": 1},
+          "descriptorBindingCount": {"type": "integer", "minimum": 1},
+          "vertexBindingCount": {"type": "integer", "minimum": 1},
+          "vertexAttributeCount": {"type": "integer", "minimum": 1},
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "descriptorBindings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "interface",
+          "name",
+          "binding",
+          "bindingLayout",
+          "descriptorType",
+          "descriptorCount",
+          "stages",
+          "webgpuCompatible"
+        ],
+        "properties": {
+          "interface": {"type": "string", "minLength": 1},
+          "name": {"type": "string", "minLength": 1},
+          "binding": {"type": "integer", "minimum": 0},
+          "bindingLayout": {"type": "string", "minLength": 1},
+          "descriptorType": {"enum": ["sampled-image", "sampler", "uniform-buffer", "storage-buffer"]},
+          "descriptorCount": {"type": "integer", "minimum": 1},
+          "stages": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"enum": ["vertex", "fragment", "compute"]}
+          },
+          "webgpuCompatible": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "vertexInputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["interface", "name", "location", "binding", "format", "rate", "webgpuCompatible"],
+        "properties": {
+          "interface": {"type": "string", "minLength": 1},
+          "name": {"type": "string", "minLength": 1},
+          "location": {"type": "integer", "minimum": 0},
+          "binding": {"type": "integer", "minimum": 0},
+          "format": {"type": "string", "minLength": 1},
+          "rate": {"enum": ["vertex", "instance"]},
+          "webgpuCompatible": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "backendReflection": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "backend",
+          "reflectionSource",
+          "validatesDescriptorBindings",
+          "validatesVertexInputs",
+          "runtimeReflectionReady"
+        ],
+        "properties": {
+          "backend": {"enum": ["vulkan", "dx12", "webgpu"]},
+          "reflectionSource": {"type": "string", "minLength": 1},
+          "validatesDescriptorBindings": {"type": "boolean"},
+          "validatesVertexInputs": {"type": "boolean"},
+          "runtimeReflectionReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "validationGates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "evidence"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "status": {"enum": ["planned", "pass", "fail"]},
+          "evidence": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

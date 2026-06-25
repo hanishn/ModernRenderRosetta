@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Quality Gate Report Policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "artifactPaths",
+    "cliSummary",
+    "markdown"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "enum": [
+        "schemas/qa/quality-gate-report-policy.schema.json"
+      ]
+    },
+    "artifactPaths": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "jsonReport",
+        "markdownReport",
+        "runManifest",
+        "inventoryAudit"
+      ],
+      "properties": {
+        "jsonReport": {"type": "string", "minLength": 1},
+        "markdownReport": {"type": "string", "minLength": 1},
+        "runManifest": {"type": "string", "minLength": 1},
+        "inventoryAudit": {"type": "string", "minLength": 1}
+      }
+    },
+    "cliSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fields"
+      ],
+      "properties": {
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "source"
+            ],
+            "properties": {
+              "key": {"type": "string", "minLength": 1},
+              "source": {
+                "type": "string",
+                "enum": [
+                  "status",
+                  "artifacts.markdownReport",
+                  "artifacts.jsonReport",
+                  "artifacts.runManifest",
+                  "steps.count"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "markdown": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "sections",
+        "labels",
+        "contractEvidenceSections"
+      ],
+      "properties": {
+        "title": {"type": "string", "minLength": 1},
+        "sections": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "artifactValidation",
+            "contractEvidence",
+            "steps",
+            "runManifestContract"
+          ],
+          "properties": {
+            "artifactValidation": {"type": "string", "minLength": 1},
+            "contractEvidence": {"type": "string", "minLength": 1},
+            "steps": {"type": "string", "minLength": 1},
+            "runManifestContract": {"type": "string", "minLength": 1}
+          }
+        },
+        "labels": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "preset",
+            "startedUtc",
+            "finishedUtc",
+            "durationSeconds",
+            "reproCommand",
+            "runManifestContract",
+            "contractError",
+            "inventoryFamilyAudit",
+            "command",
+            "commandPresent",
+            "checked",
+            "rows",
+            "rowsDigest",
+            "digestProvenance",
+            "refCount",
+            "documentation",
+            "schemas",
+            "errors",
+            "fixture",
+            "schema",
+            "returnCode",
+            "note",
+            "locks",
+            "parsedToolReport",
+            "stdoutTail",
+            "stderrTail",
+            "toolReportStatus",
+            "counts",
+            "tool",
+            "compileCommands",
+            "toolDiscovery",
+            "cmakeDiscovery",
+            "ninjaDiscovery",
+            "cxxCompilerDiscovery",
+            "linkerDiscovery",
+            "resourceCompilerDiscovery",
+            "manifestToolDiscovery",
+            "reasons",
+            "setup",
+            "libraryDirs"
+          ],
+          "properties": {
+            "status": {"type": "string", "minLength": 1},
+            "preset": {"type": "string", "minLength": 1},
+            "startedUtc": {"type": "string", "minLength": 1},
+            "finishedUtc": {"type": "string", "minLength": 1},
+            "durationSeconds": {"type": "string", "minLength": 1},
+            "reproCommand": {"type": "string", "minLength": 1},
+            "runManifestContract": {"type": "string", "minLength": 1},
+            "contractError": {"type": "string", "minLength": 1},
+            "inventoryFamilyAudit": {"type": "string", "minLength": 1},
+            "command": {"type": "string", "minLength": 1},
+            "commandPresent": {"type": "string", "minLength": 1},
+            "checked": {"type": "string", "minLength": 1},
+            "rows": {"type": "string", "minLength": 1},
+            "rowsDigest": {"type": "string", "minLength": 1},
+            "digestProvenance": {"type": "string", "minLength": 1},
+            "refCount": {"type": "string", "minLength": 1},
+            "documentation": {"type": "string", "minLength": 1},
+            "schemas": {"type": "string", "minLength": 1},
+            "errors": {"type": "string", "minLength": 1},
+            "fixture": {"type": "string", "minLength": 1},
+            "schema": {"type": "string", "minLength": 1},
+            "returnCode": {"type": "string", "minLength": 1},
+            "note": {"type": "string", "minLength": 1},
+            "locks": {"type": "string", "minLength": 1},
+            "parsedToolReport": {"type": "string", "minLength": 1},
+            "stdoutTail": {"type": "string", "minLength": 1},
+            "stderrTail": {"type": "string", "minLength": 1},
+            "toolReportStatus": {"type": "string", "minLength": 1},
+            "counts": {"type": "string", "minLength": 1},
+            "tool": {"type": "string", "minLength": 1},
+            "compileCommands": {"type": "string", "minLength": 1},
+            "toolDiscovery": {"type": "string", "minLength": 1},
+            "cmakeDiscovery": {"type": "string", "minLength": 1},
+            "ninjaDiscovery": {"type": "string", "minLength": 1},
+            "cxxCompilerDiscovery": {"type": "string", "minLength": 1},
+            "linkerDiscovery": {"type": "string", "minLength": 1},
+            "resourceCompilerDiscovery": {"type": "string", "minLength": 1},
+            "manifestToolDiscovery": {"type": "string", "minLength": 1},
+            "reasons": {"type": "string", "minLength": 1},
+            "setup": {"type": "string", "minLength": 1},
+            "libraryDirs": {"type": "string", "minLength": 1}
+          }
+        },
+        "contractEvidenceSections": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "phase9PolicyDigest",
+            "schemaRefInventory",
+            "contractFixtureSchema"
+          ],
+          "properties": {
+            "phase9PolicyDigest": {"type": "string", "minLength": 1},
+            "schemaRefInventory": {"type": "string", "minLength": 1},
+            "contractFixtureSchema": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    }
+  }
+}

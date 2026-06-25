@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Image Quality Golden Inventory Source",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "roadmap",
+    "policy",
+    "tweakableControls",
+    "toleranceProfiles",
+    "goldenCategories",
+    "backendParityRows",
+    "readinessGates"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "roadmap": {
+      "type": "object",
+      "required": ["phase", "requiredAcceptedDependencies", "acceptanceGates"],
+      "properties": {
+        "phase": {"type": "string", "minLength": 1},
+        "requiredAcceptedDependencies": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "acceptanceGates": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      },
+      "additionalProperties": false
+    },
+    "policy": {
+      "type": "object",
+      "required": [
+        "runtimeImageQualityBehaviorChanged",
+        "runtimeVrsBehaviorChanged",
+        "dataDrivenImageQualityConfigRequired",
+        "dataDrivenTolerancePolicyRequired",
+        "vrsFallbackPolicyRequired",
+        "broadHardwareOnly",
+        "webgpuProductBaselineRequired",
+        "commercialShippingFeaturesOnly",
+        "researchOnlyFeaturesAllowed",
+        "generatedRuntimeHeaderChangeAllowed"
+      ],
+      "properties": {
+        "runtimeImageQualityBehaviorChanged": {"type": "boolean"},
+        "runtimeVrsBehaviorChanged": {"type": "boolean"},
+        "dataDrivenImageQualityConfigRequired": {"type": "boolean"},
+        "dataDrivenTolerancePolicyRequired": {"type": "boolean"},
+        "vrsFallbackPolicyRequired": {"type": "boolean"},
+        "broadHardwareOnly": {"type": "boolean"},
+        "webgpuProductBaselineRequired": {"type": "boolean"},
+        "commercialShippingFeaturesOnly": {"type": "boolean"},
+        "researchOnlyFeaturesAllowed": {"type": "boolean"},
+        "generatedRuntimeHeaderChangeAllowed": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "tweakableControls": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "category", "dataType", "defaultValue", "schemaPath", "runtimeImplementationReady"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "category": {"type": "string", "minLength": 1},
+          "dataType": {"type": "string", "minLength": 1},
+          "defaultValue": {"type": "string", "minLength": 1},
+          "schemaPath": {"type": "string", "minLength": 1},
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "toleranceProfiles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "metric",
+          "maxMeanDelta",
+          "maxPixelDelta",
+          "maxFailingPixelRatio",
+          "appliesToCategories",
+          "webgpuCompatible",
+          "runtimeImplementationReady"
+        ],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "metric": {"type": "string", "minLength": 1},
+          "maxMeanDelta": {"type": "number", "minimum": 0},
+          "maxPixelDelta": {"type": "number", "minimum": 0},
+          "maxFailingPixelRatio": {"type": "number", "minimum": 0, "maximum": 1},
+          "appliesToCategories": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string", "minLength": 1}
+          },
+          "webgpuCompatible": {"type": "boolean"},
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "goldenCategories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "scenario",
+          "expectedOutput",
+          "toleranceProfile",
+          "requiresVrsDisabledBaseline",
+          "requiresFullRateShading",
+          "deterministic",
+          "runtimeImplementationReady"
+        ],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "scenario": {"type": "string", "minLength": 1},
+          "expectedOutput": {"type": "string", "minLength": 1},
+          "toleranceProfile": {"type": "string", "minLength": 1},
+          "requiresVrsDisabledBaseline": {"type": "boolean"},
+          "requiresFullRateShading": {"type": "boolean"},
+          "deterministic": {"type": "boolean"},
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "backendParityRows": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["backend", "parityRole", "requiredOutput", "fallbackWhenVrsUnavailable", "runtimeImplementationReady"],
+        "properties": {
+          "backend": {"enum": ["vulkan", "dx12", "webgpu"]},
+          "parityRole": {"type": "string", "minLength": 1},
+          "requiredOutput": {"type": "string", "minLength": 1},
+          "fallbackWhenVrsUnavailable": {"type": "string", "minLength": 1},
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "readinessGates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "evidence"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "status": {"enum": ["planned", "pass", "fail"]},
+          "evidence": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

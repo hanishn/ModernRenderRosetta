@@ -1,0 +1,156 @@
+{
+  "$schema": "../../schemas/render-graph/screenshot-smoke-preflight-batch-result-diff-contract-source.schema.json",
+  "id": "phase-9-screenshot-smoke-preflight-batch-result-diff-contract",
+  "roadmap": {
+    "phase": "phase-9-developer-tools-platform",
+    "requiredAcceptedDependencies": ["phase-8-vfx-sequencing"],
+    "requiredFreshArtifacts": [
+      "docs/render-graph/screenshot-smoke-preflight-batch-result-artifact-manifest.json",
+      "build/qa/phase9-developer-tools-platform-acceptance-report.json"
+    ],
+    "acceptanceGates": ["tool-schema-validate", "tool-screenshot-smoke"]
+  },
+  "policy": {
+    "captureExecutionEnabled": false,
+    "rendererArtifactWritesAllowed": false,
+    "diffRuntimeBehaviorChanged": false,
+    "schemaBackedDiffRequired": true,
+    "semanticDriftDetectionRequired": true,
+    "acceptedDifferencesRequireFutureGate": true,
+    "executionRequiresExplicitFutureGate": true,
+    "broadHardwareOnly": true,
+    "webgpuProductBaselineRequired": true,
+    "commercialShippingFeaturesOnly": true,
+    "researchOnlyFeaturesAllowed": false,
+    "generatedRuntimeHeaderChangeAllowed": false
+  },
+  "semanticPolicy": {
+    "semanticKeys": [
+      {
+        "key": "batch",
+        "owner": "qa",
+        "rationale": "Batch identity anchors preflight results to the request batch being validated.",
+        "commercialRelevance": "Stable batch identity keeps screenshot evidence traceable for humans and automation before capture execution exists.",
+        "negativeFixtureCoverageRequired": false
+      },
+      {
+        "key": "status",
+        "owner": "qa",
+        "rationale": "Overall command status determines whether dry-run evidence can be trusted as a pass or blocked result.",
+        "commercialRelevance": "Stable status semantics prevent tools from accepting screenshot smoke evidence with misleading pass or fail state.",
+        "negativeFixtureCoverageRequired": false
+      },
+      {
+        "key": "validationStatus",
+        "owner": "qa",
+        "rationale": "Validation status records whether preflight request validation passed or intentionally failed.",
+        "commercialRelevance": "Validation status drift can hide invalid screenshot requests before runtime capture exists.",
+        "negativeFixtureCoverageRequired": true
+      },
+      {
+        "key": "expectedError",
+        "owner": "qa",
+        "rationale": "Expected error text explains intentional negative dry-run outcomes.",
+        "commercialRelevance": "Expected-error drift can rewrite failure meaning and weaken regression triage.",
+        "negativeFixtureCoverageRequired": true
+      },
+      {
+        "key": "counts",
+        "owner": "qa",
+        "rationale": "Counts summarize passed and failed preflight request rows.",
+        "commercialRelevance": "Count drift can make screenshot evidence look healthier than the validated rows actually are.",
+        "negativeFixtureCoverageRequired": true
+      },
+      {
+        "key": "rows",
+        "owner": "qa",
+        "rationale": "Rows preserve each request-level validation outcome in the batch.",
+        "commercialRelevance": "Row drift can hide an invalid fixture or backend combination from reproducible QA review.",
+        "negativeFixtureCoverageRequired": true
+      }
+    ],
+    "requiredNegativeFixtureCoverage": [
+      {
+        "semanticKey": "validationStatus",
+        "negativeFixtureRow": "default-smoke-batch-result-validation-status-drift-negative-fixture"
+      },
+      {
+        "semanticKey": "expectedError",
+        "negativeFixtureRow": "default-smoke-batch-result-expected-error-drift-negative-fixture"
+      },
+      {
+        "semanticKey": "counts",
+        "negativeFixtureRow": "default-smoke-batch-result-counts-drift-negative-fixture"
+      },
+      {
+        "semanticKey": "rows",
+        "negativeFixtureRow": "default-smoke-batch-result-rows-drift-negative-fixture"
+      }
+    ]
+  },
+  "diffRows": [
+    {
+      "id": "default-smoke-batch-result-self-diff",
+      "baseline": "data/render-graph/screenshot-smoke-preflight-batch-results/default-smoke-batch-result.json",
+      "candidate": "data/render-graph/screenshot-smoke-preflight-batch-results/default-smoke-batch-result.json",
+      "expectedSemanticDifferences": 0,
+      "acceptedDifferences": 0,
+      "blockedDifferences": 0,
+      "diffCommand": "python tools/render_graph/generate_screenshot_smoke_preflight_batch_result_diff_contract.py --check",
+      "commercialRelevance": "A self-diff baseline proves persisted preflight result artifacts can be compared deterministically before accepting semantic drift.",
+      "captureExecutionEnabled": false,
+      "rendererArtifactWrite": false,
+      "researchOnly": false
+    }
+  ],
+  "negativeFixtureRows": [
+    {
+      "id": "default-smoke-batch-result-validation-status-drift-negative-fixture",
+      "baseline": "data/render-graph/screenshot-smoke-preflight-batch-results/default-smoke-batch-result.json",
+      "candidate": "data/render-graph/screenshot-smoke-preflight-batch-results/default-smoke-batch-result-validation-status-drift.json",
+      "expectedSemanticDifferences": 1,
+      "expectedRejectionReason": "semantic-drift-not-accepted",
+      "diffCommand": "python tools/render_graph/generate_screenshot_smoke_preflight_batch_result_diff_contract.py --check",
+      "commercialRelevance": "A negative drift fixture proves persisted preflight result diffs reject semantic changes before humans or bots accept screenshot evidence.",
+      "captureExecutionEnabled": false,
+      "rendererArtifactWrite": false,
+      "researchOnly": false
+    },
+    {
+      "id": "default-smoke-batch-result-expected-error-drift-negative-fixture",
+      "baseline": "data/render-graph/screenshot-smoke-preflight-batch-results/default-smoke-batch-result.json",
+      "candidate": "data/render-graph/screenshot-smoke-preflight-batch-results/default-smoke-batch-result-expected-error-drift.json",
+      "expectedSemanticDifferences": 1,
+      "expectedRejectionReason": "semantic-drift-not-accepted",
+      "diffCommand": "python tools/render_graph/generate_screenshot_smoke_preflight_batch_result_diff_contract.py --check",
+      "commercialRelevance": "An expected-error drift fixture proves failure semantics cannot be rewritten without diff contract rejection.",
+      "captureExecutionEnabled": false,
+      "rendererArtifactWrite": false,
+      "researchOnly": false
+    },
+    {
+      "id": "default-smoke-batch-result-counts-drift-negative-fixture",
+      "baseline": "data/render-graph/screenshot-smoke-preflight-batch-results/default-smoke-batch-result.json",
+      "candidate": "data/render-graph/screenshot-smoke-preflight-batch-results/default-smoke-batch-result-counts-drift.json",
+      "expectedSemanticDifferences": 1,
+      "expectedRejectionReason": "semantic-drift-not-accepted",
+      "diffCommand": "python tools/render_graph/generate_screenshot_smoke_preflight_batch_result_diff_contract.py --check",
+      "commercialRelevance": "A counts drift fixture proves preflight result summaries cannot silently change pass and fail totals.",
+      "captureExecutionEnabled": false,
+      "rendererArtifactWrite": false,
+      "researchOnly": false
+    },
+    {
+      "id": "default-smoke-batch-result-rows-drift-negative-fixture",
+      "baseline": "data/render-graph/screenshot-smoke-preflight-batch-results/default-smoke-batch-result.json",
+      "candidate": "data/render-graph/screenshot-smoke-preflight-batch-results/default-smoke-batch-result-rows-drift.json",
+      "expectedSemanticDifferences": 1,
+      "expectedRejectionReason": "semantic-drift-not-accepted",
+      "diffCommand": "python tools/render_graph/generate_screenshot_smoke_preflight_batch_result_diff_contract.py --check",
+      "commercialRelevance": "A row drift fixture proves individual preflight request results cannot change without explicit rejection evidence.",
+      "captureExecutionEnabled": false,
+      "rendererArtifactWrite": false,
+      "researchOnly": false
+    }
+  ]
+}

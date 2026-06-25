@@ -1,0 +1,54 @@
+{
+  "$schema": "schemas/qa/quality-gate-contract-evidence-fixture.schema.json",
+  "phase9PolicyDigest": {
+    "command": [
+      "python",
+      "tools/render_graph/generate_phase9_developer_tools_platform_acceptance_report.py",
+      "--check-policy-digest"
+    ],
+    "projectedCommand": "tools/render_graph/generate_phase9_developer_tools_platform_acceptance_report.py --check-policy-digest",
+    "stdoutJson": {
+      "status": "pass",
+      "checked": "policyDigest",
+      "rowsDigest": "7d32e4e700e307ae13d075fb41bea1183394a556f12464a078eaeb70abb8385e",
+      "rowsDigestProvenance": {
+        "algorithm": "sha256",
+        "canonicalization": "json.dumps(sort_keys=True,separators=(',',':'))",
+        "digestSource": "validatorGatePolicy.rows",
+        "rowCount": 18
+      },
+      "rows": 18
+    }
+  },
+  "schemaRefInventory": {
+    "command": [
+      "python",
+      "tools/check_report_contract.py",
+      "--check-schema-refs"
+    ],
+    "projectedCommand": "tools/check_report_contract.py --check-schema-refs",
+    "stdoutJson": {
+      "status": "pass",
+      "checked": "schemaRefs",
+      "schemas": [
+        "schemas/qa/quality-gate-report.schema.json",
+        "schemas/qa/quality-gate-run-manifest.schema.json"
+      ],
+      "refs": [
+        {
+          "schema": "schemas/qa/quality-gate-report.schema.json",
+          "pointer": "#/properties/contractEvidence",
+          "ref": "quality-gate-contract-evidence.schema.json"
+        },
+        {
+          "schema": "schemas/qa/quality-gate-run-manifest.schema.json",
+          "pointer": "#/properties/contractEvidence",
+          "ref": "quality-gate-contract-evidence.schema.json"
+        }
+      ],
+      "refCount": 2,
+      "documentation": "docs/qa/schema-ref-subset.md",
+      "errors": []
+    }
+  }
+}

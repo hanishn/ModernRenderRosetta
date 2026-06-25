@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Phase 7 Image Quality Pipeline Acceptance Report",
+  "type": "object",
+  "required": ["$schema", "status", "milestone", "gates", "counts", "artifacts", "errors"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "status": {"enum": ["pass", "fail"]},
+    "milestone": {
+      "type": "object",
+      "required": [
+        "id",
+        "roadmapStatus",
+        "readyToAccept",
+        "runtimeImageQualityBehaviorChanged",
+        "runtimeVrsBehaviorChanged",
+        "runtimeReadyControls",
+        "runtimeReadyToleranceProfiles",
+        "runtimeReadyGoldenCategories",
+        "runtimeReadyGoldenBackends",
+        "runtimeReadyVrsCategories",
+        "runtimeReadyVrsBackends",
+        "acceptanceGates"
+      ],
+      "properties": {
+        "id": {"enum": ["phase-7-image-quality-pipeline"]},
+        "roadmapStatus": {"enum": ["accepted"]},
+        "readyToAccept": {"type": "boolean"},
+        "runtimeImageQualityBehaviorChanged": {"const": false},
+        "runtimeVrsBehaviorChanged": {"const": false},
+        "runtimeReadyControls": {"const": 0},
+        "runtimeReadyToleranceProfiles": {"const": 0},
+        "runtimeReadyGoldenCategories": {"const": 0},
+        "runtimeReadyGoldenBackends": {"const": 0},
+        "runtimeReadyVrsCategories": {"const": 0},
+        "runtimeReadyVrsBackends": {"const": 0},
+        "acceptanceGates": {
+          "type": "array",
+          "minItems": 2,
+          "items": {"enum": ["image-quality-goldens", "vrs-fallback-policy"]}
+        }
+      },
+      "additionalProperties": false
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "evidence", "command"],
+        "properties": {
+          "status": {"enum": ["pass", "fail"]},
+          "evidence": {"type": "string", "minLength": 1},
+          "command": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "tweakableControls",
+        "toleranceProfiles",
+        "goldenCategories",
+        "goldenBackendParityRows",
+        "deterministicGoldenCategories",
+        "vrsDisabledBaselineCategories",
+        "fullRateGoldenCategories",
+        "vrsCategoryFallbackRows",
+        "vrsBackendCapabilityRows",
+        "vrsEligibleRows",
+        "vrsRequiredForCorrectnessRows",
+        "fullRateWebgpuBaselineRows",
+        "fallbackCategoryRows",
+        "fallbackBackendRows",
+        "runtimeReadyControls",
+        "runtimeReadyToleranceProfiles",
+        "runtimeReadyGoldenCategories",
+        "runtimeReadyGoldenBackends",
+        "runtimeReadyVrsCategories",
+        "runtimeReadyVrsBackends",
+        "qualityGateSteps"
+      ],
+      "properties": {
+        "tweakableControls": {"type": "integer", "minimum": 5},
+        "toleranceProfiles": {"type": "integer", "minimum": 3},
+        "goldenCategories": {"type": "integer", "minimum": 5},
+        "goldenBackendParityRows": {"type": "integer", "minimum": 3},
+        "deterministicGoldenCategories": {"type": "integer", "minimum": 5},
+        "vrsDisabledBaselineCategories": {"type": "integer", "minimum": 5},
+        "fullRateGoldenCategories": {"type": "integer", "minimum": 5},
+        "vrsCategoryFallbackRows": {"type": "integer", "minimum": 5},
+        "vrsBackendCapabilityRows": {"type": "integer", "minimum": 3},
+        "vrsEligibleRows": {"type": "integer", "minimum": 1},
+        "vrsRequiredForCorrectnessRows": {"const": 0},
+        "fullRateWebgpuBaselineRows": {"type": "integer", "minimum": 5},
+        "fallbackCategoryRows": {"type": "integer", "minimum": 5},
+        "fallbackBackendRows": {"type": "integer", "minimum": 3},
+        "runtimeReadyControls": {"const": 0},
+        "runtimeReadyToleranceProfiles": {"const": 0},
+        "runtimeReadyGoldenCategories": {"const": 0},
+        "runtimeReadyGoldenBackends": {"const": 0},
+        "runtimeReadyVrsCategories": {"const": 0},
+        "runtimeReadyVrsBackends": {"const": 0},
+        "qualityGateSteps": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "errors": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "additionalProperties": false
+}

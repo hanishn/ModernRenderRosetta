@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schemas/render-graph/async-measurement-ingestion-contract-source.schema.json",
+  "graph": "bootstrap-render-graph",
+  "sourceOfTruth": "Dry-run ingestion contract for future real hardware async measurement rows. No runtime writer may update truth-table rows until this contract allows it.",
+  "ingestionPolicy": {
+    "dryRunOnly": true,
+    "runtimeWritesEnabled": false,
+    "measurementExecutionEnabled": false,
+    "writesTruthTableRows": false,
+    "asyncDefaultAllowed": false,
+    "allowUnknownDevices": true,
+    "unknownDeviceMode": "fallback"
+  },
+  "inputs": {
+    "timingSampleManifest": "build/async-timing-samples/manifest.json",
+    "timingSampleSchema": "schemas/render-graph/async-timing-samples.schema.json",
+    "sourceTruthTable": "data/render-graph/async-device-truth-table.json",
+    "truthTableSchema": "schemas/render-graph/async-device-truth-table-source.schema.json"
+  },
+  "outputs": {
+    "stagedMeasurementRoot": "build/async-measurement-ingestion",
+    "candidateTruthTablePatch": "build/async-measurement-ingestion/truth-table-patch.json",
+    "ingestionReport": "build/async-measurement-ingestion/ingestion-report.json"
+  },
+  "requiredValidationGates": [
+    "manifest-schema-valid",
+    "sample-schema-valid",
+    "backend-coverage-valid",
+    "device-identity-valid",
+    "driver-version-valid",
+    "queue-family-topology-valid",
+    "gpu-timing-valid",
+    "cpu-timing-valid",
+    "regression-window-valid",
+    "async-default-denied",
+    "truth-table-write-denied"
+  ],
+  "backends": [
+    {
+      "id": "vulkan",
+      "ingestionReady": false,
+      "measurementRowsAccepted": false,
+      "truthTablePatchReady": false,
+      "asyncDefaultAllowed": false
+    },
+    {
+      "id": "dx12",
+      "ingestionReady": false,
+      "measurementRowsAccepted": false,
+      "truthTablePatchReady": false,
+      "asyncDefaultAllowed": false
+    },
+    {
+      "id": "webgpu",
+      "ingestionReady": false,
+      "measurementRowsAccepted": false,
+      "truthTablePatchReady": false,
+      "asyncDefaultAllowed": false
+    }
+  ]
+}

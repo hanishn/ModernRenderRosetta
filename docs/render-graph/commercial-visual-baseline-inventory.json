@@ -1,0 +1,172 @@
+{
+  "$schema": "schemas/render-graph/commercial-visual-baseline-inventory.schema.json",
+  "id": "phase-4-commercial-visual-baseline-inventory",
+  "sourceInventory": "data/render-graph/commercial-visual-baseline-inventory.json",
+  "roadmap": {
+    "phase": "phase-4-commercial-visual-baseline",
+    "requiredAcceptedDependencies": [
+      "phase-3-pipeline-shader-architecture"
+    ],
+    "acceptanceGates": [
+      "visual-baseline-goldens",
+      "webgpu-parity"
+    ]
+  },
+  "policy": {
+    "runtimeVisualBehaviorChanged": false,
+    "dataDrivenVisualConfigRequired": true,
+    "broadHardwareOnly": true,
+    "webgpuProductBaselineRequired": true,
+    "commercialShippingFeaturesOnly": true,
+    "researchOnlyFeaturesAllowed": false,
+    "generatedRuntimeHeaderChangeAllowed": false
+  },
+  "featureGroups": [
+    {
+      "id": "pbr-materials",
+      "category": "material",
+      "baseline": "metallic-roughness",
+      "webgpuCompatible": true,
+      "broadHardwareReady": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "texture-sampling",
+      "category": "material",
+      "baseline": "albedo-normal-roughness-metallic",
+      "webgpuCompatible": true,
+      "broadHardwareReady": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "direct-lighting",
+      "category": "lighting",
+      "baseline": "directional-and-punctual",
+      "webgpuCompatible": true,
+      "broadHardwareReady": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "shadow-baseline",
+      "category": "shadow",
+      "baseline": "single-cascade-shadow-map",
+      "webgpuCompatible": true,
+      "broadHardwareReady": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "hdr-tonemapping",
+      "category": "post",
+      "baseline": "hdr-linear-lighting-with-tonemap",
+      "webgpuCompatible": true,
+      "broadHardwareReady": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "post-stack-basics",
+      "category": "post",
+      "baseline": "bloom-exposure-color-grade",
+      "webgpuCompatible": true,
+      "broadHardwareReady": true,
+      "runtimeImplementationReady": false
+    }
+  ],
+  "visualCategories": [
+    {
+      "id": "materials",
+      "featureGroups": [
+        "pbr-materials",
+        "texture-sampling"
+      ],
+      "goldenTestRequired": true,
+      "webgpuParityRequired": true
+    },
+    {
+      "id": "lighting",
+      "featureGroups": [
+        "direct-lighting"
+      ],
+      "goldenTestRequired": true,
+      "webgpuParityRequired": true
+    },
+    {
+      "id": "shadows",
+      "featureGroups": [
+        "shadow-baseline"
+      ],
+      "goldenTestRequired": true,
+      "webgpuParityRequired": true
+    },
+    {
+      "id": "hdr-post",
+      "featureGroups": [
+        "hdr-tonemapping",
+        "post-stack-basics"
+      ],
+      "goldenTestRequired": true,
+      "webgpuParityRequired": true
+    },
+    {
+      "id": "golden-tests",
+      "featureGroups": [
+        "pbr-materials",
+        "direct-lighting",
+        "shadow-baseline",
+        "hdr-tonemapping"
+      ],
+      "goldenTestRequired": true,
+      "webgpuParityRequired": true
+    }
+  ],
+  "backendParityRows": [
+    {
+      "backend": "vulkan",
+      "parityRole": "reference",
+      "requiredOutput": "visual-golden-baseline",
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "dx12",
+      "parityRole": "architecture-parity-validator",
+      "requiredOutput": "visual-golden-baseline",
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "webgpu",
+      "parityRole": "product-baseline",
+      "requiredOutput": "visual-golden-baseline",
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    }
+  ],
+  "counts": {
+    "featureGroups": 6,
+    "visualCategories": 5,
+    "backendParityRows": 3,
+    "webgpuCompatibleFeatureGroups": 6,
+    "broadHardwareFeatureGroups": 6,
+    "runtimeReadyFeatureGroups": 0,
+    "runtimeReadyBackends": 0,
+    "goldenTestCategories": 5,
+    "webgpuParityCategories": 5
+  },
+  "readinessGates": [
+    {
+      "id": "visual-baseline-goldens",
+      "status": "planned",
+      "evidence": "Visual categories declare golden-test requirements before runtime visual implementation."
+    },
+    {
+      "id": "webgpu-parity",
+      "status": "planned",
+      "evidence": "Backend rows declare Vulkan, D3D12, and WebGPU visual parity responsibilities."
+    },
+    {
+      "id": "runtime-unchanged",
+      "status": "pass",
+      "evidence": "This inventory does not change runtime rendering behavior."
+    }
+  ]
+}

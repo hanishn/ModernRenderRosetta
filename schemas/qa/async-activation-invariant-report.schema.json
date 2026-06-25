@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Async Activation Invariant Report",
+  "type": "object",
+  "required": [
+    "$schema",
+    "status",
+    "invariant",
+    "sources",
+    "checks",
+    "backendRows",
+    "errors"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "status": {"enum": ["pass", "fail"]},
+    "invariant": {
+      "type": "object",
+      "required": ["activationAllowed", "activationDecision", "effectiveSchedulerMode", "effectiveAsyncEnabled"],
+      "properties": {
+        "activationAllowed": {"const": false},
+        "activationDecision": {"enum": ["denied"]},
+        "effectiveSchedulerMode": {"enum": ["fallback"]},
+        "effectiveAsyncEnabled": {"const": false}
+      },
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "object",
+      "required": ["activationPreflight", "backendActivationMatrix", "scenario", "matrixDoc"],
+      "properties": {
+        "activationPreflight": {"type": "string", "minLength": 1},
+        "backendActivationMatrix": {"type": "string", "minLength": 1},
+        "scenario": {"type": "string", "minLength": 1},
+        "matrixDoc": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "checks": {
+      "type": "object",
+      "required": ["activationPreflightDenied", "backendMatrixDenied", "scenarioEvidencePresent", "matrixDocMentionsRows"],
+      "properties": {
+        "activationPreflightDenied": {"type": "boolean"},
+        "backendMatrixDenied": {"type": "boolean"},
+        "scenarioEvidencePresent": {"type": "boolean"},
+        "matrixDocMentionsRows": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "backendRows": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "backend",
+          "pass",
+          "activationDecision",
+          "activationAllowed",
+          "effectiveSchedulerMode",
+          "effectiveAsyncEnabled",
+          "scenarioEvidencePresent",
+          "docEvidencePresent"
+        ],
+        "properties": {
+          "backend": {"enum": ["vulkan", "dx12", "webgpu"]},
+          "pass": {"type": "string", "minLength": 1},
+          "activationDecision": {"enum": ["denied"]},
+          "activationAllowed": {"const": false},
+          "effectiveSchedulerMode": {"enum": ["fallback"]},
+          "effectiveAsyncEnabled": {"const": false},
+          "scenarioEvidencePresent": {"type": "boolean"},
+          "docEvidencePresent": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/roadmap/qa-taxonomy.schema.json",
+  "qaTaxonomy": {
+    "severity": ["blocker", "critical", "major", "minor", "info"],
+    "priority": ["P0", "P1", "P2", "P3"],
+    "confidence": ["confirmed", "likely", "suspected", "unknown"],
+    "rootCauseStatus": ["confirmed", "likely", "suspected", "unknown"],
+    "categories": [
+      {"id": "roadmap.schema", "parent": "roadmap", "name": "Schema"},
+      {"id": "roadmap.mapping", "parent": "roadmap", "name": "Cross-API mapping"},
+      {"id": "render.frame_graph", "parent": "render", "name": "Frame graph"},
+      {"id": "render.synchronization", "parent": "render", "name": "Synchronization"},
+      {"id": "workflow.agent_contract", "parent": "workflow", "name": "Agent contract"},
+      {"id": "workflow.ci", "parent": "workflow", "name": "CI/CD"}
+    ],
+    "auditTrailRequired": ["logTrail", "reproCommand", "rootCause", "fix", "verificationRun"]
+  }
+}

@@ -1,0 +1,1241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "audit": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "actor": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "evidenceRef": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "from": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "timestampUtc": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "to": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestampUtc",
+          "actor",
+          "from",
+          "to",
+          "reason",
+          "evidenceRef"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "category": {
+      "enum": [
+        "crash.process_exit",
+        "crash.exception",
+        "crash.device_lost",
+        "hang.startup",
+        "hang.shutdown",
+        "hang.frame_loop",
+        "hang.tool",
+        "render.frame_capture",
+        "render.swapchain",
+        "render.shader",
+        "render.resource",
+        "render.validation",
+        "input.keyboard",
+        "input.mouse",
+        "input.gamepad",
+        "input.focus",
+        "audio.playback",
+        "audio.latency",
+        "audio.device",
+        "physics.simulation",
+        "physics.collision",
+        "physics.determinism",
+        "performance.frame_time",
+        "performance.memory",
+        "performance.startup",
+        "performance.asset_load",
+        "toolchain.compiler",
+        "toolchain.resource_tools",
+        "toolchain.analyzer",
+        "toolchain.environment",
+        "test.false_positive",
+        "test.false_negative",
+        "test.coverage_gap",
+        "test.flaky",
+        "repro.command",
+        "repro.environment",
+        "repro.determinism",
+        "repro.assets",
+        "logging.missing_event",
+        "logging.weak_signal",
+        "logging.schema",
+        "logging.correlation",
+        "workflow.finding_contract",
+        "workflow.quality_gate",
+        "workflow.ownership",
+        "workflow.documentation",
+        "scenario.report_contract",
+        "scenario.batch",
+        "scenario.artifact",
+        "build.configure",
+        "build.compile",
+        "build.link",
+        "build.package",
+        "platform.windows",
+        "platform.linux",
+        "platform.driver",
+        "platform.filesystem"
+      ],
+      "type": "string"
+    },
+    "claimDiscipline": {
+      "additionalProperties": false,
+      "properties": {
+        "doNotConclude": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "inferred": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "known": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "unknown": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "known",
+        "inferred",
+        "unknown"
+      ],
+      "type": "object"
+    },
+    "confidence": {
+      "enum": [
+        "confirmed",
+        "likely",
+        "suspected",
+        "unknown"
+      ],
+      "type": "string"
+    },
+    "createdAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "createdBy": {
+      "enum": [
+        "graphics-developer",
+        "needs_human",
+        "nhanish",
+        "unassigned"
+      ],
+      "type": "string"
+    },
+    "environment": {
+      "additionalProperties": true,
+      "properties": {
+        "cmake": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "compiler": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "cpu": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "driver": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "gpu": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "linker": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "mt": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "ninja": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "os": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "python": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "rc": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "shell": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "vulkanSdk": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "required": [
+        "os",
+        "cpu",
+        "gpu",
+        "driver",
+        "vulkanSdk",
+        "compiler",
+        "linker",
+        "cmake",
+        "ninja",
+        "python",
+        "shell",
+        "rc",
+        "mt"
+      ],
+      "type": "object"
+    },
+    "evidence": {
+      "items": {
+        "additionalProperties": true,
+        "properties": {
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "missing": {
+            "type": "boolean"
+          },
+          "missingReason": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "path": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "primary",
+              "secondary",
+              "supporting"
+            ],
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[a-fA-F0-9]{64}$",
+            "type": "string"
+          },
+          "type": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "role",
+          "type"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "example": {
+      "type": "boolean"
+    },
+    "fix": {
+      "additionalProperties": true,
+      "properties": {
+        "implementedFix": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "noCodeOrConfigChangeRationale": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "proposedFix": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "required": [
+        "proposedFix",
+        "implementedFix",
+        "noCodeOrConfigChangeRationale"
+      ],
+      "type": "object"
+    },
+    "id": {
+      "pattern": "^qa-[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9_]+\\.[a-z0-9_]+-[a-z0-9][a-z0-9-]*$",
+      "type": "string"
+    },
+    "legacy": {
+      "type": "boolean"
+    },
+    "links": {
+      "items": {
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "owner": {
+      "enum": [
+        "graphics-developer",
+        "needs_human",
+        "nhanish",
+        "unassigned"
+      ],
+      "type": "string"
+    },
+    "priority": {
+      "enum": [
+        "P0",
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "type": "string"
+    },
+    "reproducibility": {
+      "additionalProperties": true,
+      "properties": {
+        "actualBehavior": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "determinism": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "expectedBehavior": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "frequency": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "lastReproducedAt": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "reproCommand": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "reproSteps": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "requiredAssetsConfig": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "required": [
+        "reproCommand",
+        "reproSteps",
+        "expectedBehavior",
+        "actualBehavior",
+        "frequency",
+        "determinism",
+        "requiredAssetsConfig",
+        "lastReproducedAt"
+      ],
+      "type": "object"
+    },
+    "rootCause": {
+      "additionalProperties": true,
+      "properties": {
+        "evidence": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "status": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "summary": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "unknownReason": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "required": [
+        "summary",
+        "status",
+        "evidence",
+        "unknownReason"
+      ],
+      "type": "object"
+    },
+    "severity": {
+      "enum": [
+        "blocker",
+        "critical",
+        "major",
+        "minor",
+        "info"
+      ],
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "new",
+        "triaged",
+        "diagnosing",
+        "partial",
+        "blocked",
+        "fix_ready",
+        "verifying",
+        "resolved",
+        "closed",
+        "reopened"
+      ],
+      "type": "string"
+    },
+    "symptom": {
+      "additionalProperties": true,
+      "properties": {
+        "confirmedSymptom": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "impact": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "summary": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "required": [
+        "summary",
+        "impact",
+        "confirmedSymptom"
+      ],
+      "type": "object"
+    },
+    "title": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "updatedAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "verification": {
+      "additionalProperties": true,
+      "properties": {
+        "completedRuns": {
+          "items": {
+            "additionalProperties": true,
+            "properties": {
+              "command": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "evidenceHash": {
+                "pattern": "^sha256:[a-fA-F0-9]{64}$",
+                "type": "string"
+              },
+              "reportPath": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "result": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "command",
+              "result",
+              "reportPath",
+              "evidenceHash"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "completedVerification": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "proposedVerification": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "value",
+                "reason"
+              ],
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "required": [
+        "proposedVerification",
+        "completedVerification"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "status",
+    "severity",
+    "priority",
+    "confidence",
+    "category",
+    "createdBy",
+    "owner",
+    "createdAt",
+    "updatedAt",
+    "symptom",
+    "rootCause",
+    "fix",
+    "verification",
+    "reproducibility",
+    "environment",
+    "evidence",
+    "claimDiscipline",
+    "audit"
+  ],
+  "title": "QA Diagnostic Finding",
+  "type": "object"
+}

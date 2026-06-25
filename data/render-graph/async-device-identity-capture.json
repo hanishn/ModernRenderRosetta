@@ -1,0 +1,59 @@
+{
+  "$schema": "../../schemas/render-graph/async-device-identity-capture-source.schema.json",
+  "graph": "bootstrap-render-graph",
+  "sourceOfTruth": "Dry-run device identity capture plan for future async truth-table rows. It captures row identity/topology shape only; timing evidence and async defaults remain disabled.",
+  "capturePolicy": {
+    "dryRunOnly": true,
+    "allowUnknownDevices": true,
+    "unknownDeviceMode": "fallback",
+    "backendAsyncExecutionEnabled": false,
+    "writesTruthTableRows": false
+  },
+  "requiredTruthTableEvidence": [
+    "device-identity",
+    "driver-version",
+    "queue-family-topology",
+    "gpu-timing",
+    "cpu-timing",
+    "regression-window"
+  ],
+  "capturedEvidence": [
+    "device-identity",
+    "driver-version",
+    "queue-family-topology"
+  ],
+  "deferredEvidence": [
+    "gpu-timing",
+    "cpu-timing",
+    "regression-window"
+  ],
+  "backends": [
+    {
+      "id": "vulkan",
+      "captureMode": "dry-run",
+      "deviceIdentitySource": "VkPhysicalDeviceProperties",
+      "driverVersionSource": "VkPhysicalDeviceProperties.driverVersion",
+      "queueFamilyTopologySource": "vkGetPhysicalDeviceQueueFamilyProperties",
+      "outputRowReady": false,
+      "asyncDefaultAllowed": false
+    },
+    {
+      "id": "dx12",
+      "captureMode": "dry-run",
+      "deviceIdentitySource": "DXGI_ADAPTER_DESC",
+      "driverVersionSource": "DXGI adapter driver version query",
+      "queueFamilyTopologySource": "D3D12 command queue capability probe",
+      "outputRowReady": false,
+      "asyncDefaultAllowed": false
+    },
+    {
+      "id": "webgpu",
+      "captureMode": "dry-run",
+      "deviceIdentitySource": "GPUAdapterInfo",
+      "driverVersionSource": "browser adapter info when available",
+      "queueFamilyTopologySource": "WebGPU queue model",
+      "outputRowReady": false,
+      "asyncDefaultAllowed": false
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Screenshot Smoke Preflight Diff Semantic Policy Summary",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "sourceIndex",
+    "status",
+    "reviewerSummary",
+    "citation",
+    "counts",
+    "gates",
+    "gateReasons"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceIndex": {"type": "string", "minLength": 1},
+    "status": {"enum": ["pass"]},
+    "reviewerSummary": {"type": "string", "minLength": 48},
+    "citation": {"type": "string", "minLength": 1},
+    "counts": {
+      "type": "object",
+      "required": [
+        "semanticKeyRows",
+        "negativeCoverageRequiredRows",
+        "negativeFixtureCoverageRows",
+        "uncoveredRequiredRows",
+        "hashProvenanceRows",
+        "captureExecutionRows",
+        "rendererArtifactWriteRows"
+      ],
+      "properties": {
+        "semanticKeyRows": {"const": 6},
+        "negativeCoverageRequiredRows": {"const": 4},
+        "negativeFixtureCoverageRows": {"const": 4},
+        "uncoveredRequiredRows": {"const": 0},
+        "hashProvenanceRows": {"const": 3},
+        "captureExecutionRows": {"const": 0},
+        "rendererArtifactWriteRows": {"const": 0}
+      },
+      "additionalProperties": false
+    },
+    "gates": {
+      "type": "object",
+      "required": [
+        "coverageComplete",
+        "hashProvenanceComplete",
+        "runtimeUnchanged",
+        "captureExecutionBlocked",
+        "rendererArtifactWritesBlocked"
+      ],
+      "properties": {
+        "coverageComplete": {"const": true},
+        "hashProvenanceComplete": {"const": true},
+        "runtimeUnchanged": {"const": true},
+        "captureExecutionBlocked": {"const": true},
+        "rendererArtifactWritesBlocked": {"const": true}
+      },
+      "additionalProperties": false
+    },
+    "gateReasons": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["gate", "status", "sourceFields", "reason"],
+        "properties": {
+          "gate": {"type": "string", "minLength": 1},
+          "status": {"type": "boolean"},
+          "sourceFields": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string", "minLength": 1}
+          },
+          "reason": {"type": "string", "minLength": 24}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

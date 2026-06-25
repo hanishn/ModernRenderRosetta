@@ -1,0 +1,17 @@
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+*.cpp text
+*.hpp text
+*.hlsl text
+*.json text
+*.md text
+*.py text
+*.schema.json text
+
+*.ppm binary
+*.png binary
+*.spv binary

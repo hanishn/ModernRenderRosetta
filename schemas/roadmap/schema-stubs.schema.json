@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Roadmap Schema Stubs",
+  "type": "object",
+  "required": ["schemaStubs"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schemaStubs": {"type": "object"}
+  },
+  "additionalProperties": false
+}

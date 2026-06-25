@@ -1,0 +1,140 @@
+{
+  "$schema": "../../schemas/render-graph/pipeline-shader-architecture-inventory-source.schema.json",
+  "id": "phase-3-pipeline-shader-architecture-inventory",
+  "roadmap": {
+    "phase": "phase-3-pipeline-shader-architecture",
+    "requiredAcceptedDependencies": [
+      "phase-2-resource-binding-architecture",
+      "feature-bindless-bounded-fallback"
+    ],
+    "acceptanceGates": [
+      "shader-contract-validate",
+      "pipeline-cache-hash-validate"
+    ]
+  },
+  "policy": {
+    "runtimePipelineBehaviorChanged": false,
+    "dataDrivenPipelineSchemaRequired": true,
+    "shaderInterfaceReflectionRequired": true,
+    "pipelineCacheHashRequired": true,
+    "webgpuProductBaselineRequired": true,
+    "commercialHardwareOnly": true
+  },
+  "shaderStages": [
+    {
+      "id": "vertex",
+      "shaderModel": "vs_6_0",
+      "webgpuStage": "vertex",
+      "reflectionRequired": true
+    },
+    {
+      "id": "fragment",
+      "shaderModel": "ps_6_0",
+      "webgpuStage": "fragment",
+      "reflectionRequired": true
+    },
+    {
+      "id": "compute",
+      "shaderModel": "cs_6_0",
+      "webgpuStage": "compute",
+      "reflectionRequired": true
+    }
+  ],
+  "pipelineClasses": [
+    {
+      "id": "graphics",
+      "requiredStages": ["vertex", "fragment"],
+      "bindingContract": "resource-binding-contract-surface",
+      "cacheHashInputs": ["shader-bytecode", "shader-interface", "render-target-format", "depth-state", "raster-state"],
+      "webgpuCompatible": true
+    },
+    {
+      "id": "compute",
+      "requiredStages": ["compute"],
+      "bindingContract": "resource-binding-contract-surface",
+      "cacheHashInputs": ["shader-bytecode", "shader-interface", "workgroup-layout"],
+      "webgpuCompatible": true
+    }
+  ],
+  "variantFamilies": [
+    {
+      "id": "scene-lit",
+      "pipelineClass": "graphics",
+      "materialInputs": ["base-color", "normal", "roughness-metallic"],
+      "cacheHashPolicy": "stable-contract-hash",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "fullscreen-post",
+      "pipelineClass": "graphics",
+      "materialInputs": ["source-color"],
+      "cacheHashPolicy": "stable-contract-hash",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "compute-dispatch",
+      "pipelineClass": "compute",
+      "materialInputs": ["storage-buffer", "sampled-texture"],
+      "cacheHashPolicy": "stable-contract-hash",
+      "runtimeImplementationReady": false
+    }
+  ],
+  "backends": [
+    {
+      "id": "vulkan",
+      "shaderInputs": ["hlsl"],
+      "compiledTargets": ["spirv"],
+      "pipelineObject": "VkPipeline",
+      "layoutContract": "VkPipelineLayout-from-resource-binding-contract",
+      "cacheMechanism": "pipeline-cache-with-contract-hash",
+      "reflectionSource": "spirv-reflection",
+      "commercialBaseline": true,
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false,
+      "notes": "Vulkan remains the reference backend, but pipeline declarations must consume the shared shader-interface and binding contracts before runtime PSO changes."
+    },
+    {
+      "id": "dx12",
+      "shaderInputs": ["hlsl"],
+      "compiledTargets": ["dxil"],
+      "pipelineObject": "ID3D12PipelineState",
+      "layoutContract": "root-signature-from-resource-binding-contract",
+      "cacheMechanism": "pso-stream-cache-with-contract-hash",
+      "reflectionSource": "dxil-reflection",
+      "commercialBaseline": true,
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false,
+      "notes": "D3D12 acts as the architecture portability check for pipeline state, root signature layout, and cache-hash compatibility."
+    },
+    {
+      "id": "webgpu",
+      "shaderInputs": ["wgsl"],
+      "compiledTargets": ["wgsl"],
+      "pipelineObject": "GPURenderPipeline-or-GPUComputePipeline",
+      "layoutContract": "pipeline-layout-from-bind-group-layout-contract",
+      "cacheMechanism": "pipeline-descriptor-contract-hash",
+      "reflectionSource": "wgsl-interface-validation",
+      "commercialBaseline": true,
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false,
+      "notes": "WebGPU remains the product baseline: pipeline layouts and shader interfaces must be expressible without native-only assumptions."
+    }
+  ],
+  "readinessGates": [
+    {
+      "id": "shader-contract-validate",
+      "status": "planned",
+      "evidence": "Shader stages, reflection sources, backend targets, and binding contract references are declared from data."
+    },
+    {
+      "id": "pipeline-cache-hash-validate",
+      "status": "planned",
+      "evidence": "Pipeline classes and variant families declare stable cache-hash inputs before runtime cache work."
+    },
+    {
+      "id": "runtime-unchanged",
+      "status": "pass",
+      "evidence": "This inventory does not change runtime pipeline or shader behavior."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Screenshot Smoke Execution Preflight Request Contract",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "sourceContract",
+    "sourceCommandMatrix",
+    "sourceRunnerCapabilityContract",
+    "roadmap",
+    "policy",
+    "readinessGates",
+    "requestFieldRows",
+    "counts"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceContract": {"type": "string", "minLength": 1},
+    "sourceCommandMatrix": {"type": "string", "minLength": 1},
+    "sourceRunnerCapabilityContract": {"type": "string", "minLength": 1},
+    "roadmap": {"type": "object"},
+    "policy": {"type": "object"},
+    "readinessGates": {"type": "array", "minItems": 1},
+    "requestFieldRows": {"type": "array", "minItems": 16},
+    "counts": {
+      "type": "object",
+      "required": [
+        "requestFieldRows",
+        "requiredBeforeExecutionRows",
+        "allowUnknownRows",
+        "unknownRequiresReasonRows",
+        "executablePreflightRows",
+        "artifactWriteRowsEnabled",
+        "runtimeBehaviorChanged",
+        "researchOnlyFields",
+        "commercialRelevanceRows",
+        "severityPriorityRows",
+        "commandMatrixRows",
+        "commandMatrixExecutableRows",
+        "runnerCapabilityRows",
+        "runnerImplementedExecutionCapabilities"
+      ],
+      "properties": {
+        "requestFieldRows": {"type": "integer", "minimum": 16},
+        "requiredBeforeExecutionRows": {"type": "integer", "minimum": 16},
+        "allowUnknownRows": {"type": "integer", "minimum": 1},
+        "unknownRequiresReasonRows": {"type": "integer", "minimum": 1},
+        "executablePreflightRows": {"const": 0},
+        "artifactWriteRowsEnabled": {"const": 0},
+        "runtimeBehaviorChanged": {"const": false},
+        "researchOnlyFields": {"const": 0},
+        "commercialRelevanceRows": {"type": "integer", "minimum": 16},
+        "severityPriorityRows": {"type": "integer", "minimum": 16},
+        "commandMatrixRows": {"type": "integer", "minimum": 648},
+        "commandMatrixExecutableRows": {"const": 0},
+        "runnerCapabilityRows": {"type": "integer", "minimum": 12},
+        "runnerImplementedExecutionCapabilities": {"const": 0}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

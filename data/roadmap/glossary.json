@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/roadmap/glossary.schema.json",
+  "glossary": {
+    "terms": [
+      {
+        "id": "frame-graph",
+        "term": "frame graph",
+        "definition": "A data-driven graph of render/compute passes and resources with explicit dependencies, states, and synchronization requirements.",
+        "aliases": ["render graph"],
+        "apiEquivalents": {"vulkan": "passes, image layouts, barriers, queues", "dx12": "command lists, resource states, barriers, queues", "webgpu": "command encoders, passes, usages, queue submissions"}
+      },
+      {
+        "id": "async-compute",
+        "term": "async compute",
+        "definition": "Scheduling compute work on eligible queues with explicit synchronization and measurable benefit requirements.",
+        "aliases": ["compute overlap"],
+        "apiEquivalents": {"vulkan": "compute queue family", "dx12": "compute command queue", "webgpu": "queue-constrained fallback model"}
+      },
+      {
+        "id": "rosetta-mapping",
+        "term": "Rosetta mapping",
+        "definition": "A structured Vulkan/DX12/WebGPU equivalence record with support status, notes, and unsupported fallback paperwork.",
+        "aliases": ["cross-API mapping"],
+        "apiEquivalents": {"vulkan": "reference column", "dx12": "parity column", "webgpu": "product-baseline column"}
+      }
+    ]
+  }
+}

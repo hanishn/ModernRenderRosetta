@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schemas/render-graph/render-graph-manifest.schema.json",
+  "docOutputDir": "../../docs/render-graph",
+  "graphs": [
+    {"path": "bootstrap-graph.json", "id": "bootstrap-render-graph"}
+  ],
+  "generatedDocs": [
+    {"path": "render-graph-contract.md", "title": "Render Graph Contract"},
+    {"path": "bootstrap-graph.md", "title": "Bootstrap Render Graph"},
+    {"path": "bootstrap-state-trace.md", "title": "Bootstrap Resource State Trace"},
+    {"path": "bootstrap-backend-barriers.md", "title": "Bootstrap Backend Barrier Plan"},
+    {"path": "bootstrap-queue-schedule.md", "title": "Bootstrap Queue Schedule"},
+    {"path": "bootstrap-async-capability-policy.md", "title": "Bootstrap Async Capability Policy"},
+    {"path": "bootstrap-async-measured-defaults.md", "title": "Bootstrap Async Measured Defaults"},
+    {"path": "bootstrap-async-backend-plan-adapters.md", "title": "Bootstrap Async Backend Plan Adapters"},
+    {"path": "bootstrap-async-device-truth-table.md", "title": "Bootstrap Async Device Truth Table"},
+    {"path": "bootstrap-async-device-identity-capture.md", "title": "Bootstrap Async Device Identity Capture"},
+    {"path": "bootstrap-async-timing-evidence-capture.md", "title": "Bootstrap Async Timing Evidence Capture"},
+    {"path": "bootstrap-async-measurement-ingestion-contract.md", "title": "Bootstrap Async Measurement Ingestion Contract"},
+    {"path": "bootstrap-async-readiness-summary.md", "title": "Bootstrap Async Readiness Summary"},
+    {"path": "bootstrap-async-scheduler-core-contract.md", "title": "Bootstrap Async Scheduler Core Contract"},
+    {"path": "bootstrap-async-scheduler-activation-preflight.md", "title": "Bootstrap Async Scheduler Activation Preflight"},
+    {"path": "bootstrap-async-backend-activation-matrix.md", "title": "Bootstrap Async Backend Activation Matrix"},
+    {"path": "bootstrap-async-activation-transition-checklist.md", "title": "Bootstrap Async Activation Transition Checklist"},
+    {"path": "bootstrap-async-activation-dependency-graph.md", "title": "Bootstrap Async Activation Dependency Graph"},
+    {"path": "bootstrap-contract-package.md", "title": "Bootstrap Contract Package"},
+    {"path": "bootstrap-frame-graph-parity.md", "title": "Bootstrap Frame Graph Parity Inventory"},
+    {"path": "bootstrap-frame-graph-scenario-evidence.md", "title": "Bootstrap Frame Graph Scenario Evidence"}
+  ],
+  "generatedArtifacts": [
+    {"path": "../../docs/render-graph/bootstrap-state-trace.json", "title": "Bootstrap Resource State Trace JSON"},
+    {"path": "../../docs/render-graph/bootstrap-backend-barriers.json", "title": "Bootstrap Backend Barrier Plan JSON"},
+    {"path": "../../docs/render-graph/bootstrap-queue-schedule.json", "title": "Bootstrap Queue Schedule JSON"},
+    {"path": "../../docs/render-graph/bootstrap-async-capability-policy.json", "title": "Bootstrap Async Capability Policy JSON"},
+    {"path": "../../docs/render-graph/bootstrap-async-measured-defaults.json", "title": "Bootstrap Async Measured Defaults JSON"},
+    {"path": "../../docs/render-graph/bootstrap-async-backend-plan-adapters.json", "title": "Bootstrap Async Backend Plan Adapters JSON"},
+    {"path": "../../docs/render-graph/bootstrap-async-device-truth-table.json", "title": "Bootstrap Async Device Truth Table JSON"},
+    {"path": "../../docs/render-graph/bootstrap-async-device-identity-capture.json", "title": "Bootstrap Async Device Identity Capture JSON"},
+    {"path": "../../docs/render-graph/bootstrap-async-timing-evidence-capture.json", "title": "Bootstrap Async Timing Evidence Capture JSON"},
+    {"path": "../../docs/render-graph/bootstrap-async-measurement-ingestion-contract.json", "title": "Bootstrap Async Measurement Ingestion Contract JSON"},
+    {"path": "../../docs/render-graph/bootstrap-async-readiness-summary.json", "title": "Bootstrap Async Readiness Summary JSON"},
+    {"path": "../../docs/render-graph/bootstrap-async-scheduler-core-contract.json", "title": "Bootstrap Async Scheduler Core Contract JSON"},
+    {"path": "../../docs/render-graph/bootstrap-async-scheduler-activation-preflight.json", "title": "Bootstrap Async Scheduler Activation Preflight JSON"},
+    {"path": "../../docs/render-graph/bootstrap-async-backend-activation-matrix.json", "title": "Bootstrap Async Backend Activation Matrix JSON"},
+    {"path": "../../docs/render-graph/bootstrap-async-activation-transition-checklist.json", "title": "Bootstrap Async Activation Transition Checklist JSON"},
+    {"path": "../../docs/render-graph/bootstrap-async-activation-dependency-graph.json", "title": "Bootstrap Async Activation Dependency Graph JSON"},
+    {"path": "../../docs/render-graph/bootstrap-contract-package.json", "title": "Bootstrap Contract Package JSON"},
+    {"path": "../../docs/render-graph/bootstrap-frame-graph-parity.json", "title": "Bootstrap Frame Graph Parity Inventory JSON"},
+    {"path": "../../docs/render-graph/bootstrap-frame-graph-scenario-evidence.json", "title": "Bootstrap Frame Graph Scenario Evidence JSON"}
+  ]
+}

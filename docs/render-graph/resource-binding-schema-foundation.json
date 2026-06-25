@@ -1,0 +1,213 @@
+{
+  "$schema": "schemas/render-graph/resource-binding-schema-foundation.schema.json",
+  "id": "phase-2-resource-binding-schema-foundation",
+  "sourceFoundation": "data/render-graph/resource-binding-schema-foundation.json",
+  "sourceInventory": "docs/render-graph/resource-binding-architecture-inventory.json",
+  "policy": {
+    "runtimeBindingBehaviorChanged": false,
+    "unboundedBindlessAllowed": false,
+    "webgpuCompatibleLayoutsRequired": true,
+    "boundedFallbackRequired": true,
+    "generatedLimitsRequired": true
+  },
+  "resourceLifetimes": [
+    {
+      "id": "frame-transient",
+      "ownership": "frame-graph",
+      "uploadPath": "per-frame",
+      "retirement": "frame-complete",
+      "cpuVisible": false
+    },
+    {
+      "id": "streamed-runtime",
+      "ownership": "asset-system",
+      "uploadPath": "staging-upload",
+      "retirement": "reference-counted",
+      "cpuVisible": false
+    },
+    {
+      "id": "persistent-runtime",
+      "ownership": "renderer",
+      "uploadPath": "startup-or-reload",
+      "retirement": "explicit-destroy",
+      "cpuVisible": false
+    },
+    {
+      "id": "readback-diagnostic",
+      "ownership": "tools",
+      "uploadPath": "gpu-readback",
+      "retirement": "report-complete",
+      "cpuVisible": true
+    }
+  ],
+  "bindingSets": [
+    {
+      "id": "frame",
+      "frequency": "per-frame",
+      "webgpuGroup": 0,
+      "boundedFallback": true,
+      "layoutCount": 1
+    },
+    {
+      "id": "material",
+      "frequency": "per-material",
+      "webgpuGroup": 1,
+      "boundedFallback": true,
+      "layoutCount": 3
+    },
+    {
+      "id": "scene-data",
+      "frequency": "per-scene",
+      "webgpuGroup": 2,
+      "boundedFallback": true,
+      "layoutCount": 1
+    }
+  ],
+  "bindingLayoutRows": [
+    {
+      "set": "frame",
+      "webgpuGroup": 0,
+      "frequency": "per-frame",
+      "layout": "frame-uniforms",
+      "bindingClass": "uniform-buffers",
+      "resourceLifetime": "frame-transient",
+      "arrayPolicy": "single",
+      "maxBindingsClass": "small-uniform-table",
+      "webgpuCompatible": true,
+      "unboundedBindless": false
+    },
+    {
+      "set": "material",
+      "webgpuGroup": 1,
+      "frequency": "per-material",
+      "layout": "material-textures",
+      "bindingClass": "sampled-textures",
+      "resourceLifetime": "streamed-runtime",
+      "arrayPolicy": "bounded-array",
+      "maxBindingsClass": "material-texture-table",
+      "webgpuCompatible": true,
+      "unboundedBindless": false
+    },
+    {
+      "set": "material",
+      "webgpuGroup": 1,
+      "frequency": "per-material",
+      "layout": "material-samplers",
+      "bindingClass": "samplers",
+      "resourceLifetime": "persistent-runtime",
+      "arrayPolicy": "bounded-array",
+      "maxBindingsClass": "material-sampler-table",
+      "webgpuCompatible": true,
+      "unboundedBindless": false
+    },
+    {
+      "set": "material",
+      "webgpuGroup": 1,
+      "frequency": "per-material",
+      "layout": "material-uniforms",
+      "bindingClass": "uniform-buffers",
+      "resourceLifetime": "streamed-runtime",
+      "arrayPolicy": "single",
+      "maxBindingsClass": "small-uniform-table",
+      "webgpuCompatible": true,
+      "unboundedBindless": false
+    },
+    {
+      "set": "scene-data",
+      "webgpuGroup": 2,
+      "frequency": "per-scene",
+      "layout": "scene-storage",
+      "bindingClass": "storage-buffers",
+      "resourceLifetime": "persistent-runtime",
+      "arrayPolicy": "bounded-array",
+      "maxBindingsClass": "storage-buffer-table",
+      "webgpuCompatible": true,
+      "unboundedBindless": false
+    }
+  ],
+  "backendLimitClasses": [
+    {
+      "id": "small-uniform-table",
+      "description": "Small uniform buffer table suitable for WebGPU bind groups and Vulkan/D3D12 descriptor tables.",
+      "webgpuBaseline": true,
+      "requiresGeneratedLimit": true
+    },
+    {
+      "id": "material-texture-table",
+      "description": "Bounded material texture table; never treated as unbounded bindless.",
+      "webgpuBaseline": true,
+      "requiresGeneratedLimit": true
+    },
+    {
+      "id": "material-sampler-table",
+      "description": "Bounded sampler table compatible with WebGPU sampler binding limits.",
+      "webgpuBaseline": true,
+      "requiresGeneratedLimit": true
+    },
+    {
+      "id": "storage-buffer-table",
+      "description": "Bounded storage buffer table for compute and scene data.",
+      "webgpuBaseline": true,
+      "requiresGeneratedLimit": true
+    }
+  ],
+  "backendRows": [
+    {
+      "backend": "vulkan",
+      "bindingModel": "descriptor-sets",
+      "layoutMechanism": "descriptor-set-layouts-and-pipeline-layout",
+      "fallbackMechanism": "fixed-size-descriptor-arrays",
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false,
+      "requiresBoundedFallback": true
+    },
+    {
+      "backend": "dx12",
+      "bindingModel": "descriptor-heaps-root-signatures",
+      "layoutMechanism": "root-signature-and-descriptor-table-layout",
+      "fallbackMechanism": "bounded-descriptor-tables",
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false,
+      "requiresBoundedFallback": true
+    },
+    {
+      "backend": "webgpu",
+      "bindingModel": "bind-groups",
+      "layoutMechanism": "bind-group-layout-and-pipeline-layout",
+      "fallbackMechanism": "explicit-bind-groups-and-bounded-arrays",
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false,
+      "requiresBoundedFallback": true
+    }
+  ],
+  "counts": {
+    "resourceLifetimes": 4,
+    "bindingSets": 3,
+    "bindingLayoutRows": 5,
+    "backendLimitClasses": 4,
+    "backends": 3,
+    "runtimeReadyBackends": 0
+  },
+  "validationGates": [
+    {
+      "id": "resource-lifetime-validate",
+      "status": "planned",
+      "evidence": "Resource lifetime classes are declared and cross-referenced by binding layouts."
+    },
+    {
+      "id": "binding-schema-validate",
+      "status": "planned",
+      "evidence": "Binding sets, layout rows, and backend limit classes are declared from data."
+    },
+    {
+      "id": "webgpu-fallback-path",
+      "status": "planned",
+      "evidence": "Every layout is WebGPU-compatible, bounded, and rejects unbounded bindless."
+    },
+    {
+      "id": "runtime-unchanged",
+      "status": "pass",
+      "evidence": "This foundation does not change runtime binding behavior."
+    }
+  ]
+}

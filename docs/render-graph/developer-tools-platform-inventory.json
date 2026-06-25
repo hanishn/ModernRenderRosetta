@@ -1,0 +1,240 @@
+{
+  "$schema": "schemas/render-graph/developer-tools-platform-inventory.schema.json",
+  "id": "phase-9-developer-tools-platform-inventory",
+  "sourceInventory": "data/render-graph/developer-tools-platform-inventory.json",
+  "roadmap": {
+    "phase": "phase-9-developer-tools-platform",
+    "requiredAcceptedDependencies": [
+      "phase-8-vfx-sequencing"
+    ],
+    "acceptanceGates": [
+      "tool-schema-validate",
+      "tool-screenshot-smoke"
+    ]
+  },
+  "policy": {
+    "toolRuntimeBehaviorChanged": false,
+    "toolsRuntimeAuthoritative": false,
+    "dataDrivenToolDefinitionsRequired": true,
+    "schemaBackedWorkflowsRequired": true,
+    "reproCommandsRequired": true,
+    "artifactManifestRequired": true,
+    "screenshotSmokeRequired": true,
+    "broadHardwareOnly": true,
+    "webgpuProductBaselineRequired": true,
+    "commercialShippingFeaturesOnly": true,
+    "researchOnlyFeaturesAllowed": false,
+    "generatedRuntimeHeaderChangeAllowed": false
+  },
+  "toolRows": [
+    {
+      "id": "schema-validator",
+      "category": "schema",
+      "owner": "shared",
+      "contract": "Validate source data, generated artifacts, and report shapes against checked-in schemas before runtime or documentation consumption.",
+      "acceptanceGate": "tool-schema-validate",
+      "humanTweakable": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "scenario-runner",
+      "category": "repro",
+      "owner": "shared",
+      "contract": "Run deterministic scenario validation commands with explicit repro output and no hidden machine-local state.",
+      "acceptanceGate": "tool-schema-validate",
+      "humanTweakable": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "quality-gate",
+      "category": "orchestration",
+      "owner": "shared",
+      "contract": "Orchestrate the required validation battery and fail the sprint when a required command fails.",
+      "acceptanceGate": "tool-schema-validate",
+      "humanTweakable": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "screenshot-smoke",
+      "category": "screenshot",
+      "owner": "shared",
+      "contract": "Capture broad hardware visual smoke evidence from configured scenarios without making subjective image-quality claims.",
+      "acceptanceGate": "tool-screenshot-smoke",
+      "humanTweakable": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "artifact-manifest",
+      "category": "artifact",
+      "owner": "shared",
+      "contract": "Record generated artifacts, source inputs, commands, and freshness status in a schema-backed manifest.",
+      "acceptanceGate": "tool-schema-validate",
+      "humanTweakable": true,
+      "runtimeImplementationReady": false
+    }
+  ],
+  "workflowRows": [
+    {
+      "id": "agent-sprint-audit",
+      "category": "agent-audit",
+      "requiredInputs": [
+        "todo-id",
+        "roadmap-status",
+        "source-data"
+      ],
+      "requiredOutputs": [
+        "log-trail",
+        "repro-command",
+        "root-cause",
+        "fix",
+        "verification-run"
+      ],
+      "reproCommandRequired": true,
+      "screenshotSmokeRequired": false,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "local-dev-loop",
+      "category": "local-dev",
+      "requiredInputs": [
+        "preset",
+        "source-data",
+        "schemas"
+      ],
+      "requiredOutputs": [
+        "build-result",
+        "ctest-result",
+        "quality-gate-result"
+      ],
+      "reproCommandRequired": true,
+      "screenshotSmokeRequired": false,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "cross-backend-parity-loop",
+      "category": "backend-parity",
+      "requiredInputs": [
+        "backend",
+        "scenario",
+        "truth-table"
+      ],
+      "requiredOutputs": [
+        "vulkan-result",
+        "dx12-result",
+        "webgpu-result"
+      ],
+      "reproCommandRequired": true,
+      "screenshotSmokeRequired": false,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "screenshot-inspection-loop",
+      "category": "visual-inspection",
+      "requiredInputs": [
+        "scenario",
+        "viewport",
+        "backend"
+      ],
+      "requiredOutputs": [
+        "screenshot-artifact",
+        "capture-metadata",
+        "smoke-result"
+      ],
+      "reproCommandRequired": true,
+      "screenshotSmokeRequired": true,
+      "runtimeImplementationReady": false
+    }
+  ],
+  "artifactRows": [
+    {
+      "id": "tool-source-data",
+      "path": "data/render-graph/developer-tools-platform-inventory.json",
+      "schemaBacked": true,
+      "humanReviewRequired": true,
+      "runtimeAuthoritative": false
+    },
+    {
+      "id": "tool-source-schema",
+      "path": "schemas/render-graph/developer-tools-platform-inventory-source.schema.json",
+      "schemaBacked": true,
+      "humanReviewRequired": true,
+      "runtimeAuthoritative": false
+    },
+    {
+      "id": "tool-output-schema",
+      "path": "schemas/render-graph/developer-tools-platform-inventory.schema.json",
+      "schemaBacked": true,
+      "humanReviewRequired": true,
+      "runtimeAuthoritative": false
+    },
+    {
+      "id": "tool-generated-json",
+      "path": "docs/render-graph/developer-tools-platform-inventory.json",
+      "schemaBacked": true,
+      "humanReviewRequired": true,
+      "runtimeAuthoritative": false
+    },
+    {
+      "id": "tool-generated-markdown",
+      "path": "docs/render-graph/developer-tools-platform-inventory.md",
+      "schemaBacked": true,
+      "humanReviewRequired": true,
+      "runtimeAuthoritative": false
+    }
+  ],
+  "backendParityRows": [
+    {
+      "backend": "vulkan",
+      "parityRole": "reference",
+      "requiredOutput": "tool-contract-evidence",
+      "screenshotPolicy": "capture-smoke-from-configured-scenarios",
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "dx12",
+      "parityRole": "architecture-parity-validator",
+      "requiredOutput": "tool-contract-evidence",
+      "screenshotPolicy": "capture-smoke-from-configured-scenarios",
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "webgpu",
+      "parityRole": "product-baseline",
+      "requiredOutput": "tool-contract-evidence",
+      "screenshotPolicy": "capture-smoke-from-configured-scenarios",
+      "runtimeImplementationReady": false
+    }
+  ],
+  "counts": {
+    "toolRows": 5,
+    "workflowRows": 4,
+    "artifactRows": 5,
+    "backendParityRows": 3,
+    "humanTweakableTools": 5,
+    "reproCommandWorkflows": 4,
+    "screenshotSmokeWorkflows": 1,
+    "schemaBackedArtifacts": 5,
+    "humanReviewArtifacts": 5,
+    "runtimeAuthoritativeArtifacts": 0,
+    "runtimeReadyTools": 0,
+    "runtimeReadyWorkflows": 0,
+    "runtimeReadyBackends": 0
+  },
+  "readinessGates": [
+    {
+      "id": "tool-schema-validate",
+      "status": "planned",
+      "evidence": "Initial developer tools platform inventory is represented as schema-backed data for review before runtime/tool behavior changes."
+    },
+    {
+      "id": "tool-screenshot-smoke",
+      "status": "planned",
+      "evidence": "Screenshot smoke is captured as a required workflow contract but no screenshot runtime implementation is claimed in this slice."
+    },
+    {
+      "id": "runtime-unchanged",
+      "status": "pass",
+      "evidence": "This inventory foundation does not change runtime or developer-tool execution behavior."
+    }
+  ]
+}

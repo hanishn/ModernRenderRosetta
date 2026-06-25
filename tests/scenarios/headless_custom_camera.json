@@ -1,0 +1,110 @@
+{
+  "name": "headless-custom-camera",
+  "feature": "Headless GPU rendering accepts deterministic custom camera yaw and pitch values from scenario data and records the custom camera view in artifacts.",
+  "render": {
+    "mode": "headless-gpu",
+    "scene": "textured-cubes",
+    "frames": 4,
+    "width": 960,
+    "height": 640,
+    "requireScreenshot": true,
+    "requireFrameDiff": true,
+    "view": "isometric",
+    "cameraDistance": "3.10",
+    "cameraFov": "38.00",
+    "cameraYaw": "-0.35",
+    "cameraPitch": "-0.30",
+    "expectScreenshotView": "custom",
+    "animationTime": "0.75",
+    "renderMode": "normal"
+  },
+  "expectations": {
+    "events": [
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "Custom camera orbit: yaw=-0.350000 pitch=-0.300000"
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU camera preset: initial custom distance=3.10 fov=38.00 yaw=-0.35 pitch=-0.30"
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU: wrote offscreen readback screenshot",
+        "context": {
+          "screenshot": {
+            "event": "image-written",
+            "captureKind": "headless-final",
+            "renderMode": "normal",
+            "viewPreset": "custom",
+            "width": 960,
+            "height": 640,
+            "readback": true,
+            "metadata": true
+          }
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "textured-cubes.ppm",
+        "minBytes": 1000
+      },
+      {
+        "path": "textured-cubes.json",
+        "minBytes": 100,
+        "jsonContains": {
+          "contracts": {
+            "frameGraphPass": "scene-color-depth",
+            "renderGraphPass": "scene-color-pass",
+            "renderGraphMapped": true,
+            "asyncScheduler": {
+              "pass": "stats-prepare",
+              "queue": "compute",
+              "fallbackQueue": "graphics",
+              "mode": "fallback",
+              "asyncEnabledByDefault": false,
+              "reason": "Stats preparation remains an async architecture candidate, not a default async runtime path, until measured evidence exists.",
+              "requiresDeviceTruthTable": true,
+              "requiresGpuTiming": true,
+              "requiresCpuTiming": true,
+              "regressionWindow": "future-ci-matrix"
+            }
+          }
+        }
+      }
+    ],
+    "negative": {
+      "noSeverityAtOrAbove": [
+        "Error"
+      ],
+      "messageNotContains": [
+        "Vulkan validation:",
+        "validation error",
+        "device lost",
+        "leak"
+      ],
+      "noValidationMessages": true,
+      "noCategoryOutside": [
+        "app.*",
+        "renderer.resource.*",
+        "renderer.validation.status",
+        "renderer.material.state",
+        "renderer.device.adapter",
+        "renderer.render_graph.contract"
+      ]
+    }
+  },
+  "log": {
+    "minSeverity": "debug"
+  },
+  "report": {
+    "lastEvents": 16,
+    "hints": [
+      "Check screenshot metadata camera.yaw and camera.pitch if this scenario fails."
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schemas/render-graph/async-timing-evidence-capture-source.schema.json",
+  "graph": "bootstrap-render-graph",
+  "sourceOfTruth": "Dry-run timing evidence capture plan for future async truth-table rows. It declares GPU timing, CPU timing, and regression-window evidence collection shape only; measurements, truth-table writes, and async defaults remain disabled.",
+  "capturePolicy": {
+    "dryRunOnly": true,
+    "allowUnknownDevices": true,
+    "unknownDeviceMode": "fallback",
+    "backendAsyncExecutionEnabled": false,
+    "measurementExecutionEnabled": false,
+    "writesTruthTableRows": false
+  },
+  "requiredTruthTableEvidence": [
+    "device-identity",
+    "driver-version",
+    "queue-family-topology",
+    "gpu-timing",
+    "cpu-timing",
+    "regression-window"
+  ],
+  "prerequisiteEvidence": [
+    "device-identity",
+    "driver-version",
+    "queue-family-topology"
+  ],
+  "capturedEvidence": [
+    "gpu-timing",
+    "cpu-timing",
+    "regression-window"
+  ],
+  "backends": [
+    {
+      "id": "vulkan",
+      "captureMode": "dry-run",
+      "gpuTimingSource": "VkQueryPool timestamp queries",
+      "cpuTimingSource": "host monotonic frame phase timer",
+      "regressionWindowSource": "quality gate scenario timing history",
+      "measurementOutputReady": false,
+      "outputRowReady": false,
+      "asyncDefaultAllowed": false
+    },
+    {
+      "id": "dx12",
+      "captureMode": "dry-run",
+      "gpuTimingSource": "D3D12 timestamp query heap",
+      "cpuTimingSource": "host monotonic frame phase timer",
+      "regressionWindowSource": "quality gate scenario timing history",
+      "measurementOutputReady": false,
+      "outputRowReady": false,
+      "asyncDefaultAllowed": false
+    },
+    {
+      "id": "webgpu",
+      "captureMode": "dry-run",
+      "gpuTimingSource": "WebGPU timestamp query when available",
+      "cpuTimingSource": "browser performance timeline",
+      "regressionWindowSource": "browser scenario timing history",
+      "measurementOutputReady": false,
+      "outputRowReady": false,
+      "asyncDefaultAllowed": false
+    }
+  ]
+}

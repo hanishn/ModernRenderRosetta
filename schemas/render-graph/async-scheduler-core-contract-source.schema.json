@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Async Scheduler Core Contract Source",
+  "type": "object",
+  "required": [
+    "$schema",
+    "graph",
+    "sourceOfTruth",
+    "schedulerPolicy",
+    "requiredBackends",
+    "schedulerStages",
+    "backendResponsibilities"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "graph": {"type": "string", "minLength": 1},
+    "sourceOfTruth": {"type": "string", "minLength": 1},
+    "schedulerPolicy": {
+      "type": "object",
+      "required": [
+        "sharedDefinitionRequired",
+        "runtimeActivationDefault",
+        "fallbackExecutionRequired",
+        "measuredEvidenceRequiredBeforeAsync",
+        "unknownDeviceMode",
+        "truthTableRequired",
+        "backendAsyncExecutionEnabled"
+      ],
+      "properties": {
+        "sharedDefinitionRequired": {"const": true},
+        "runtimeActivationDefault": {"enum": ["denied"]},
+        "fallbackExecutionRequired": {"const": true},
+        "measuredEvidenceRequiredBeforeAsync": {"const": true},
+        "unknownDeviceMode": {"enum": ["fallback"]},
+        "truthTableRequired": {"const": true},
+        "backendAsyncExecutionEnabled": {"const": false}
+      },
+      "additionalProperties": false
+    },
+    "requiredBackends": {
+      "type": "array",
+      "minItems": 3,
+      "items": {"enum": ["vulkan", "dx12", "webgpu"]}
+    },
+    "schedulerStages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/stage"}
+    },
+    "backendResponsibilities": {
+      "type": "array",
+      "minItems": 3,
+      "items": {"$ref": "#/$defs/backendResponsibility"}
+    }
+  },
+  "$defs": {
+    "stage": {
+      "type": "object",
+      "required": ["id", "owner", "requiredArtifact", "activationBlocker"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "owner": {"enum": ["frame-graph", "backend-adapter", "scheduler", "qa"]},
+        "requiredArtifact": {"type": "string", "minLength": 1},
+        "activationBlocker": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "backendResponsibility": {
+      "type": "object",
+      "required": [
+        "backend",
+        "queueModel",
+        "requiredFallbackQueue",
+        "asyncExecutionQueue",
+        "runtimeActivationAllowed"
+      ],
+      "properties": {
+        "backend": {"enum": ["vulkan", "dx12", "webgpu"]},
+        "queueModel": {"type": "string", "minLength": 1},
+        "requiredFallbackQueue": {"type": "string", "minLength": 1},
+        "asyncExecutionQueue": {"type": "string", "minLength": 1},
+        "runtimeActivationAllowed": {"const": false}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

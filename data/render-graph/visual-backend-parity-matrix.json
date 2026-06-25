@@ -1,0 +1,99 @@
+{
+  "$schema": "../../schemas/render-graph/visual-backend-parity-matrix-source.schema.json",
+  "id": "phase-4-visual-backend-parity-matrix",
+  "sourceInventory": "docs/render-graph/commercial-visual-baseline-inventory.json",
+  "goldenScenarioManifest": "docs/render-graph/visual-golden-scenario-manifest.json",
+  "policy": {
+    "runtimeVisualBehaviorChanged": false,
+    "webgpuParityRequired": true,
+    "broadHardwareOnly": true,
+    "commercialShippingFeaturesOnly": true,
+    "backendParityEvidenceRequired": true,
+    "generatedRuntimeHeaderChangeAllowed": false
+  },
+  "backendRows": [
+    {
+      "backend": "vulkan",
+      "parityRole": "reference",
+      "requiredCategories": ["materials", "lighting", "shadows", "hdr-post", "golden-tests"],
+      "requiredGoldenScenarios": [
+        "golden-materials-baseline",
+        "golden-lighting-baseline",
+        "golden-shadow-baseline",
+        "golden-hdr-post-baseline",
+        "golden-integrated-baseline"
+      ],
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "dx12",
+      "parityRole": "architecture-parity-validator",
+      "requiredCategories": ["materials", "lighting", "shadows", "hdr-post", "golden-tests"],
+      "requiredGoldenScenarios": [
+        "golden-materials-baseline",
+        "golden-lighting-baseline",
+        "golden-shadow-baseline",
+        "golden-hdr-post-baseline",
+        "golden-integrated-baseline"
+      ],
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "webgpu",
+      "parityRole": "product-baseline",
+      "requiredCategories": ["materials", "lighting", "shadows", "hdr-post", "golden-tests"],
+      "requiredGoldenScenarios": [
+        "golden-materials-baseline",
+        "golden-lighting-baseline",
+        "golden-shadow-baseline",
+        "golden-hdr-post-baseline",
+        "golden-integrated-baseline"
+      ],
+      "runtimeImplementationReady": false
+    }
+  ],
+  "categoryParityRows": [
+    {
+      "visualCategory": "materials",
+      "requiredBackends": ["vulkan", "dx12", "webgpu"],
+      "runtimeImplementationReady": false
+    },
+    {
+      "visualCategory": "lighting",
+      "requiredBackends": ["vulkan", "dx12", "webgpu"],
+      "runtimeImplementationReady": false
+    },
+    {
+      "visualCategory": "shadows",
+      "requiredBackends": ["vulkan", "dx12", "webgpu"],
+      "runtimeImplementationReady": false
+    },
+    {
+      "visualCategory": "hdr-post",
+      "requiredBackends": ["vulkan", "dx12", "webgpu"],
+      "runtimeImplementationReady": false
+    },
+    {
+      "visualCategory": "golden-tests",
+      "requiredBackends": ["vulkan", "dx12", "webgpu"],
+      "runtimeImplementationReady": false
+    }
+  ],
+  "validationGates": [
+    {
+      "id": "webgpu-parity",
+      "status": "planned",
+      "evidence": "Every backend row and category row requires Vulkan, D3D12, and WebGPU coverage."
+    },
+    {
+      "id": "visual-baseline-goldens",
+      "status": "planned",
+      "evidence": "Every planned golden scenario appears in every backend parity row."
+    },
+    {
+      "id": "runtime-unchanged",
+      "status": "pass",
+      "evidence": "This matrix does not change runtime rendering behavior."
+    }
+  ]
+}

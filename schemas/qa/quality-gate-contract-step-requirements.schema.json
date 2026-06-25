@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Quality Gate Contract Step Requirements",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "requirements"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "enum": [
+        "schemas/qa/quality-gate-contract-step-requirements.schema.json"
+      ]
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 11,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "command",
+          "projectedCommand",
+          "order",
+          "requiredInQualityGate",
+          "publishesContractEvidence",
+          "includedInFixtureHealth",
+          "purpose"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "contractFixtureSchema",
+              "contractFixtureCommands",
+              "contractFixtureSchemaCommands",
+              "contractEvidenceHelperSchemaParity",
+              "contractEvidenceSchemaCommands",
+              "contractFixtureHealth",
+              "contractFixtureHealthSchema",
+              "contractFixtureHealthSchemaGenerated",
+              "schemaRefInventory",
+              "reportContract",
+              "contractStepRequirementsSchemaGenerated"
+            ]
+          },
+          "command": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "projectedCommand": {
+            "type": "string",
+            "minLength": 1
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "requiredInQualityGate": {
+            "type": "boolean"
+          },
+          "publishesContractEvidence": {
+            "type": "boolean"
+          },
+          "includedInFixtureHealth": {
+            "type": "boolean"
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

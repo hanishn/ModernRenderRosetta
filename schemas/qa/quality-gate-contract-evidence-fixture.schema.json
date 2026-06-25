@@ -1,0 +1,244 @@
+{
+  "type": "object",
+  "required": [
+    "$schema",
+    "phase9PolicyDigest",
+    "schemaRefInventory"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "enum": [
+        "schemas/qa/quality-gate-contract-evidence-fixture.schema.json"
+      ]
+    },
+    "phase9PolicyDigest": {
+      "type": "object",
+      "required": [
+        "command",
+        "projectedCommand",
+        "stdoutJson"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "command": {
+          "type": "array",
+          "enum": [
+            [
+              "python",
+              "tools/render_graph/generate_phase9_developer_tools_platform_acceptance_report.py",
+              "--check-policy-digest"
+            ]
+          ],
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "projectedCommand": {
+          "type": "string",
+          "enum": [
+            "tools/render_graph/generate_phase9_developer_tools_platform_acceptance_report.py --check-policy-digest"
+          ]
+        },
+        "stdoutJson": {
+          "type": "object",
+          "required": [
+            "status",
+            "checked",
+            "rowsDigest",
+            "rowsDigestProvenance",
+            "rows"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "pass"
+              ]
+            },
+            "checked": {
+              "type": "string",
+              "enum": [
+                "policyDigest"
+              ]
+            },
+            "rowsDigest": {
+              "type": "string",
+              "enum": [
+                "7d32e4e700e307ae13d075fb41bea1183394a556f12464a078eaeb70abb8385e"
+              ]
+            },
+            "rowsDigestProvenance": {
+              "type": "object",
+              "required": [
+                "algorithm",
+                "canonicalization",
+                "digestSource",
+                "rowCount"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "algorithm": {
+                  "type": "string",
+                  "enum": [
+                    "sha256"
+                  ]
+                },
+                "canonicalization": {
+                  "type": "string",
+                  "enum": [
+                    "json.dumps(sort_keys=True,separators=(',',':'))"
+                  ]
+                },
+                "digestSource": {
+                  "type": "string",
+                  "enum": [
+                    "validatorGatePolicy.rows"
+                  ]
+                },
+                "rowCount": {
+                  "type": "integer",
+                  "enum": [
+                    18
+                  ]
+                }
+              }
+            },
+            "rows": {
+              "type": "integer",
+              "enum": [
+                18
+              ]
+            }
+          }
+        }
+      }
+    },
+    "schemaRefInventory": {
+      "type": "object",
+      "required": [
+        "command",
+        "projectedCommand",
+        "stdoutJson"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "command": {
+          "type": "array",
+          "enum": [
+            [
+              "python",
+              "tools/check_report_contract.py",
+              "--check-schema-refs"
+            ]
+          ],
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "projectedCommand": {
+          "type": "string",
+          "enum": [
+            "tools/check_report_contract.py --check-schema-refs"
+          ]
+        },
+        "stdoutJson": {
+          "type": "object",
+          "required": [
+            "status",
+            "checked",
+            "schemas",
+            "refs",
+            "refCount",
+            "documentation",
+            "errors"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "pass"
+              ]
+            },
+            "checked": {
+              "type": "string",
+              "enum": [
+                "schemaRefs"
+              ]
+            },
+            "schemas": {
+              "type": "array",
+              "enum": [
+                [
+                  "schemas/qa/quality-gate-report.schema.json",
+                  "schemas/qa/quality-gate-run-manifest.schema.json"
+                ]
+              ],
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "refs": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "required": [
+                  "schema",
+                  "pointer",
+                  "ref"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "schema": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "pointer": {
+                    "type": "string",
+                    "enum": [
+                      "#/properties/contractEvidence"
+                    ]
+                  },
+                  "ref": {
+                    "type": "string",
+                    "enum": [
+                      "quality-gate-contract-evidence.schema.json"
+                    ]
+                  }
+                }
+              }
+            },
+            "refCount": {
+              "type": "integer",
+              "enum": [
+                2
+              ]
+            },
+            "documentation": {
+              "type": "string",
+              "enum": [
+                "docs/qa/schema-ref-subset.md"
+              ]
+            },
+            "errors": {
+              "type": "array",
+              "enum": [
+                []
+              ],
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

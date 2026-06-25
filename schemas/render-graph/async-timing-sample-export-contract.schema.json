@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Async Timing Sample Export Contract",
+  "type": "object",
+  "required": [
+    "$schema",
+    "graph",
+    "sourceOfTruth",
+    "capturePlan",
+    "sampleFixture",
+    "exportPolicy",
+    "outputs",
+    "manifestContract",
+    "backends"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "graph": {"type": "string", "minLength": 1},
+    "sourceOfTruth": {"type": "string", "minLength": 1},
+    "capturePlan": {"type": "string", "minLength": 1},
+    "sampleFixture": {"type": "string", "minLength": 1},
+    "exportPolicy": {
+      "type": "object",
+      "required": [
+        "dryRunOnly",
+        "runtimeWritesEnabled",
+        "measurementExecutionEnabled",
+        "writesTruthTableRows",
+        "asyncDefaultAllowed",
+        "allowUnknownDevices",
+        "unknownDeviceMode"
+      ],
+      "properties": {
+        "dryRunOnly": {"type": "boolean"},
+        "runtimeWritesEnabled": {"type": "boolean"},
+        "measurementExecutionEnabled": {"type": "boolean"},
+        "writesTruthTableRows": {"type": "boolean"},
+        "asyncDefaultAllowed": {"type": "boolean"},
+        "allowUnknownDevices": {"type": "boolean"},
+        "unknownDeviceMode": {"enum": ["fallback"]}
+      },
+      "additionalProperties": false
+    },
+    "outputs": {
+      "type": "object",
+      "required": ["root", "sampleFilePattern", "manifestFile", "schema"],
+      "properties": {
+        "root": {"type": "string", "minLength": 1},
+        "sampleFilePattern": {"type": "string", "minLength": 1},
+        "manifestFile": {"type": "string", "minLength": 1},
+        "schema": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "manifestContract": {
+      "type": "object",
+      "required": [
+        "requiredFields",
+        "sampleFilesMustBeRepoRelative",
+        "sampleFilesMustMatchPattern",
+        "sampleFilesMustValidateAgainstSchema"
+      ],
+      "properties": {
+        "requiredFields": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "sampleFilesMustBeRepoRelative": {"type": "boolean"},
+        "sampleFilesMustMatchPattern": {"type": "boolean"},
+        "sampleFilesMustValidateAgainstSchema": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "backends": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "runtimeExportReady",
+          "sampleOutputReady",
+          "manifestOutputReady",
+          "asyncDefaultAllowed"
+        ],
+        "properties": {
+          "id": {"enum": ["vulkan", "dx12", "webgpu"]},
+          "runtimeExportReady": {"type": "boolean"},
+          "sampleOutputReady": {"type": "boolean"},
+          "manifestOutputReady": {"type": "boolean"},
+          "asyncDefaultAllowed": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

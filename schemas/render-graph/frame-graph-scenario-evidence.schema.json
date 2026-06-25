@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Frame Graph Scenario Evidence",
+  "type": "object",
+  "required": ["$schema", "status", "suite", "parityInventory", "scenarioEvidence", "errors"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "status": {"enum": ["pass", "fail"]},
+    "suite": {"type": "string", "minLength": 1},
+    "parityInventory": {"type": "string", "minLength": 1},
+    "scenarioEvidence": {
+      "type": "object",
+      "required": ["graph", "parityInventory", "scenarioCount", "mappings"],
+      "properties": {
+        "graph": {"type": "string", "minLength": 1},
+        "parityInventory": {"type": "string", "minLength": 1},
+        "scenarioCount": {"type": "integer", "minimum": 1},
+        "mappings": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["frameGraphPass", "renderGraphPass", "evidence"],
+            "properties": {
+              "frameGraphPass": {"type": "string", "minLength": 1},
+              "renderGraphPass": {"type": "string", "minLength": 1},
+              "evidence": {
+                "type": "object",
+                "required": ["frameGraphEvents", "pipelineEvents", "artifactContracts"],
+                "properties": {
+                  "frameGraphEvents": {"$ref": "#/$defs/evidenceSources"},
+                  "pipelineEvents": {"$ref": "#/$defs/evidenceSources"},
+                  "artifactContracts": {"$ref": "#/$defs/evidenceSources"}
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "errors": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "$defs": {
+    "evidenceSources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    }
+  },
+  "additionalProperties": false
+}

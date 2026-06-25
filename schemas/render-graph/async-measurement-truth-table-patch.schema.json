@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Async Measurement Truth Table Patch Preview",
+  "type": "object",
+  "required": [
+    "$schema",
+    "graph",
+    "mode",
+    "authority",
+    "artifactKind",
+    "generatedBy",
+    "sourceTruthTable",
+    "sourceTruthTableSha256",
+    "sourceIngestionReport",
+    "candidateTruthTablePatch",
+    "targetTruthTable",
+    "targetTruthTableMutationAllowed",
+    "patchReady",
+    "patchRows",
+    "patchRowCount",
+    "acceptedMeasurementRowCount",
+    "writeDecision"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "graph": {"type": "string", "minLength": 1},
+    "mode": {"enum": ["dry-run"]},
+    "authority": {"enum": ["non-authoritative-preview"]},
+    "artifactKind": {"enum": ["candidate-truth-table-patch-preview"]},
+    "generatedBy": {"type": "string", "minLength": 1},
+    "sourceTruthTable": {"type": "string", "minLength": 1},
+    "sourceTruthTableSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "sourceIngestionReport": {"type": "string", "minLength": 1},
+    "candidateTruthTablePatch": {"type": "string", "minLength": 1},
+    "targetTruthTable": {"type": "string", "minLength": 1},
+    "targetTruthTableMutationAllowed": {"type": "boolean"},
+    "patchReady": {"type": "boolean"},
+    "patchRows": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "patchRowCount": {"type": "integer", "minimum": 0, "maximum": 0},
+    "acceptedMeasurementRowCount": {"type": "integer", "minimum": 0, "maximum": 0},
+    "writeDecision": {"enum": ["denied"]}
+  },
+  "additionalProperties": false
+}

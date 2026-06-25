@@ -1,0 +1,1 @@
+{"timestampUtc":"2026-06-20T00:00:00Z","eventId":"synthetic-ev-001","level":"Info","subsystem":"qa","category":"workflow.finding_contract","message":"Synthetic QA finding evidence fixture.","context":{"example":true},"runId":"synthetic-run","sessionId":"synthetic-session","correlationId":"qa-2026-06-20-workflow.finding_contract-synthetic-example"}

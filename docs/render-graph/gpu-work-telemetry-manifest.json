@@ -1,0 +1,107 @@
+{
+  "$schema": "schemas/render-graph/gpu-work-telemetry-manifest.schema.json",
+  "id": "phase-6-gpu-work-telemetry-manifest",
+  "sourceManifest": "data/render-graph/gpu-work-telemetry-manifest.json",
+  "sourceInventory": "docs/render-graph/visibility-gpu-work-submission-inventory.json",
+  "policy": {
+    "runtimeTelemetryBehaviorChanged": false,
+    "telemetryRowsAreRuntimeAuthoritative": false,
+    "cpuTimingRequired": true,
+    "gpuTimingRequiredWhenAvailable": true,
+    "drawAndInstanceCountsRequired": true,
+    "backendFallbackRequired": true,
+    "webgpuProductBaselineRequired": true,
+    "commercialShippingFeaturesOnly": true
+  },
+  "telemetryMetricRows": [
+    {
+      "id": "cpu-cull-time-metric",
+      "inventoryTelemetryRow": "cpu-cull-time",
+      "metric": "cpuVisibilityMilliseconds",
+      "sourceClock": "cpu-monotonic-frame-clock",
+      "requiredScope": "frame",
+      "fallbackWhenUnavailable": "emit-unknown-with-reason",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "gpu-pass-time-metric",
+      "inventoryTelemetryRow": "gpu-pass-time",
+      "metric": "gpuPassMilliseconds",
+      "sourceClock": "backend-gpu-timestamp-query",
+      "requiredScope": "render-pass",
+      "fallbackWhenUnavailable": "emit-unknown-with-reason",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "draw-count-metric",
+      "inventoryTelemetryRow": "draw-count",
+      "metric": "submittedDrawCount",
+      "sourceClock": "submission-counter",
+      "requiredScope": "render-pass",
+      "fallbackWhenUnavailable": "emit-zero-with-blocked-status",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "visible-instance-count-metric",
+      "inventoryTelemetryRow": "visible-instance-count",
+      "metric": "visibleInstanceCount",
+      "sourceClock": "visibility-counter",
+      "requiredScope": "frame",
+      "fallbackWhenUnavailable": "emit-unknown-with-reason",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "culled-instance-count-metric",
+      "inventoryTelemetryRow": "culled-instance-count",
+      "metric": "culledInstanceCount",
+      "sourceClock": "visibility-counter",
+      "requiredScope": "frame",
+      "fallbackWhenUnavailable": "emit-unknown-with-reason",
+      "runtimeImplementationReady": false
+    }
+  ],
+  "backendTelemetryRows": [
+    {
+      "backend": "vulkan",
+      "timestampSource": "vkCmdWriteTimestamp",
+      "fallbackWhenUnavailable": "cpu-frame-timing-plus-unknown-gpu-time",
+      "requiredOutput": "gpu-work-telemetry-report",
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "dx12",
+      "timestampSource": "D3D12_QUERY_TYPE_TIMESTAMP",
+      "fallbackWhenUnavailable": "cpu-frame-timing-plus-unknown-gpu-time",
+      "requiredOutput": "gpu-work-telemetry-report",
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "webgpu",
+      "timestampSource": "timestamp-query-when-available",
+      "fallbackWhenUnavailable": "cpu-frame-timing-plus-unknown-gpu-time",
+      "requiredOutput": "gpu-work-telemetry-report",
+      "runtimeImplementationReady": false
+    }
+  ],
+  "counts": {
+    "telemetryMetricRows": 5,
+    "inventoryTelemetryRowsCovered": 5,
+    "backendTelemetryRows": 3,
+    "fallbackMetricRows": 5,
+    "fallbackBackendRows": 3,
+    "runtimeReadyMetricRows": 0,
+    "runtimeReadyBackends": 0
+  },
+  "readinessGates": [
+    {
+      "id": "gpu-work-telemetry",
+      "status": "planned",
+      "evidence": "Telemetry metric rows cover every Phase 6 inventory telemetry row, but are not runtime-authoritative yet."
+    },
+    {
+      "id": "runtime-unchanged",
+      "status": "pass",
+      "evidence": "This telemetry manifest does not change runtime timing, stats, or submission behavior."
+    }
+  ]
+}

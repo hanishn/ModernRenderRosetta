@@ -1,0 +1,29 @@
+{
+  "$schema": "schemas/render-graph/frame-graph-parity.schema.json",
+  "graph": "bootstrap-render-graph",
+  "source": "data/render-graph/bootstrap-graph.json",
+  "requiredGates": [
+    "dual-path-parity",
+    "frame-graph-validate"
+  ],
+  "mappings": [
+    {
+      "frameGraphPass": "scene-color-depth",
+      "renderGraphPass": "scene-color-pass",
+      "renderGraphPassGates": [
+        "render-graph-validate",
+        "resource-state-trace",
+        "frame-graph-validate",
+        "dual-path-parity"
+      ],
+      "requiredGates": [
+        "dual-path-parity",
+        "frame-graph-validate"
+      ],
+      "gateCoverage": {
+        "dual-path-parity": true,
+        "frame-graph-validate": true
+      }
+    }
+  ]
+}

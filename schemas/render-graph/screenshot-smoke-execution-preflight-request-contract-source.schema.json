@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Screenshot Smoke Execution Preflight Request Contract Source",
+  "type": "object",
+  "required": ["$schema", "id", "roadmap", "policy", "readinessGates", "requestFieldRows"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "roadmap": {"type": "object"},
+    "policy": {"type": "object"},
+    "readinessGates": {"type": "array", "minItems": 1},
+    "requestFieldRows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "requiredBeforeExecution",
+          "allowUnknown",
+          "unknownRequiresReason",
+          "source",
+          "ownerRole",
+          "reviewRole",
+          "severity",
+          "priority",
+          "blockedReason",
+          "validationCommand",
+          "commercialRelevance",
+          "researchOnly",
+          "broadHardwareRelevance",
+          "backendPortabilityRequired",
+          "executableNow",
+          "artifactWritesAllowed"
+        ],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "category": {"type": "string", "minLength": 1},
+          "requiredBeforeExecution": {"type": "boolean"},
+          "allowUnknown": {"type": "boolean"},
+          "unknownRequiresReason": {"type": "boolean"},
+          "unknownAllowedReason": {"type": "string", "minLength": 1},
+          "source": {"type": "string", "minLength": 1},
+          "ownerRole": {"type": "string", "minLength": 1},
+          "reviewRole": {"type": "string", "minLength": 1},
+          "severity": {"enum": ["blocker", "critical", "major", "minor", "info"]},
+          "priority": {"enum": ["critical", "high", "medium", "low", "none"]},
+          "blockedReason": {"type": "string", "minLength": 1},
+          "validationCommand": {"type": "string", "minLength": 1},
+          "commercialRelevance": {"type": "string", "minLength": 1},
+          "researchOnly": {"type": "boolean"},
+          "broadHardwareRelevance": {"type": "boolean"},
+          "backendPortabilityRequired": {"type": "boolean"},
+          "executableNow": {"type": "boolean"},
+          "artifactWritesAllowed": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Phase 2 Resource Binding Architecture Acceptance Report",
+  "type": "object",
+  "required": ["$schema", "status", "milestone", "gates", "counts", "artifacts", "errors"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "status": {"enum": ["pass", "fail"]},
+    "milestone": {
+      "type": "object",
+      "required": [
+        "id",
+        "roadmapStatus",
+        "readyToAccept",
+        "runtimeBindingBehaviorChanged",
+        "runtimeReadyBackends",
+        "overBudgetRows",
+        "acceptanceGates"
+      ],
+      "properties": {
+        "id": {"enum": ["phase-2-resource-binding-architecture"]},
+        "roadmapStatus": {"type": "string", "minLength": 1},
+        "readyToAccept": {"type": "boolean"},
+        "runtimeBindingBehaviorChanged": {"const": false},
+        "runtimeReadyBackends": {"const": 0},
+        "overBudgetRows": {"const": 0},
+        "acceptanceGates": {
+          "type": "array",
+          "minItems": 2,
+          "items": {"enum": ["resource-lifetime-validate", "binding-schema-validate"]}
+        }
+      },
+      "additionalProperties": false
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "evidence", "command"],
+        "properties": {
+          "status": {"enum": ["pass", "fail"]},
+          "evidence": {"type": "string", "minLength": 1},
+          "command": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "bindingClasses",
+        "resourceLifetimes",
+        "bindingSets",
+        "bindingLayoutRows",
+        "backendLimitClasses",
+        "layoutBudgetRows",
+        "backends",
+        "runtimeReadyBackends",
+        "overBudgetRows",
+        "qualityGateSteps"
+      ],
+      "properties": {
+        "bindingClasses": {"type": "integer", "minimum": 4},
+        "resourceLifetimes": {"type": "integer", "minimum": 4},
+        "bindingSets": {"type": "integer", "minimum": 3},
+        "bindingLayoutRows": {"type": "integer", "minimum": 5},
+        "backendLimitClasses": {"type": "integer", "minimum": 4},
+        "layoutBudgetRows": {"type": "integer", "minimum": 5},
+        "backends": {"type": "integer", "minimum": 3},
+        "runtimeReadyBackends": {"const": 0},
+        "overBudgetRows": {"const": 0},
+        "qualityGateSteps": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "errors": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,49 @@
+{
+  "capturedAt": "2026-06-20T14:42:00Z",
+  "sourceReport": "build/quality-gate/quality-gate-report.json",
+  "qualityGateStatus": "fail",
+  "failedStep": {
+    "index": 7,
+    "command": "python tools/check_static_analysis.py --preset ninja-debug-compile-db",
+    "status": "fail"
+  },
+  "priorQaStepsPassed": [
+    "tools/qa/generate_qa_contract.py --check",
+    "tools/qa/validate_findings.py"
+  ],
+  "compileDatabaseEvidence": {
+    "status": "pass",
+    "path": "build/ninja-debug-compile-db/compile_commands.json",
+    "observedFlag": "-std:c++20"
+  },
+  "staticAnalysisEvidence": {
+    "tool": "C:\\Program Files\\LLVM\\bin\\clang-tidy.exe",
+    "filesChecked": 5,
+    "filesFailed": [
+      "src/App.cpp",
+      "src/GpuTriangle.cpp",
+      "src/Log.cpp",
+      "src/VulkanRendererUtils.cpp",
+      "tests/gpu_resource_contract.cpp"
+    ],
+    "representativeDiagnostics": [
+      "include/vksample/core/Types.hpp: use of undeclared identifier 'value_'",
+      "include/vksample/core/Types.hpp: expected ';' at end of declaration list near a constrained operator",
+      "clang-tidy reported compiler errors while processing MSVC compile commands"
+    ]
+  },
+  "claimDiscipline": {
+    "known": [
+      "The quality gate failed at the static-analysis step after QA contract generation and finding validation passed.",
+      "The compile database was generated successfully before static analysis.",
+      "Observed compile command entries include -std:c++20."
+    ],
+    "unknown": [
+      "Whether the root cause is clang-tidy's handling of MSVC command lines, a missing compatibility flag, or a real header portability issue."
+    ],
+    "doNotConclude": [
+      "Do not conclude that the application build itself fails from this evidence alone.",
+      "Do not conclude that the QA diagnostic contract implementation caused the static-analysis failure."
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "$schema": "../../schemas/render-graph/render-graph.schema.json",
+  "id": "bootstrap-render-graph",
+  "name": "Bootstrap Render Graph",
+  "purpose": "Architecture contract sample for explicit pass/resource dependencies before renderer behavior changes.",
+  "queues": [
+    {"id": "graphics", "kind": "graphics", "fallback": null},
+    {"id": "compute", "kind": "compute", "fallback": "graphics"}
+  ],
+  "resources": [
+    {"id": "swapchain-color", "kind": "texture", "format": "swapchain", "lifetime": "external"},
+    {"id": "scene-color", "kind": "texture", "format": "rgba16f", "lifetime": "graph"},
+    {"id": "depth", "kind": "texture", "format": "depth24-stencil8", "lifetime": "graph"},
+    {"id": "stats-buffer", "kind": "buffer", "format": "structured-stats", "lifetime": "graph"}
+  ],
+  "passes": [
+    {
+      "id": "scene-depth-prepass",
+      "name": "Scene depth prepass",
+      "queue": "graphics",
+      "reads": [],
+      "writes": [{"resource": "depth", "usage": "depth-write"}],
+      "dependencies": [],
+      "acceptanceGates": ["render-graph-validate", "resource-state-trace"]
+    },
+    {
+      "id": "scene-color-pass",
+      "name": "Scene color pass",
+      "queue": "graphics",
+      "reads": [{"resource": "depth", "usage": "depth-read"}],
+      "writes": [{"resource": "scene-color", "usage": "color-attachment"}],
+      "dependencies": ["scene-depth-prepass"],
+      "acceptanceGates": ["render-graph-validate", "resource-state-trace", "frame-graph-validate", "dual-path-parity"]
+    },
+    {
+      "id": "stats-prepare",
+      "name": "Stats prepare",
+      "queue": "compute",
+      "reads": [{"resource": "scene-color", "usage": "sampled"}],
+      "writes": [{"resource": "stats-buffer", "usage": "storage-write"}],
+      "dependencies": ["scene-color-pass"],
+      "acceptanceGates": ["async-eligibility-declared", "single-queue-fallback"]
+    },
+    {
+      "id": "present-composite",
+      "name": "Present composite",
+      "queue": "graphics",
+      "reads": [
+        {"resource": "scene-color", "usage": "sampled"},
+        {"resource": "stats-buffer", "usage": "storage-read"}
+      ],
+      "writes": [{"resource": "swapchain-color", "usage": "present-write"}],
+      "dependencies": ["stats-prepare"],
+      "acceptanceGates": ["present-path-validated", "webgpu-parity"]
+    }
+  ],
+  "backendMappings": {
+    "vulkan": {
+      "status": "supported",
+      "notes": "Maps to synchronization2 barriers, dynamic rendering scopes, queue submissions, and timeline-style ordering."
+    },
+    "dx12": {
+      "status": "supported",
+      "notes": "Maps to resource states, command queues, fences, and render target/depth scopes."
+    },
+    "webgpu": {
+      "status": "supported",
+      "notes": "Maps to command encoders, render/compute passes, texture usages, and queue-constrained fallback."
+    }
+  },
+  "runtimeMappings": {
+    "frameGraphPasses": [
+      {"frameGraphPass": "scene-color-depth", "renderGraphPass": "scene-color-pass"}
+    ],
+    "pipelineVariants": [
+      {"pipelineVariant": "scene-color-depth"},
+      {"pipelineVariant": "scene-inspection-color-depth"}
+    ],
+    "sceneShaderInterface": {
+      "version": 2,
+      "descriptorSet": 0,
+      "descriptorBindingCount": 4,
+      "vertexBindingCount": 2,
+      "vertexAttributeCount": 9,
+      "locations": {
+        "position": 0,
+        "normal": 1,
+        "color": 2,
+        "uv": 3,
+        "instanceTransform": 4,
+        "instanceMaterial": 8
+      }
+    },
+    "textureDescriptors": {
+      "set": 0,
+      "bindings": [
+        {"name": "sceneTexture", "binding": 0, "descriptorType": "sampled-image", "descriptorCount": 1, "stages": ["fragment"]},
+        {"name": "sceneSampler", "binding": 1, "descriptorType": "sampler", "descriptorCount": 1, "stages": ["fragment"]},
+        {"name": "cameraUniform", "binding": 2, "descriptorType": "uniform-buffer", "descriptorCount": 1, "stages": ["vertex"]},
+        {"name": "lightingUniform", "binding": 3, "descriptorType": "uniform-buffer", "descriptorCount": 1, "stages": ["fragment"]}
+      ]
+    },
+    "scenePipeline": {
+      "depthTest": true,
+      "depthWrite": true
+    }
+  }
+}

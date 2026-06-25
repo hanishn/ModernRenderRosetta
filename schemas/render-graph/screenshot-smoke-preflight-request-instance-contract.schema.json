@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Screenshot Smoke Preflight Request Instance Contract",
+  "type": "object",
+  "required": ["$schema", "id", "sourceContract", "sourceCliContract", "roadmap", "policy", "requestRows", "counts"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceContract": {"type": "string", "minLength": 1},
+    "sourceCliContract": {"type": "string", "minLength": 1},
+    "roadmap": {"type": "object"},
+    "policy": {"type": "object"},
+    "requestRows": {"type": "array", "minItems": 2},
+    "counts": {
+      "type": "object",
+      "required": ["requestRows", "positiveRequestRows", "negativeRequestRows", "expectedErrorRows", "runtimeBehaviorChanged", "executableRequestRows", "artifactWriteRowsEnabled", "cliRowsConsumed"],
+      "properties": {
+        "requestRows": {"type": "integer", "minimum": 2},
+        "positiveRequestRows": {"type": "integer", "minimum": 1},
+        "negativeRequestRows": {"type": "integer", "minimum": 1},
+        "expectedErrorRows": {"type": "integer", "minimum": 1},
+        "runtimeBehaviorChanged": {"const": false},
+        "executableRequestRows": {"const": 0},
+        "artifactWriteRowsEnabled": {"const": 0},
+        "cliRowsConsumed": {"type": "integer", "minimum": 4}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

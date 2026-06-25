@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Screenshot Smoke Preflight Diff Semantic Policy Index",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "sourceContract",
+    "sourceArtifactManifest",
+    "sourceSummary",
+    "hashProvenanceRows",
+    "semanticKeyRows",
+    "coverageRows",
+    "counts"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceContract": {"type": "string", "minLength": 1},
+    "sourceArtifactManifest": {"type": "string", "minLength": 1},
+    "sourceSummary": {
+      "type": "object",
+      "required": [
+        "id",
+        "sourceContract",
+        "sourceContractSha256",
+        "sourceDataContractSha256",
+        "sourceArtifactManifestSha256",
+        "diffRows",
+        "negativeFixtureRows",
+        "semanticKeyRows",
+        "negativeFixtureCoverageRows",
+        "semanticDifferenceRows",
+        "captureExecutionRows",
+        "rendererArtifactWriteRows"
+      ],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "sourceContract": {"type": "string", "minLength": 1},
+        "sourceContractSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "sourceDataContractSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "sourceArtifactManifestSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "diffRows": {"const": 1},
+        "negativeFixtureRows": {"const": 4},
+        "semanticKeyRows": {"const": 6},
+        "negativeFixtureCoverageRows": {"const": 4},
+        "semanticDifferenceRows": {"const": 0},
+        "captureExecutionRows": {"const": 0},
+        "rendererArtifactWriteRows": {"const": 0}
+      },
+      "additionalProperties": false
+    },
+    "hashProvenanceRows": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["hashField", "inputPath", "sha256", "purpose", "driftRisk", "owningGate"],
+        "properties": {
+          "hashField": {"type": "string", "minLength": 1},
+          "inputPath": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "purpose": {"type": "string", "minLength": 24},
+          "driftRisk": {"type": "string", "minLength": 24},
+          "owningGate": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "semanticKeyRows": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["key", "owner", "rationale", "commercialRelevance", "negativeFixtureCoverageRequired", "negativeFixtureRow"],
+        "properties": {
+          "key": {"type": "string", "minLength": 1},
+          "owner": {"type": "string", "minLength": 2},
+          "rationale": {"type": "string", "minLength": 24},
+          "commercialRelevance": {"type": "string", "minLength": 24},
+          "negativeFixtureCoverageRequired": {"type": "boolean"},
+          "negativeFixtureRow": {"type": ["string", "null"], "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "coverageRows": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["semanticKey", "negativeFixtureRow"],
+        "properties": {
+          "semanticKey": {"type": "string", "minLength": 1},
+          "negativeFixtureRow": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "semanticKeyRows",
+        "negativeCoverageRequiredRows",
+        "negativeFixtureCoverageRows",
+        "uncoveredRequiredRows",
+        "runtimeBehaviorChanged",
+        "captureExecutionRows",
+        "rendererArtifactWriteRows",
+        "hashProvenanceRows"
+      ],
+      "properties": {
+        "semanticKeyRows": {"type": "integer", "minimum": 6},
+        "negativeCoverageRequiredRows": {"type": "integer", "minimum": 4},
+        "negativeFixtureCoverageRows": {"type": "integer", "minimum": 4},
+        "uncoveredRequiredRows": {"const": 0},
+        "runtimeBehaviorChanged": {"const": false},
+        "captureExecutionRows": {"const": 0},
+        "rendererArtifactWriteRows": {"const": 0},
+        "hashProvenanceRows": {"const": 3}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

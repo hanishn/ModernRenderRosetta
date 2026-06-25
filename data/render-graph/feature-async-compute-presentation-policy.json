@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schemas/render-graph/feature-async-compute-presentation-policy.schema.json",
+  "markdown": {
+    "title": "Feature Async Compute Acceptance Report",
+    "intro": "Generated from roadmap, async compute core, scheduler, activation, and quality-gate evidence. Do not hand-edit.",
+    "sections": {
+      "gates": "Gates",
+      "counts": "Counts",
+      "artifacts": "Artifacts",
+      "errors": "Errors"
+    },
+    "labels": {
+      "status": "Status",
+      "feature": "Feature",
+      "roadmapStatus": "Roadmap status",
+      "readyToAccept": "Ready to accept",
+      "runtimeAsyncEnabled": "Runtime async enabled"
+    },
+    "tables": {
+      "gates": ["Gate", "Status", "Evidence", "Repro command"]
+    }
+  },
+  "cliSummary": {
+    "fields": [
+      {"key": "status", "source": "status.pass"},
+      {"key": "checked", "source": "args.check"},
+      {"key": "report", "source": "artifact.report"},
+      {"key": "markdown", "source": "artifact.markdown"},
+      {"key": "readyToAccept", "source": "feature.readyToAccept"},
+      {"key": "runtimeAsyncEnabled", "source": "feature.runtimeAsyncEnabled"},
+      {"key": "gates", "source": "gates.sorted"}
+    ]
+  }
+}

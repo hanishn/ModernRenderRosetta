@@ -1,0 +1,89 @@
+version: 1
+description: "Extensible hierarchical categories for QA diagnostic findings."
+rules:
+  matchingPolicy: "Reuse a good existing category before creating a new one."
+  allowNewParents: true
+  allowNewChildren: true
+  changelogRequiredForNewCategories: true
+  qualityGateFailureWithoutChangelog: true
+idFormat:
+  pattern: "^qa-[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9_]+\\.[a-z0-9_]+-[a-z0-9][a-z0-9-]*$"
+  example: "qa-2026-06-20-render.frame_capture-black-frame"
+categories:
+  crash:
+    process_exit: "Process exits unexpectedly, aborts, or terminates from an unhandled error."
+    exception: "Unhandled exception, assertion, panic, or fatal error path."
+    device_lost: "GPU/device lost failures or equivalent graphics device removal."
+  hang:
+    startup: "Application or tool hangs during startup."
+    shutdown: "Application or tool hangs during shutdown."
+    frame_loop: "Application stops making frame progress."
+    tool: "Build, test, or analysis tool hangs."
+  render:
+    frame_capture: "Screenshot, frame capture, or presented image correctness."
+    swapchain: "Swapchain creation, resize, present, or synchronization behavior."
+    shader: "Shader compile, reflection, binding, or runtime shader behavior."
+    resource: "Texture, buffer, descriptor, memory, or lifetime issue."
+    validation: "Graphics API validation-layer finding."
+  input:
+    keyboard: "Keyboard handling."
+    mouse: "Mouse or pointer handling."
+    gamepad: "Gamepad/controller handling."
+    focus: "Window focus or capture behavior."
+  audio:
+    playback: "Playback correctness."
+    latency: "Latency, underrun, or sync issue."
+    device: "Audio device selection or failure."
+  physics:
+    simulation: "Physics simulation correctness."
+    collision: "Collision or overlap behavior."
+    determinism: "Physics determinism or replay stability."
+  performance:
+    frame_time: "Frame time, FPS, pacing, or stutter."
+    memory: "CPU/GPU memory usage or leak."
+    startup: "Startup/load time performance."
+    asset_load: "Asset load or streaming performance."
+  toolchain:
+    compiler: "Compiler, linker, SDK, or build generator issue."
+    resource_tools: "Windows resource compiler, manifest tool, or related setup."
+    analyzer: "Static analysis, formatting, lint, or scan tooling."
+    environment: "Shell, PATH, installed tool discovery, or machine setup drift."
+  test:
+    false_positive: "Tests pass while behavior is broken."
+    false_negative: "Tests fail without a real product defect."
+    coverage_gap: "Missing test coverage for a meaningful behavior."
+    flaky: "Intermittent test result."
+  repro:
+    command: "Missing, incomplete, or unreliable repro command."
+    environment: "Machine/environment-specific repro issue."
+    determinism: "Non-deterministic or frequency-sensitive repro."
+    assets: "Required assets/config for repro are missing or unclear."
+  logging:
+    missing_event: "Missing structured diagnostic event."
+    weak_signal: "Insufficient log detail to support a claim."
+    schema: "Diagnostic event schema or parsing issue."
+    correlation: "Run/session/finding correlation issue."
+  workflow:
+    finding_contract: "Finding schema, lifecycle, or audit contract issue."
+    quality_gate: "Quality gate orchestration or reporting issue."
+    ownership: "Owner, createdBy, roster, or handoff issue."
+    documentation: "Workflow documentation issue."
+  scenario:
+    report_contract: "Scenario JSON/Markdown report contract issue."
+    batch: "Scenario batch orchestration or summary issue."
+    artifact: "Scenario artifact creation, indexing, or retention issue."
+  build:
+    configure: "CMake configure or preset issue."
+    compile: "Compilation issue."
+    link: "Link issue."
+    package: "Packaging, deployment, or generated output issue."
+  platform:
+    windows: "Windows-specific behavior."
+    linux: "Linux-specific behavior."
+    driver: "GPU/driver/vendor-specific behavior."
+    filesystem: "Path, permissions, or filesystem behavior."
+changelog:
+  - date: "2026-06-20T00:00:00Z"
+    actor: graphics-developer
+    change: "Seeded initial hierarchical QA taxonomy."
+    rationale: "Provide enough categories to avoid overloading generic workflow buckets while allowing future expansion."

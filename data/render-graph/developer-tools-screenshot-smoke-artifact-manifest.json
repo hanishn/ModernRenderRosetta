@@ -1,0 +1,260 @@
+{
+  "$schema": "../../schemas/render-graph/developer-tools-screenshot-smoke-artifact-manifest-source.schema.json",
+  "id": "phase-9-developer-tools-screenshot-smoke-artifact-manifest",
+  "roadmap": {
+    "phase": "phase-9-developer-tools-platform",
+    "requiredAcceptedDependencies": ["phase-8-vfx-sequencing"],
+    "requiredFreshArtifacts": ["docs/render-graph/developer-tools-platform-inventory.json"],
+    "acceptanceGates": ["tool-schema-validate", "tool-screenshot-smoke"]
+  },
+  "policy": {
+    "screenshotRuntimeBehaviorChanged": false,
+    "screenshotArtifactsRuntimeAuthoritative": false,
+    "dataDrivenCaptureDefinitionsRequired": true,
+    "metadataRequired": true,
+    "reproCommandsRequired": true,
+    "backendViewportMatrixRequired": true,
+    "freshnessValidationRequired": true,
+    "subjectiveQualityClaimsAllowed": false,
+    "broadHardwareOnly": true,
+    "webgpuProductBaselineRequired": true,
+    "commercialShippingFeaturesOnly": true,
+    "researchOnlyFeaturesAllowed": false,
+    "generatedRuntimeHeaderChangeAllowed": false
+  },
+  "captureArtifactRows": [
+    {
+      "id": "scenario-id",
+      "pathPattern": "build/screenshot-smoke/{backend}/{viewport}/{scenario}/scenario-id.txt",
+      "requiredMetadataField": "scenarioId",
+      "schemaBacked": true,
+      "humanReviewRequired": true,
+      "runtimeAuthoritative": false
+    },
+    {
+      "id": "backend",
+      "pathPattern": "build/screenshot-smoke/{backend}/{viewport}/{scenario}/backend.txt",
+      "requiredMetadataField": "backend",
+      "schemaBacked": true,
+      "humanReviewRequired": true,
+      "runtimeAuthoritative": false
+    },
+    {
+      "id": "viewport",
+      "pathPattern": "build/screenshot-smoke/{backend}/{viewport}/{scenario}/viewport.txt",
+      "requiredMetadataField": "viewport",
+      "schemaBacked": true,
+      "humanReviewRequired": true,
+      "runtimeAuthoritative": false
+    },
+    {
+      "id": "capture-path",
+      "pathPattern": "build/screenshot-smoke/{backend}/{viewport}/{scenario}/capture.png",
+      "requiredMetadataField": "capturePath",
+      "schemaBacked": true,
+      "humanReviewRequired": true,
+      "runtimeAuthoritative": false
+    },
+    {
+      "id": "metadata-path",
+      "pathPattern": "build/screenshot-smoke/{backend}/{viewport}/{scenario}/metadata.json",
+      "requiredMetadataField": "metadataPath",
+      "schemaBacked": true,
+      "humanReviewRequired": true,
+      "runtimeAuthoritative": false
+    },
+    {
+      "id": "repro-command",
+      "pathPattern": "build/screenshot-smoke/{backend}/{viewport}/{scenario}/repro-command.txt",
+      "requiredMetadataField": "reproCommand",
+      "schemaBacked": true,
+      "humanReviewRequired": true,
+      "runtimeAuthoritative": false
+    },
+    {
+      "id": "hash",
+      "pathPattern": "build/screenshot-smoke/{backend}/{viewport}/{scenario}/hash.txt",
+      "requiredMetadataField": "hash",
+      "schemaBacked": true,
+      "humanReviewRequired": true,
+      "runtimeAuthoritative": false
+    }
+  ],
+  "metadataRows": [
+    {
+      "id": "timestamp",
+      "type": "iso-8601",
+      "required": true,
+      "freshnessCritical": true,
+      "humanTweakable": true
+    },
+    {
+      "id": "scenarioId",
+      "type": "string",
+      "required": true,
+      "freshnessCritical": true,
+      "humanTweakable": true
+    },
+    {
+      "id": "backend",
+      "type": "enum",
+      "required": true,
+      "freshnessCritical": true,
+      "humanTweakable": true
+    },
+    {
+      "id": "viewport",
+      "type": "enum",
+      "required": true,
+      "freshnessCritical": true,
+      "humanTweakable": true
+    },
+    {
+      "id": "capturePath",
+      "type": "path",
+      "required": true,
+      "freshnessCritical": true,
+      "humanTweakable": true
+    },
+    {
+      "id": "metadataPath",
+      "type": "path",
+      "required": true,
+      "freshnessCritical": true,
+      "humanTweakable": true
+    },
+    {
+      "id": "reproCommand",
+      "type": "command",
+      "required": true,
+      "freshnessCritical": true,
+      "humanTweakable": true
+    },
+    {
+      "id": "hash",
+      "type": "sha256",
+      "required": true,
+      "freshnessCritical": true,
+      "humanTweakable": true
+    },
+    {
+      "id": "driverIdentity",
+      "type": "string",
+      "required": true,
+      "freshnessCritical": true,
+      "humanTweakable": true
+    }
+  ],
+  "viewportRows": [
+    {
+      "id": "desktop-1080p",
+      "width": 1920,
+      "height": 1080,
+      "role": "desktop-baseline",
+      "humanTweakable": true
+    },
+    {
+      "id": "mobile-portrait",
+      "width": 390,
+      "height": 844,
+      "role": "browser-mobile-baseline",
+      "humanTweakable": true
+    },
+    {
+      "id": "wide-desktop",
+      "width": 2560,
+      "height": 1440,
+      "role": "wide-desktop-baseline",
+      "humanTweakable": true
+    }
+  ],
+  "backendRows": [
+    {
+      "backend": "vulkan",
+      "parityRole": "reference",
+      "requiredOutput": "screenshot-smoke-artifact",
+      "captureContract": "capture-configured-scenarios-through-manifest",
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "dx12",
+      "parityRole": "architecture-parity-validator",
+      "requiredOutput": "screenshot-smoke-artifact",
+      "captureContract": "capture-configured-scenarios-through-manifest",
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "webgpu",
+      "parityRole": "product-baseline",
+      "requiredOutput": "screenshot-smoke-artifact",
+      "captureContract": "capture-configured-scenarios-through-manifest",
+      "runtimeImplementationReady": false
+    }
+  ],
+  "scenarioRows": [
+    {
+      "id": "visible-textured-cubes-smoke",
+      "category": "visual-smoke",
+      "requiredBackends": ["vulkan", "dx12", "webgpu"],
+      "requiredViewports": ["desktop-1080p", "mobile-portrait", "wide-desktop"],
+      "reproCommandTemplate": "python tools/run_scenarios.py --scenario visible-textured-cubes-smoke --backend {backend} --viewport {viewport} --capture-screenshot",
+      "subjectiveQualityClaim": false,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "visible-swapchain-recreate-stress",
+      "category": "stability-smoke",
+      "requiredBackends": ["vulkan", "dx12", "webgpu"],
+      "requiredViewports": ["desktop-1080p", "mobile-portrait", "wide-desktop"],
+      "reproCommandTemplate": "python tools/run_scenarios.py --scenario visible-swapchain-recreate-stress --backend {backend} --viewport {viewport} --capture-screenshot",
+      "subjectiveQualityClaim": false,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "windowed-interactive-controls",
+      "category": "interaction-smoke",
+      "requiredBackends": ["vulkan", "dx12", "webgpu"],
+      "requiredViewports": ["desktop-1080p", "mobile-portrait", "wide-desktop"],
+      "reproCommandTemplate": "python tools/run_scenarios.py --scenario windowed-interactive-controls --backend {backend} --viewport {viewport} --capture-screenshot",
+      "subjectiveQualityClaim": false,
+      "runtimeImplementationReady": false
+    }
+  ],
+  "freshnessRows": [
+    {
+      "id": "source-data-hash",
+      "required": true,
+      "failureMode": "fail",
+      "evidence": "Capture metadata must record the hash of the scenario source definition."
+    },
+    {
+      "id": "tool-version-hash",
+      "required": true,
+      "failureMode": "fail",
+      "evidence": "Capture metadata must record the hash or version of the screenshot smoke tool."
+    },
+    {
+      "id": "driver-identity",
+      "required": true,
+      "failureMode": "fail",
+      "evidence": "Capture metadata must record device and driver identity because drivers lie."
+    }
+  ],
+  "readinessGates": [
+    {
+      "id": "tool-schema-validate",
+      "status": "planned",
+      "evidence": "Screenshot smoke artifacts are represented as schema-backed source data and generated docs."
+    },
+    {
+      "id": "tool-screenshot-smoke",
+      "status": "planned",
+      "evidence": "Screenshot smoke is defined as an artifact manifest contract; no capture runtime is claimed."
+    },
+    {
+      "id": "runtime-unchanged",
+      "status": "pass",
+      "evidence": "This manifest does not change renderer, scenario, or screenshot runtime behavior."
+    }
+  ]
+}

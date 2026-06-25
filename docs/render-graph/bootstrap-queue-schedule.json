@@ -1,0 +1,76 @@
+{
+  "$schema": "schemas/render-graph/queue-schedule.schema.json",
+  "graph": "bootstrap-render-graph",
+  "source": "data/render-graph/bootstrap-graph.json",
+  "policy": {
+    "asyncRequiresExplicitQueue": true,
+    "fallbackRequiredForCompute": true,
+    "webgpuMayCollapseToFallback": true
+  },
+  "entries": [
+    {
+      "slot": 0,
+      "pass": "scene-depth-prepass",
+      "queue": "graphics",
+      "queueKind": "graphics",
+      "fallbackQueue": null,
+      "effectiveFallbackQueue": null,
+      "asyncCandidate": false,
+      "dependencies": [],
+      "acceptanceGates": [
+        "render-graph-validate",
+        "resource-state-trace"
+      ]
+    },
+    {
+      "slot": 1,
+      "pass": "scene-color-pass",
+      "queue": "graphics",
+      "queueKind": "graphics",
+      "fallbackQueue": null,
+      "effectiveFallbackQueue": null,
+      "asyncCandidate": false,
+      "dependencies": [
+        "scene-depth-prepass"
+      ],
+      "acceptanceGates": [
+        "render-graph-validate",
+        "resource-state-trace",
+        "frame-graph-validate",
+        "dual-path-parity"
+      ]
+    },
+    {
+      "slot": 2,
+      "pass": "stats-prepare",
+      "queue": "compute",
+      "queueKind": "compute",
+      "fallbackQueue": "graphics",
+      "effectiveFallbackQueue": "graphics",
+      "asyncCandidate": true,
+      "dependencies": [
+        "scene-color-pass"
+      ],
+      "acceptanceGates": [
+        "async-eligibility-declared",
+        "single-queue-fallback"
+      ]
+    },
+    {
+      "slot": 3,
+      "pass": "present-composite",
+      "queue": "graphics",
+      "queueKind": "graphics",
+      "fallbackQueue": null,
+      "effectiveFallbackQueue": null,
+      "asyncCandidate": false,
+      "dependencies": [
+        "stats-prepare"
+      ],
+      "acceptanceGates": [
+        "present-path-validated",
+        "webgpu-parity"
+      ]
+    }
+  ]
+}

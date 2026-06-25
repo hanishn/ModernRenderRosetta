@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VFX Sequencing Requirements Source",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "roadmap",
+    "policy",
+    "requirementRows",
+    "sequenceSchemaFields",
+    "trackTypeRows",
+    "backendParityRows",
+    "readinessGates"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "roadmap": {
+      "type": "object",
+      "required": ["phase", "requiredAcceptedDependencies", "acceptanceGates"],
+      "properties": {
+        "phase": {"type": "string", "minLength": 1},
+        "requiredAcceptedDependencies": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "acceptanceGates": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      },
+      "additionalProperties": false
+    },
+    "policy": {
+      "type": "object",
+      "required": [
+        "runtimeVfxBehaviorChanged",
+        "dataDrivenSequenceSchemaRequired",
+        "dataDrivenTimingRequired",
+        "deterministicPlaybackRequired",
+        "transparentCompositionPolicyRequired",
+        "backendNeutralExecutionRequired",
+        "asyncHooksAllowedOnlyWhenMeasured",
+        "broadHardwareOnly",
+        "webgpuProductBaselineRequired",
+        "commercialShippingFeaturesOnly",
+        "researchOnlyFeaturesAllowed",
+        "generatedRuntimeHeaderChangeAllowed"
+      ],
+      "properties": {
+        "runtimeVfxBehaviorChanged": {"type": "boolean"},
+        "dataDrivenSequenceSchemaRequired": {"type": "boolean"},
+        "dataDrivenTimingRequired": {"type": "boolean"},
+        "deterministicPlaybackRequired": {"type": "boolean"},
+        "transparentCompositionPolicyRequired": {"type": "boolean"},
+        "backendNeutralExecutionRequired": {"type": "boolean"},
+        "asyncHooksAllowedOnlyWhenMeasured": {"type": "boolean"},
+        "broadHardwareOnly": {"type": "boolean"},
+        "webgpuProductBaselineRequired": {"type": "boolean"},
+        "commercialShippingFeaturesOnly": {"type": "boolean"},
+        "researchOnlyFeaturesAllowed": {"type": "boolean"},
+        "generatedRuntimeHeaderChangeAllowed": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "requirementRows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "category", "requirement", "acceptanceGate", "humanTweakable", "runtimeImplementationReady"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "category": {"type": "string", "minLength": 1},
+          "requirement": {"type": "string", "minLength": 1},
+          "acceptanceGate": {"type": "string", "minLength": 1},
+          "humanTweakable": {"type": "boolean"},
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "sequenceSchemaFields": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "jsonPath", "dataType", "required", "humanTweakable", "schemaPath", "runtimeImplementationReady"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "jsonPath": {"type": "string", "minLength": 1},
+          "dataType": {"type": "string", "minLength": 1},
+          "required": {"type": "boolean"},
+          "humanTweakable": {"type": "boolean"},
+          "schemaPath": {"type": "string", "minLength": 1},
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "trackTypeRows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "category", "requiredFields", "deterministicPlaybackRequired", "runtimeImplementationReady"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "category": {"type": "string", "minLength": 1},
+          "requiredFields": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+          "deterministicPlaybackRequired": {"type": "boolean"},
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "backendParityRows": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["backend", "parityRole", "requiredOutput", "asyncPolicy", "runtimeImplementationReady"],
+        "properties": {
+          "backend": {"enum": ["vulkan", "dx12", "webgpu"]},
+          "parityRole": {"type": "string", "minLength": 1},
+          "requiredOutput": {"type": "string", "minLength": 1},
+          "asyncPolicy": {"type": "string", "minLength": 1},
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "readinessGates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "evidence"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "status": {"enum": ["planned", "pass", "fail"]},
+          "evidence": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

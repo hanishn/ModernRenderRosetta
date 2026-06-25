@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schemas/render-graph/phase3-pipeline-shader-architecture-presentation-policy.schema.json",
+  "markdown": {
+    "title": "Phase 3 Pipeline Shader Architecture Acceptance Report",
+    "intro": "Generated from roadmap, Phase 3 pipeline/shader artifacts, and quality-gate evidence. Do not hand-edit.",
+    "sections": {
+      "gates": "Gates",
+      "counts": "Counts",
+      "artifacts": "Artifacts",
+      "errors": "Errors"
+    },
+    "labels": {
+      "status": "Status",
+      "milestone": "Milestone",
+      "roadmapStatus": "Roadmap status",
+      "readyToAccept": "Ready to accept",
+      "runtimePipelineBehaviorChanged": "Runtime pipeline behavior changed",
+      "runtimeReadyBackends": "Runtime-ready backends"
+    },
+    "tables": {
+      "gates": ["Gate", "Status", "Evidence", "Repro command"]
+    }
+  },
+  "cliSummary": {
+    "fields": [
+      {"key": "status", "source": "status.pass"},
+      {"key": "checked", "source": "args.check"},
+      {"key": "report", "source": "artifact.report"},
+      {"key": "markdown", "source": "artifact.markdown"},
+      {"key": "readyToAccept", "source": "milestone.readyToAccept"},
+      {"key": "runtimePipelineBehaviorChanged", "source": "milestone.runtimePipelineBehaviorChanged"},
+      {"key": "runtimeReadyBackends", "source": "milestone.runtimeReadyBackends"},
+      {"key": "runtimeReadyVariantFamilies", "source": "milestone.runtimeReadyVariantFamilies"},
+      {"key": "runtimeReadyInterfaces", "source": "milestone.runtimeReadyInterfaces"},
+      {"key": "runtimeReadyVariantCaches", "source": "milestone.runtimeReadyVariantCaches"},
+      {"key": "runtimeReadyBackendCaches", "source": "milestone.runtimeReadyBackendCaches"},
+      {"key": "runtimeReadyVariantStates", "source": "milestone.runtimeReadyVariantStates"},
+      {"key": "runtimeReadyBackendStates", "source": "milestone.runtimeReadyBackendStates"},
+      {"key": "gates", "source": "gates.sorted"}
+    ]
+  }
+}

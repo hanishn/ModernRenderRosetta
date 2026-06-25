@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Render Graph Manifest",
+  "type": "object",
+  "required": ["docOutputDir", "graphs", "generatedDocs"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "docOutputDir": {"type": "string", "minLength": 1},
+    "graphs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["path", "id"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "id": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "generatedDocs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["path", "title"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "title": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "generatedArtifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "title"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "title": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

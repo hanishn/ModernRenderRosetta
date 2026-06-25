@@ -1,0 +1,124 @@
+{
+  "$schema": "schemas/render-graph/screenshot-smoke-preflight-diff-semantic-policy-index.schema.json",
+  "id": "phase-9-screenshot-smoke-preflight-diff-semantic-policy-index",
+  "sourceContract": "docs/render-graph/screenshot-smoke-preflight-batch-result-diff-contract.json",
+  "sourceArtifactManifest": "docs/render-graph/screenshot-smoke-preflight-batch-result-artifact-manifest.json",
+  "sourceSummary": {
+    "id": "phase-9-screenshot-smoke-preflight-batch-result-diff-contract",
+    "sourceContract": "data/render-graph/screenshot-smoke-preflight-batch-result-diff-contract.json",
+    "sourceContractSha256": "b4a64f4f6a7bcd2368cd00625ae445266bb32de83e5742703cecefd20de18e59",
+    "sourceDataContractSha256": "942d9db1a6875c7d808767ad65df86ea5a6bb41c48daf8921c60479cd7b8af16",
+    "sourceArtifactManifestSha256": "55ccafd5b83c60a30b795554912a4f08d5289f792f07d5350253c36dfc92d5c1",
+    "diffRows": 1,
+    "negativeFixtureRows": 4,
+    "semanticKeyRows": 6,
+    "negativeFixtureCoverageRows": 4,
+    "semanticDifferenceRows": 0,
+    "captureExecutionRows": 0,
+    "rendererArtifactWriteRows": 0
+  },
+  "hashProvenanceRows": [
+    {
+      "hashField": "sourceContractSha256",
+      "inputPath": "docs/render-graph/screenshot-smoke-preflight-batch-result-diff-contract.json",
+      "purpose": "Protects the generated diff contract consumed by the compact semantic policy index.",
+      "driftRisk": "Count-preserving generated diff contract edits can change policy meaning without changing summary totals.",
+      "owningGate": "screenshotSmokePreflightDiffSemanticPolicyIndex",
+      "sha256": "b4a64f4f6a7bcd2368cd00625ae445266bb32de83e5742703cecefd20de18e59"
+    },
+    {
+      "hashField": "sourceDataContractSha256",
+      "inputPath": "data/render-graph/screenshot-smoke-preflight-batch-result-diff-contract.json",
+      "purpose": "Protects the human-authored source contract used to generate the screenshot smoke diff contract.",
+      "driftRisk": "Source policy edits can alter semantic ownership or fixture requirements before generated counts change.",
+      "owningGate": "screenshotSmokePreflightBatchResultDiffContract",
+      "sha256": "942d9db1a6875c7d808767ad65df86ea5a6bb41c48daf8921c60479cd7b8af16"
+    },
+    {
+      "hashField": "sourceArtifactManifestSha256",
+      "inputPath": "docs/render-graph/screenshot-smoke-preflight-batch-result-artifact-manifest.json",
+      "purpose": "Protects the artifact manifest that identifies persisted preflight batch result evidence.",
+      "driftRisk": "Artifact manifest drift can retarget evidence paths while preserving semantic policy row counts.",
+      "owningGate": "screenshotSmokePreflightBatchResultArtifactManifest",
+      "sha256": "55ccafd5b83c60a30b795554912a4f08d5289f792f07d5350253c36dfc92d5c1"
+    }
+  ],
+  "semanticKeyRows": [
+    {
+      "key": "batch",
+      "owner": "qa",
+      "rationale": "Batch identity anchors preflight results to the request batch being validated.",
+      "commercialRelevance": "Stable batch identity keeps screenshot evidence traceable for humans and automation before capture execution exists.",
+      "negativeFixtureCoverageRequired": false,
+      "negativeFixtureRow": null
+    },
+    {
+      "key": "status",
+      "owner": "qa",
+      "rationale": "Overall command status determines whether dry-run evidence can be trusted as a pass or blocked result.",
+      "commercialRelevance": "Stable status semantics prevent tools from accepting screenshot smoke evidence with misleading pass or fail state.",
+      "negativeFixtureCoverageRequired": false,
+      "negativeFixtureRow": null
+    },
+    {
+      "key": "validationStatus",
+      "owner": "qa",
+      "rationale": "Validation status records whether preflight request validation passed or intentionally failed.",
+      "commercialRelevance": "Validation status drift can hide invalid screenshot requests before runtime capture exists.",
+      "negativeFixtureCoverageRequired": true,
+      "negativeFixtureRow": "default-smoke-batch-result-validation-status-drift-negative-fixture"
+    },
+    {
+      "key": "expectedError",
+      "owner": "qa",
+      "rationale": "Expected error text explains intentional negative dry-run outcomes.",
+      "commercialRelevance": "Expected-error drift can rewrite failure meaning and weaken regression triage.",
+      "negativeFixtureCoverageRequired": true,
+      "negativeFixtureRow": "default-smoke-batch-result-expected-error-drift-negative-fixture"
+    },
+    {
+      "key": "counts",
+      "owner": "qa",
+      "rationale": "Counts summarize passed and failed preflight request rows.",
+      "commercialRelevance": "Count drift can make screenshot evidence look healthier than the validated rows actually are.",
+      "negativeFixtureCoverageRequired": true,
+      "negativeFixtureRow": "default-smoke-batch-result-counts-drift-negative-fixture"
+    },
+    {
+      "key": "rows",
+      "owner": "qa",
+      "rationale": "Rows preserve each request-level validation outcome in the batch.",
+      "commercialRelevance": "Row drift can hide an invalid fixture or backend combination from reproducible QA review.",
+      "negativeFixtureCoverageRequired": true,
+      "negativeFixtureRow": "default-smoke-batch-result-rows-drift-negative-fixture"
+    }
+  ],
+  "coverageRows": [
+    {
+      "semanticKey": "validationStatus",
+      "negativeFixtureRow": "default-smoke-batch-result-validation-status-drift-negative-fixture"
+    },
+    {
+      "semanticKey": "expectedError",
+      "negativeFixtureRow": "default-smoke-batch-result-expected-error-drift-negative-fixture"
+    },
+    {
+      "semanticKey": "counts",
+      "negativeFixtureRow": "default-smoke-batch-result-counts-drift-negative-fixture"
+    },
+    {
+      "semanticKey": "rows",
+      "negativeFixtureRow": "default-smoke-batch-result-rows-drift-negative-fixture"
+    }
+  ],
+  "counts": {
+    "semanticKeyRows": 6,
+    "negativeCoverageRequiredRows": 4,
+    "negativeFixtureCoverageRows": 4,
+    "uncoveredRequiredRows": 0,
+    "runtimeBehaviorChanged": false,
+    "captureExecutionRows": 0,
+    "rendererArtifactWriteRows": 0,
+    "hashProvenanceRows": 3
+  }
+}

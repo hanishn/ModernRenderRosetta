@@ -1,0 +1,320 @@
+{
+  "$schema": "../../schemas/qa/gputriangle-runtime-literal-audit.schema.json",
+  "sources": [
+    "src/GpuTriangle.cpp",
+    "src/VulkanRendererUtils.cpp",
+    "src/App.cpp",
+    "src/Window.cpp",
+    "src/Log.cpp",
+    "src/VulkanProbe.cpp",
+    "src/TriangleImage.cpp",
+    "src/main.cpp",
+    "include/vksample/VulkanRendererUtils.hpp",
+    "include/vksample/Log.hpp",
+    "src/SceneGeometry.cpp",
+    "include/vksample/App.hpp",
+    "include/vksample/GpuTriangle.hpp",
+    "include/vksample/SceneGeometry.hpp",
+    "include/vksample/TriangleImage.hpp",
+    "include/vksample/VulkanProbe.hpp",
+    "include/vksample/Window.hpp"
+  ],
+  "allowedCategories": [
+    "api-contract",
+    "cli-contract",
+    "diagnostic-log",
+    "file-format",
+    "metadata-contract",
+    "resource-label",
+    "runtime-error",
+    "window-ui"
+  ],
+  "classifiers": [
+    {
+      "category": "api-contract",
+      "reason": "Vulkan/Win32 API names, extension names, and backend enum display values are backend contract labels, not human tweakable renderer policy.",
+      "literalPrefixes": [
+        "Vk",
+        "RegisterClassW",
+        "AdjustWindowRect",
+        "CreateWindowExW",
+        "GetMessageW"
+      ],
+      "linePatterns": [
+        "VK_",
+        "vk[A-Za-z0-9_]+",
+        "Win32",
+        "HWND",
+        "WM_",
+        "className",
+        "presentModeName",
+        "swapchainFormatName",
+        "physicalDeviceTypeName",
+        "validationSeverityName",
+        "validationMessageTypeName",
+        "LoadLibraryA",
+        "GetInstanceProcAddr",
+        "GetDeviceProcAddr",
+        "pName"
+      ]
+    },
+    {
+      "category": "cli-contract",
+      "reason": "Command-line flags and usage text are public CLI contract text that is already generated from runtime tuning where appropriate.",
+      "literalPrefixes": [
+        "--"
+      ],
+      "linePatterns": [
+        "option",
+        "usage",
+        "argv",
+        "parse",
+        "Unknown option",
+        "requires a value"
+      ]
+    },
+    {
+      "category": "metadata-contract",
+      "reason": "Log severity display names are structured log filter metadata values consumed by diagnostics and scenario validation.",
+      "linePatterns": [
+        "logSeverityName",
+        "severityName"
+      ]
+    },
+    {
+      "category": "metadata-contract",
+      "reason": "Structured JSON logger field names, JSON punctuation fragments, environment variable names, and timestamp formatting are stable machine-readable log contracts.",
+      "linePatterns": [
+        "splitList",
+        "categoryMatches",
+        "jsonEscape",
+        "writeStringArray",
+        "writeBoolArray",
+        "writeUnsignedArray",
+        "utcTimestamp",
+        "envValue",
+        "parseLogSeverity",
+        "logFiltersFromEnvironment",
+        "Logger::write"
+      ]
+    },
+    {
+      "category": "diagnostic-log",
+      "reason": "Structured diagnostic messages are log event text. They remain candidates for later message-catalog work but are intentionally inventoried first.",
+      "literalPrefixes": [
+        "GPU",
+        "Vulkan validation",
+        "renderer",
+        "headless",
+        "visible",
+        "window",
+        "frame",
+        "changed",
+        "scripted",
+        "initial",
+        "selected",
+        "enabled",
+        "unavailable",
+        "not-requested",
+        "paused",
+        "resumed",
+        "step ",
+        "requested"
+      ],
+      "linePatterns": [
+        "logger\\.",
+        "logger\\.event",
+        "LogCategory",
+        "format[A-Za-z0-9_]+",
+        "log[A-Za-z0-9_]+",
+        "event =",
+        "reason =",
+        "state ="
+      ]
+    },
+    {
+      "category": "window-ui",
+      "reason": "Window title and class text is user-visible UI copy and should be a later data-driven cleanup target.",
+      "literalPrefixes": [
+        "Vulkan Sample"
+      ],
+      "linePatterns": [
+        "formatWindowTitle",
+        "SetWindowText",
+        "CreateWindow",
+        "WNDCLASS",
+        "windowTitle"
+      ]
+    },
+    {
+      "category": "file-format",
+      "reason": "File extensions, file headers, and generated artifact naming are file-format contracts.",
+      "literalPrefixes": [
+        ".",
+        "P3",
+        "P6",
+        "frame_"
+      ],
+      "linePatterns": [
+        "metadataPathForImage",
+        "writeReadbackPpm",
+        "file <<",
+        "P6\\\\n",
+        "\\\\n255\\\\n",
+        "frameDumpDir",
+        "std::ofstream",
+        "std::setw",
+        "shaderDir",
+        "path"
+      ]
+    },
+    {
+      "category": "metadata-contract",
+      "reason": "Structured metadata field values are QA/log contract values consumed by scenario validation.",
+      "literalPrefixes": [
+        "image-written",
+        "headless-",
+        "window-",
+        "visible-",
+        "resource-",
+        "swapchain-",
+        "custom",
+        "fps",
+        "triangles",
+        "cpu-",
+        "gpu-",
+        "instant",
+        "average",
+        "minimum",
+        "maximum",
+        "resize",
+        "scheduled",
+        "surface-",
+        "client-",
+        "min-plus-one",
+        "clamped-to-max",
+        "acquire-",
+        "present-",
+        "undefined",
+        "transfer-",
+        "color-",
+        "depth-",
+        "shader-",
+        "uniform",
+        "vertex",
+        "index",
+        "other",
+        "true",
+        "false",
+        "unknown",
+        "vma-",
+        "allocator",
+        "buffer",
+        "image",
+        "plan",
+        "begin",
+        "submit",
+        "complete",
+        "resources-",
+        "staging-",
+        "texture-",
+        "transition-",
+        "submitted",
+        "transient-",
+        "hit",
+        "miss",
+        "created"
+      ],
+      "linePatterns": [
+        "screenshotLogContext",
+        "swapchainLogContext",
+        "frameResourceLogContext",
+        "oneTimeCommandLogContext",
+        "textureUploadLogContext",
+        "pipelineCacheLogContext",
+        "boolName",
+        "imageLayoutName",
+        "bufferUsageName",
+        "registerResource",
+        "writeScreenshotMetadata",
+        "LogEventContext",
+        "StatsHud",
+        "source ==",
+        "aggregation ==",
+        "jsonEscape",
+        "formatInputBindings",
+        "viewPreset",
+        "recreateReason",
+        "extentSource",
+        "imageCountReason"
+      ]
+    },
+    {
+      "category": "resource-label",
+      "reason": "GPU resource labels are debug labels and telemetry identifiers; they are inventoried for future naming-policy generation.",
+      "literalSuffixes": [
+        "-buffer",
+        "-image",
+        "-view",
+        "-memory",
+        "-semaphore",
+        "-fence",
+        "-pass",
+        "-pool"
+      ],
+      "linePatterns": [
+        "createBuffer",
+        "create[A-Za-z0-9_]*Image",
+        "create[A-Za-z0-9_]*Buffer",
+        "setObjectName",
+        "DebugLabel"
+      ]
+    },
+    {
+      "category": "runtime-error",
+      "reason": "Runtime failure messages are diagnostics; they are inventoried before any later message catalog work.",
+      "linePatterns": [
+        "throw std::runtime_error",
+        "VK_CHECK",
+        "failed",
+        "unsupported",
+        "not found",
+        "invalid"
+      ]
+    },
+    {
+      "category": "diagnostic-log",
+      "reason": "Formatted diagnostic fragments are log event text. They remain candidates for later message-catalog work but are intentionally inventoried first.",
+      "literalPrefixes": [
+        ",",
+        "x",
+        " ",
+        "\\",
+        "\"",
+        "\n",
+        "\r",
+        "\t"
+      ],
+      "linePatterns": [
+        "std::to_string",
+        "logger",
+        "scriptedContext",
+        "swapchain",
+        "timestamp",
+        "frameSlots",
+        "periodNs",
+        "cameraBuffers",
+        "lightingBuffers",
+        "instanceBuffers",
+        "descriptorSets",
+        "ambient",
+        "diffuse",
+        "mode",
+        "imageLayoutName",
+        "bufferUsageName",
+        "textureUpload"
+      ]
+    }
+  ],
+  "knownCleanupCandidates": []
+}

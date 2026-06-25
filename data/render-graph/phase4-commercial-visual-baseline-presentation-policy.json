@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schemas/render-graph/phase4-commercial-visual-baseline-presentation-policy.schema.json",
+  "markdown": {
+    "title": "Phase 4 Commercial Visual Baseline Acceptance Report",
+    "intro": "Generated from roadmap, Phase 4 visual artifacts, and quality-gate evidence. Do not hand-edit.",
+    "sections": {
+      "gates": "Gates",
+      "counts": "Counts",
+      "artifacts": "Artifacts",
+      "errors": "Errors"
+    },
+    "labels": {
+      "status": "Status",
+      "milestone": "Milestone",
+      "roadmapStatus": "Roadmap status",
+      "readyToAccept": "Ready to accept",
+      "runtimeVisualBehaviorChanged": "Runtime visual behavior changed",
+      "runtimeReadyBackends": "Runtime-ready backends"
+    },
+    "tables": {
+      "gates": ["Gate", "Status", "Evidence", "Repro command"]
+    }
+  },
+  "cliSummary": {
+    "fields": [
+      {"key": "status", "source": "status.pass"},
+      {"key": "checked", "source": "args.check"},
+      {"key": "report", "source": "artifact.report"},
+      {"key": "markdown", "source": "artifact.markdown"},
+      {"key": "readyToAccept", "source": "milestone.readyToAccept"},
+      {"key": "runtimeVisualBehaviorChanged", "source": "milestone.runtimeVisualBehaviorChanged"},
+      {"key": "runtimeReadyFeatureGroups", "source": "milestone.runtimeReadyFeatureGroups"},
+      {"key": "runtimeReadyBackends", "source": "milestone.runtimeReadyBackends"},
+      {"key": "runtimeReadyScenarios", "source": "milestone.runtimeReadyScenarios"},
+      {"key": "runtimeReadyCategories", "source": "milestone.runtimeReadyCategories"},
+      {"key": "gates", "source": "gates.sorted"}
+    ]
+  }
+}

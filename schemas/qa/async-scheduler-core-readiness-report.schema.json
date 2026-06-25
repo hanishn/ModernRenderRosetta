@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Async Scheduler Core Readiness Report",
+  "type": "object",
+  "required": [
+    "$schema",
+    "status",
+    "readiness",
+    "sources",
+    "checks",
+    "counts",
+    "backendRows",
+    "candidateRows",
+    "errors"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "status": {"enum": ["pass", "fail"]},
+    "readiness": {
+      "type": "object",
+      "required": ["readyForContractReview", "readyForRuntimeAsync", "activationDecision", "fallbackRequired"],
+      "properties": {
+        "readyForContractReview": {"type": "boolean"},
+        "readyForRuntimeAsync": {"const": false},
+        "activationDecision": {"enum": ["denied"]},
+        "fallbackRequired": {"const": true}
+      },
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "object",
+      "required": [
+        "schedulerCoreContract",
+        "runtimeHeader",
+        "scenario",
+        "activationPreflight",
+        "backendActivationMatrix",
+        "activationDependencyGraph",
+        "qualityGateReport",
+        "qualityGateManifest"
+      ],
+      "properties": {
+        "schedulerCoreContract": {"type": "string", "minLength": 1},
+        "runtimeHeader": {"type": "string", "minLength": 1},
+        "scenario": {"type": "string", "minLength": 1},
+        "activationPreflight": {"type": "string", "minLength": 1},
+        "backendActivationMatrix": {"type": "string", "minLength": 1},
+        "activationDependencyGraph": {"type": "string", "minLength": 1},
+        "qualityGateReport": {"type": "string", "minLength": 1},
+        "qualityGateManifest": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "checks": {
+      "type": "object",
+      "required": [
+        "schedulerCoreGeneratedDenied",
+        "runtimeHeaderExposesSchedulerCore",
+        "scenarioLogEvidencePresent",
+        "activationPreflightDenied",
+        "backendActivationMatrixDenied",
+        "dependencyGraphBlocked",
+        "qualityGateNonFailing",
+        "runtimeAsyncNotReady"
+      ],
+      "properties": {
+        "schedulerCoreGeneratedDenied": {"type": "boolean"},
+        "runtimeHeaderExposesSchedulerCore": {"type": "boolean"},
+        "scenarioLogEvidencePresent": {"type": "boolean"},
+        "activationPreflightDenied": {"type": "boolean"},
+        "backendActivationMatrixDenied": {"type": "boolean"},
+        "dependencyGraphBlocked": {"type": "boolean"},
+        "qualityGateNonFailing": {"type": "boolean"},
+        "runtimeAsyncNotReady": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "counts": {
+      "type": "object",
+      "required": ["backendRows", "candidateRows", "schedulerStages", "scenarioContractRows"],
+      "properties": {
+        "backendRows": {"type": "integer", "minimum": 3},
+        "candidateRows": {"type": "integer", "minimum": 1},
+        "schedulerStages": {"type": "integer", "minimum": 1},
+        "scenarioContractRows": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "backendRows": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "backend",
+          "requiredFallbackQueue",
+          "adapterExecutionQueue",
+          "preflightExecutionQueue",
+          "asyncExecutionQueue",
+          "runtimeActivationAllowed",
+          "asyncDefaultAllowed",
+          "decision",
+          "scenarioEvidencePresent"
+        ],
+        "properties": {
+          "backend": {"enum": ["dx12", "vulkan", "webgpu"]},
+          "requiredFallbackQueue": {"enum": ["graphics"]},
+          "adapterExecutionQueue": {"enum": ["graphics"]},
+          "preflightExecutionQueue": {"enum": ["graphics"]},
+          "asyncExecutionQueue": {"enum": ["compute"]},
+          "runtimeActivationAllowed": {"const": false},
+          "asyncDefaultAllowed": {"const": false},
+          "decision": {"enum": ["denied"]},
+          "scenarioEvidencePresent": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "candidateRows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["pass", "requestedQueue", "fallbackQueue", "requiredGatesCovered", "scenarioEvidencePresent"],
+        "properties": {
+          "pass": {"type": "string", "minLength": 1},
+          "requestedQueue": {"enum": ["compute"]},
+          "fallbackQueue": {"enum": ["graphics"]},
+          "requiredGatesCovered": {"const": true},
+          "scenarioEvidencePresent": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "additionalProperties": false
+}

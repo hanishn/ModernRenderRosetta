@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Screenshot Smoke Preflight Batch Result Diff Contract Source",
+  "type": "object",
+  "required": ["$schema", "id", "roadmap", "policy", "semanticPolicy", "diffRows", "negativeFixtureRows"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "roadmap": {"type": "object"},
+    "policy": {"type": "object"},
+    "semanticPolicy": {
+      "type": "object",
+      "required": ["semanticKeys", "requiredNegativeFixtureCoverage"],
+      "properties": {
+        "semanticKeys": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["key", "owner", "rationale", "commercialRelevance", "negativeFixtureCoverageRequired"],
+            "properties": {
+              "key": {"type": "string", "minLength": 1},
+              "owner": {"type": "string", "minLength": 2},
+              "rationale": {"type": "string", "minLength": 24},
+              "commercialRelevance": {"type": "string", "minLength": 24},
+              "negativeFixtureCoverageRequired": {"type": "boolean"}
+            },
+            "additionalProperties": false
+          }
+        },
+        "requiredNegativeFixtureCoverage": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["semanticKey", "negativeFixtureRow"],
+            "properties": {
+              "semanticKey": {"type": "string", "minLength": 1},
+              "negativeFixtureRow": {"type": "string", "minLength": 1}
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "diffRows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "baseline",
+          "candidate",
+          "expectedSemanticDifferences",
+          "acceptedDifferences",
+          "blockedDifferences",
+          "diffCommand",
+          "commercialRelevance",
+          "captureExecutionEnabled",
+          "rendererArtifactWrite",
+          "researchOnly"
+        ],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "baseline": {"type": "string", "minLength": 1},
+          "candidate": {"type": "string", "minLength": 1},
+          "expectedSemanticDifferences": {"type": "integer", "minimum": 0},
+          "acceptedDifferences": {"type": "integer", "minimum": 0},
+          "blockedDifferences": {"type": "integer", "minimum": 0},
+          "diffCommand": {"type": "string", "minLength": 1},
+          "commercialRelevance": {"type": "string", "minLength": 24},
+          "captureExecutionEnabled": {"type": "boolean", "enum": [false]},
+          "rendererArtifactWrite": {"type": "boolean", "enum": [false]},
+          "researchOnly": {"type": "boolean", "enum": [false]}
+        },
+        "additionalProperties": false
+      }
+    },
+    "negativeFixtureRows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "baseline",
+          "candidate",
+          "expectedSemanticDifferences",
+          "expectedRejectionReason",
+          "diffCommand",
+          "commercialRelevance",
+          "captureExecutionEnabled",
+          "rendererArtifactWrite",
+          "researchOnly"
+        ],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "baseline": {"type": "string", "minLength": 1},
+          "candidate": {"type": "string", "minLength": 1},
+          "expectedSemanticDifferences": {"type": "integer", "minimum": 1},
+          "expectedRejectionReason": {"type": "string", "enum": ["semantic-drift-not-accepted"]},
+          "diffCommand": {"type": "string", "minLength": 1},
+          "commercialRelevance": {"type": "string", "minLength": 24},
+          "captureExecutionEnabled": {"type": "boolean", "enum": [false]},
+          "rendererArtifactWrite": {"type": "boolean", "enum": [false]},
+          "researchOnly": {"type": "boolean", "enum": [false]}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

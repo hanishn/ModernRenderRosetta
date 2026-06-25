@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/runtime-tuning.schema.json",
+  "fileFormatContracts": {
+    "screenshotImageExtension": ".ppm",
+    "screenshotMetadataExtension": ".json",
+    "sceneVertexShaderFile": "triangle.vert.spv",
+    "sceneFragmentShaderFile": "triangle.frag.spv",
+    "ppmMagicHeader": "P6\n",
+    "ppmDimensionSeparator": " ",
+    "ppmMaxValueSuffix": "\n255\n"
+  }
+}

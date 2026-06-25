@@ -1,0 +1,257 @@
+{
+  "name": "headless-textured-cubes-uv-baseline",
+  "feature": "Headless GPU UV inspection rendering of textured cubes matches the checked-in visual baseline while preserving screenshot metadata, frame-diff evidence, JSONL diagnostics, and clean resource teardown.",
+  "render": {
+    "mode": "headless-gpu",
+    "scene": "textured-cubes",
+    "frames": 6,
+    "width": 960,
+    "height": 640,
+    "requireScreenshot": true,
+    "requireFrameDiff": true,
+    "view": "isometric",
+    "cameraDistance": "3.10",
+    "cameraFov": "38.00",
+    "animationTime": "1.25",
+    "renderMode": "uv",
+    "baseline": "tests/baselines/headless_textured_cubes_uv.ppm",
+    "baselineMaxChangedByteRatio": 0.0,
+    "baselineMaxMeanByteDelta": 0.0
+  },
+  "expectations": {
+    "events": [
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "Headless GPU: true"
+      },
+      {
+        "category": "renderer.device.adapter",
+        "severity": "Info",
+        "messageContains": "GPU device selected",
+        "context": {
+          "device": {
+            "event": "selected",
+            "graphics": true,
+            "present": false
+          }
+        }
+      },
+      {
+        "category": "renderer.validation.status",
+        "severity": "Info",
+        "messageContains": "Vulkan validation status",
+        "context": {
+          "validation": {
+            "requested": true,
+            "layerName": "VK_LAYER_KHRONOS_validation"
+          }
+        }
+      },
+      {
+        "category": "renderer.material.state",
+        "severity": "Info",
+        "messageContains": "GPU material: initial",
+        "context": {
+          "material": {
+            "reason": "initial",
+            "textureMix": 1,
+            "emissive": 0
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU render objects: count 5 sourceInstances 5 materialIdCount 4"
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU texture upload plan: format=r8g8b8a8-unorm extent=128x128 bytes=65536 bytesPerTexel=4 initialLayout=undefined transferLayout=transfer-dst shaderLayout=shader-read-only waitForUploadFence=true",
+        "context": {
+          "textureUpload": {
+            "event": "plan",
+            "format": "r8g8b8a8-unorm",
+            "extent": [
+              128,
+              128
+            ],
+            "bytes": 65536,
+            "bytesPerTexel": 4,
+            "initialLayout": "undefined",
+            "transferLayout": "transfer-dst",
+            "shaderLayout": "shader-read-only",
+            "waitForUploadFence": true
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU one-time command: begin texture-upload",
+        "context": {
+          "oneTimeCommand": {
+            "event": "begin",
+            "name": "texture-upload",
+            "queueFamilyKnown": true
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU one-time command: complete texture-upload waited=true",
+        "context": {
+          "oneTimeCommand": {
+            "event": "complete",
+            "name": "texture-upload",
+            "waitForFence": true,
+            "submitted": true,
+            "waited": true
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU texture set: procedural atlas 4 textures grid=2x2"
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU descriptor model: set=0 sceneTexture=0 sceneSampler=1 cameraUniform=2 lightingUniform=3 bindings=4",
+        "context": {
+          "descriptor": {
+            "event": "model",
+            "set": 0,
+            "bindingCount": 4,
+            "sceneTextureBinding": 0,
+            "sceneSamplerBinding": 1,
+            "cameraUniformBinding": 2,
+            "lightingUniformBinding": 3
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU frame graph pass: scene-color-depth colorAttachments=1 hasDepth=true writesDepth=true colorInitial=color-attachment colorFinal=transfer-src depthFinal=depth-stencil-attachment",
+        "context": {
+          "frameGraph": {
+            "pass": "scene-color-depth",
+            "renderGraphPass": "scene-color-pass",
+            "renderGraphMapped": true,
+            "colorAttachments": 1,
+            "hasDepth": true,
+            "writesDepth": true,
+            "colorInitialLayout": "color-attachment",
+            "colorFinalLayout": "transfer-src",
+            "depthFinalLayout": "depth-stencil-attachment"
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU shader interface contract: version=2 descriptorSet=0 descriptorBindings=4 vertexBindings=2 vertexAttributes=9 position=0 normal=1 color=2 uv=3 instanceTransform=4 instanceMaterial=8",
+        "context": {
+          "shaderInterface": {
+            "version": 2,
+            "descriptorSet": 0,
+            "descriptorBindings": 4,
+            "vertexBindings": 2,
+            "vertexAttributes": 9,
+            "instanceMaterialLocation": 8
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU pipeline variant cache: miss scene-inspection-color-depth descriptorBindings=4 vertexBindings=2 vertexAttributes=9 frameGraph=scene-color-depth colorAttachments=1 shaderInterface=v2 depthTest=true depthWrite=true"
+      },
+      {
+        "category": "renderer.resource.memory",
+        "severity": "Info",
+        "messageContains": "GPU memory summary: headless-shutdown",
+        "context": {
+          "resource": {
+            "type": "allocator"
+          },
+          "memory": {}
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "Live resources: 0",
+        "context": {
+          "lifecycle": {
+            "state": "live-resource-summary",
+            "liveResources": 0
+          }
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "textured-cubes.ppm",
+        "minBytes": 1000
+      },
+      {
+        "path": "textured-cubes.json",
+        "minBytes": 100,
+        "jsonContains": {
+          "contracts": {
+            "frameGraphPass": "scene-color-depth",
+            "renderGraphPass": "scene-color-pass",
+            "renderGraphMapped": true,
+            "asyncScheduler": {
+              "pass": "stats-prepare",
+              "queue": "compute",
+              "fallbackQueue": "graphics",
+              "mode": "fallback",
+              "asyncEnabledByDefault": false,
+              "reason": "Stats preparation remains an async architecture candidate, not a default async runtime path, until measured evidence exists.",
+              "requiresDeviceTruthTable": true,
+              "requiresGpuTiming": true,
+              "requiresCpuTiming": true,
+              "regressionWindow": "future-ci-matrix"
+            }
+          }
+        }
+      }
+    ],
+    "negative": {
+      "noSeverityAtOrAbove": [
+        "Error"
+      ],
+      "messageNotContains": [
+        "Vulkan validation:",
+        "validation error",
+        "device lost",
+        "Live resources: 1",
+        "leak"
+      ],
+      "noValidationMessages": true,
+      "noCategoryOutside": [
+        "app.*",
+        "renderer.resource.*",
+        "renderer.validation.status",
+        "renderer.material.state",
+        "renderer.device.adapter",
+        "renderer.render_graph.contract"
+      ]
+    }
+  },
+  "log": {
+    "minSeverity": "debug"
+  },
+  "report": {
+    "lastEvents": 24,
+    "hints": [
+      "UV baseline failures usually point at mesh UVs, atlas coordinate selection, or shader inspection mode changes."
+    ]
+  }
+}

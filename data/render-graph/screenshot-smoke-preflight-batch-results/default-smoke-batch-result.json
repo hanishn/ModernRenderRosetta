@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schemas/render-graph/screenshot-smoke-preflight-batch-result-artifact.schema.json",
+  "id": "default-smoke-batch-result",
+  "batch": "data/render-graph/screenshot-smoke-preflight-request-batches/default-smoke-batch.json",
+  "status": "pass",
+  "validationStatus": "fail",
+  "expectedError": "batch-contained-request-validation-failures",
+  "counts": {
+    "total": 2,
+    "passed": 1,
+    "failed": 1
+  },
+  "captureExecutionEnabled": false,
+  "artifactWritesAllowed": false,
+  "rendererCaptureArtifact": false,
+  "rows": [
+    {
+      "request": "data/render-graph/screenshot-smoke-preflight-requests/valid-vulkan-color-smoke.json",
+      "fixture": "valid-vulkan-color-smoke",
+      "validationStatus": "pass",
+      "expectedError": ""
+    },
+    {
+      "request": "data/render-graph/screenshot-smoke-preflight-requests/invalid-backend.json",
+      "fixture": "invalid-backend",
+      "validationStatus": "fail",
+      "expectedError": "backend-not-in-command-matrix"
+    }
+  ]
+}

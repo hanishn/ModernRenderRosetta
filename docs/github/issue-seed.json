@@ -1,0 +1,94 @@
+[
+  {
+    "sourceTaskId": "feature-data-driven-everything",
+    "title": "[phase-0] Data-driven everything",
+    "body": "Generated from `docs/roadmap/task-backlog.json`. Do not hand-edit after import without syncing roadmap data.\n\n- Source task: `feature-data-driven-everything`\n- Type: `roadmap-feature`\n- Phase: `phase-0` 0. Roadmap Contract Foundation\n- Status: `in_progress`\n- Priority: `critical`\n- Readiness: `core`\n- Owners: `graphics-developer`, `tools-engineer`\n- Reviewers: `nhanish`\n- QA owners: `qa-lead`\n- Dependencies: none\n- Acceptance gates: `magic-number-policy-expansion`, `schema-backed-config`\n- Source: `data/roadmap/features.json#feature-data-driven-everything`\n",
+    "labels": [
+      "status:in_progress",
+      "priority:critical",
+      "type:roadmap-feature",
+      "area:workflow",
+      "phase:phase-0"
+    ],
+    "projectColumn": "in-progress",
+    "assignees": []
+  },
+  {
+    "sourceTaskId": "phase-3-code-scrub-github-project",
+    "title": "[phase-3] Code scrub and GitHub project setup",
+    "body": "Generated from `docs/roadmap/task-backlog.json`. Do not hand-edit after import without syncing roadmap data.\n\n- Source task: `phase-3-code-scrub-github-project`\n- Type: `roadmap-milestone`\n- Phase: `phase-3` 3. Pipeline and Shader Architecture\n- Status: `planned`\n- Priority: `critical`\n- Readiness: `core`\n- Owners: `graphics-developer`, `tools-engineer`\n- Reviewers: `nhanish`, `qa-lead`\n- QA owners: `qa-lead`\n- Dependencies: `phase-3-pipeline-shader-architecture`\n- Acceptance gates: `source-scrub-audit`, `github-project-ready`, `pre-publish-verification`\n- Source: `data/roadmap/phases.json#phase-3-code-scrub-github-project`\n",
+    "labels": [
+      "status:planned",
+      "priority:critical",
+      "type:roadmap-milestone",
+      "phase:phase-3"
+    ],
+    "projectColumn": "ready",
+    "assignees": []
+  },
+  {
+    "sourceTaskId": "phase-9-developer-tools-platform",
+    "title": "[phase-9] Developer tools platform",
+    "body": "Generated from `docs/roadmap/task-backlog.json`. Do not hand-edit after import without syncing roadmap data.\n\n- Source task: `phase-9-developer-tools-platform`\n- Type: `roadmap-milestone`\n- Phase: `phase-9` 9. Developer Tools Platform\n- Status: `planned`\n- Priority: `critical`\n- Readiness: `core`\n- Owners: `tools-engineer`, `graphics-developer`\n- Reviewers: `nhanish`, `docs-engineer`\n- QA owners: `qa-lead`\n- Dependencies: `phase-8-vfx-sequencing`\n- Acceptance gates: `tool-schema-validate`, `tool-screenshot-smoke`\n- Source: `data/roadmap/phases.json#phase-9-developer-tools-platform`\n",
+    "labels": [
+      "status:planned",
+      "priority:critical",
+      "type:roadmap-milestone",
+      "phase:phase-9"
+    ],
+    "projectColumn": "ready",
+    "assignees": []
+  },
+  {
+    "sourceTaskId": "phase-10-cross-backend-production-parity",
+    "title": "[phase-10] Cross-backend production parity",
+    "body": "Generated from `docs/roadmap/task-backlog.json`. Do not hand-edit after import without syncing roadmap data.\n\n- Source task: `phase-10-cross-backend-production-parity`\n- Type: `roadmap-milestone`\n- Phase: `phase-10` 10. Cross-Backend Production Parity\n- Status: `planned`\n- Priority: `critical`\n- Readiness: `core`\n- Owners: `graphics-developer`, `qa-lead`\n- Reviewers: `nhanish`, `tools-engineer`\n- QA owners: `qa-lead`\n- Dependencies: `phase-9-developer-tools-platform`\n- Acceptance gates: `backend-parity-suite`, `artifact-manifest-validate`\n- Source: `data/roadmap/phases.json#phase-10-cross-backend-production-parity`\n",
+    "labels": [
+      "status:planned",
+      "priority:critical",
+      "type:roadmap-milestone",
+      "phase:phase-10"
+    ],
+    "projectColumn": "ready",
+    "assignees": []
+  },
+  {
+    "sourceTaskId": "phase-11-performance-ci-release-hardening",
+    "title": "[phase-11] Performance, CI, and release hardening",
+    "body": "Generated from `docs/roadmap/task-backlog.json`. Do not hand-edit after import without syncing roadmap data.\n\n- Source task: `phase-11-performance-ci-release-hardening`\n- Type: `roadmap-milestone`\n- Phase: `phase-11` 11. Performance, CI, and Release Hardening\n- Status: `planned`\n- Priority: `critical`\n- Readiness: `core`\n- Owners: `tools-engineer`, `qa-lead`\n- Reviewers: `nhanish`, `graphics-developer`\n- QA owners: `qa-lead`\n- Dependencies: `phase-10-cross-backend-production-parity`\n- Acceptance gates: `ci-matrix-pass`, `perf-budget-report`, `truth-table-schema`\n- Source: `data/roadmap/phases.json#phase-11-performance-ci-release-hardening`\n",
+    "labels": [
+      "status:planned",
+      "priority:critical",
+      "type:roadmap-milestone",
+      "phase:phase-11"
+    ],
+    "projectColumn": "ready",
+    "assignees": []
+  },
+  {
+    "sourceTaskId": "phase-12-rosetta-stone-curriculum",
+    "title": "[phase-12] Rosetta Stone curriculum",
+    "body": "Generated from `docs/roadmap/task-backlog.json`. Do not hand-edit after import without syncing roadmap data.\n\n- Source task: `phase-12-rosetta-stone-curriculum`\n- Type: `roadmap-milestone`\n- Phase: `phase-12` 12. Rosetta Stone Curriculum\n- Status: `planned`\n- Priority: `high`\n- Readiness: `broad`\n- Owners: `docs-engineer`, `graphics-developer`\n- Reviewers: `nhanish`, `qa-lead`\n- QA owners: `qa-lead`\n- Dependencies: `phase-11-performance-ci-release-hardening`\n- Acceptance gates: `tutorial-build`, `curriculum-link-check`\n- Source: `data/roadmap/phases.json#phase-12-rosetta-stone-curriculum`\n",
+    "labels": [
+      "status:planned",
+      "priority:high",
+      "type:roadmap-milestone",
+      "phase:phase-12"
+    ],
+    "projectColumn": "ready",
+    "assignees": []
+  },
+  {
+    "sourceTaskId": "phase-13-commercial-operations-loop",
+    "title": "[phase-13] Commercial operations loop",
+    "body": "Generated from `docs/roadmap/task-backlog.json`. Do not hand-edit after import without syncing roadmap data.\n\n- Source task: `phase-13-commercial-operations-loop`\n- Type: `roadmap-milestone`\n- Phase: `phase-13` 13. Commercial Operations Loop\n- Status: `planned`\n- Priority: `critical`\n- Readiness: `core`\n- Owners: `qa-lead`, `tools-engineer`\n- Reviewers: `nhanish`, `graphics-developer`\n- QA owners: `qa-lead`\n- Dependencies: `phase-12-rosetta-stone-curriculum`\n- Acceptance gates: `support-bundle-validate`, `compatibility-update-workflow`\n- Source: `data/roadmap/phases.json#phase-13-commercial-operations-loop`\n",
+    "labels": [
+      "status:planned",
+      "priority:critical",
+      "type:roadmap-milestone",
+      "phase:phase-13"
+    ],
+    "projectColumn": "ready",
+    "assignees": []
+  }
+]

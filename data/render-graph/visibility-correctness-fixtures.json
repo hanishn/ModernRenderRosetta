@@ -1,0 +1,92 @@
+{
+  "$schema": "../../schemas/render-graph/visibility-correctness-fixtures-source.schema.json",
+  "id": "phase-6-visibility-correctness-fixtures",
+  "sourceInventory": "../../docs/render-graph/visibility-gpu-work-submission-inventory.json",
+  "policy": {
+    "runtimeVisibilityBehaviorChanged": false,
+    "fixturesAreRuntimeAuthoritative": false,
+    "deterministicFixturesRequired": true,
+    "backendParityRequired": true,
+    "webgpuProductBaselineRequired": true,
+    "commercialShippingFeaturesOnly": true
+  },
+  "fixtureRows": [
+    {
+      "id": "frustum-basic-visible-hidden",
+      "visibilityCategory": "camera-frustum-culling",
+      "scenario": "static-camera-mixed-bounds",
+      "expectedVisibleCount": 3,
+      "expectedCulledCount": 2,
+      "deterministic": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "bounds-transform-validation",
+      "visibilityCategory": "mesh-bounds-validation",
+      "scenario": "scaled-rotated-bounds",
+      "expectedVisibleCount": 4,
+      "expectedCulledCount": 1,
+      "deterministic": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "material-bucket-fixture",
+      "visibilityCategory": "material-visibility-buckets",
+      "scenario": "opaque-and-alpha-cutout",
+      "expectedVisibleCount": 5,
+      "expectedCulledCount": 0,
+      "deterministic": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "instance-transform-cull-fixture",
+      "visibilityCategory": "instance-transform-culling",
+      "scenario": "animated-static-instance-mix",
+      "expectedVisibleCount": 2,
+      "expectedCulledCount": 3,
+      "deterministic": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "lod-selection-fixture",
+      "visibilityCategory": "lod-selection-policy",
+      "scenario": "screen-error-thresholds",
+      "expectedVisibleCount": 3,
+      "expectedCulledCount": 1,
+      "deterministic": true,
+      "runtimeImplementationReady": false
+    }
+  ],
+  "backendParityRows": [
+    {
+      "backend": "vulkan",
+      "parityRole": "reference",
+      "requiredFixtureOutput": "visibility-fixture-report",
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "dx12",
+      "parityRole": "architecture-parity-validator",
+      "requiredFixtureOutput": "visibility-fixture-report",
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "webgpu",
+      "parityRole": "product-baseline",
+      "requiredFixtureOutput": "visibility-fixture-report",
+      "runtimeImplementationReady": false
+    }
+  ],
+  "readinessGates": [
+    {
+      "id": "visibility-correctness",
+      "status": "planned",
+      "evidence": "Fixture rows cover every Phase 6 visibility category, but are not runtime-authoritative yet."
+    },
+    {
+      "id": "runtime-unchanged",
+      "status": "pass",
+      "evidence": "This fixture manifest does not change runtime visibility behavior."
+    }
+  ]
+}

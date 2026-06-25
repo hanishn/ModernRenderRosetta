@@ -1,0 +1,25 @@
+{
+  "name": "missing-shader-asset-diagnostics",
+  "feature": "Expected failure fixture: missing shader assets must fail at runtime while preserving structured diagnostics and scenario reports.",
+  "render": {
+    "mode": "headless-gpu",
+    "scene": "textured-cubes",
+    "frames": 2,
+    "width": 320,
+    "height": 240,
+    "requireScreenshot": false,
+    "renderMode": "lit",
+    "view": "front"
+  },
+  "appArgs": [
+    "--shader-dir",
+    "tests/scenarios/failures/missing-shaders"
+  ],
+  "log": {
+    "minSeverity": "debug"
+  },
+  "report": {
+    "lastEvents": 24,
+    "hints": ["This fixture should launch, fail shader module creation, and preserve app.log plus scenario-report diagnostics."]
+  }
+}

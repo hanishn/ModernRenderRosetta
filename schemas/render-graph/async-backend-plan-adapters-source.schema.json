@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Async Backend Plan Adapters Source",
+  "type": "object",
+  "required": ["$schema", "graph", "sourceOfTruth", "adapterPolicy", "backends"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "graph": {"type": "string", "minLength": 1},
+    "sourceOfTruth": {"type": "string", "minLength": 1},
+    "adapterPolicy": {
+      "type": "object",
+      "required": ["sharedPlanRequired", "fallbackExecutionRequired", "backendAsyncExecutionEnabled"],
+      "properties": {
+        "sharedPlanRequired": {"type": "boolean"},
+        "fallbackExecutionRequired": {"type": "boolean"},
+        "backendAsyncExecutionEnabled": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "backends": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["id", "adapter", "queueFamilyModel", "requiredExecutionQueue", "notes"],
+        "properties": {
+          "id": {"enum": ["vulkan", "dx12", "webgpu"]},
+          "adapter": {"type": "string", "minLength": 1},
+          "queueFamilyModel": {"type": "string", "minLength": 1},
+          "requiredExecutionQueue": {"type": "string", "minLength": 1},
+          "notes": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

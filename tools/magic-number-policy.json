@@ -1,0 +1,51 @@
+{
+  "scannedPaths": [
+    "include/vksample/App.hpp",
+    "include/vksample/GpuTriangle.hpp",
+    "include/vksample/SceneGeometry.hpp",
+    "src/SceneGeometry.cpp",
+    "shaders/triangle.frag.hlsl"
+  ],
+  "allow": [
+    {
+      "path": "include/vksample/App.hpp",
+      "pattern": "\\[[0-9]+\\]|kRenderModes\\[0\\]|kViewPresets\\[0\\]",
+      "reason": "Fixed-size vector storage and first generated enum entries are structural adapter code."
+    },
+    {
+      "path": "include/vksample/GpuTriangle.hpp",
+      "pattern": "\\[[0-9]+\\]|kRenderModes\\[0\\]|kViewPresets\\[0\\]",
+      "reason": "Fixed-size vector storage and first generated enum entries are structural adapter code."
+    },
+    {
+      "path": "include/vksample/SceneGeometry.hpp",
+      "pattern": "\\[[0-9]+\\]",
+      "reason": "Fixed-size vector, matrix row, and material payload storage dimensions."
+    },
+    {
+      "path": "src/SceneGeometry.cpp",
+      "pattern": "\\[[0-9]+\\]",
+      "reason": "Vector component indexing while adapting generated scene data into runtime structs."
+    },
+    {
+      "path": "src/SceneGeometry.cpp",
+      "pattern": "uint32 index = 0",
+      "reason": "Loop cursor initialization for generated array copies."
+    },
+    {
+      "path": "shaders/triangle.frag.hlsl",
+      "pattern": "\\[\\[vk::binding\\([0-9]+, [0-9]+\\)\\]\\]",
+      "reason": "Shader descriptor bindings are part of the explicit shader interface contract."
+    },
+    {
+      "path": "shaders/triangle.frag.hlsl",
+      "pattern": "floor\\(input\\.materialId \\+ 0\\.5\\)|max\\([^\\n]+, 0\\.0\\)|float4\\([^\\n]+, 1\\.0\\)|normal \\* 0\\.5 \\+ 0\\.5|float4\\(input\\.uv, 0\\.0, 1\\.0\\)",
+      "reason": "Shader arithmetic identity constants for rounding, clamping, alpha, and inspection output remapping."
+    },
+    {
+      "path": "shaders/triangle.frag.hlsl",
+      "pattern": "kRenderMode[A-Za-z]+Threshold",
+      "reason": "Render mode thresholds are generated from runtime render mode data."
+    }
+  ]
+}

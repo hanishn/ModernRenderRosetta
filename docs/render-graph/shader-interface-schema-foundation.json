@@ -1,0 +1,209 @@
+{
+  "$schema": "schemas/render-graph/shader-interface-schema-foundation.schema.json",
+  "id": "phase-3-shader-interface-schema-foundation",
+  "sourceFoundation": "data/render-graph/shader-interface-schema-foundation.json",
+  "sourceInventory": "docs/render-graph/pipeline-shader-architecture-inventory.json",
+  "resourceBindingContract": "docs/render-graph/resource-binding-contract-surface.json",
+  "policy": {
+    "runtimePipelineBehaviorChanged": false,
+    "shaderInterfaceReflectionRequired": true,
+    "resourceBindingContractRequired": true,
+    "webgpuCompatibleLayoutsRequired": true,
+    "generatedRuntimeHeaderChangeAllowed": false
+  },
+  "shaderInterfaces": [
+    {
+      "id": "scene-lit-interface",
+      "variantFamily": "scene-lit",
+      "version": 2,
+      "descriptorSet": "material",
+      "descriptorBindingCount": 4,
+      "vertexBindingCount": 2,
+      "vertexAttributeCount": 9,
+      "runtimeImplementationReady": false
+    }
+  ],
+  "descriptorBindings": [
+    {
+      "interface": "scene-lit-interface",
+      "name": "sceneTexture",
+      "binding": 0,
+      "bindingLayout": "material-textures",
+      "descriptorType": "sampled-image",
+      "descriptorCount": 1,
+      "stages": [
+        "fragment"
+      ],
+      "webgpuCompatible": true
+    },
+    {
+      "interface": "scene-lit-interface",
+      "name": "sceneSampler",
+      "binding": 1,
+      "bindingLayout": "material-samplers",
+      "descriptorType": "sampler",
+      "descriptorCount": 1,
+      "stages": [
+        "fragment"
+      ],
+      "webgpuCompatible": true
+    },
+    {
+      "interface": "scene-lit-interface",
+      "name": "cameraUniform",
+      "binding": 2,
+      "bindingLayout": "frame-uniforms",
+      "descriptorType": "uniform-buffer",
+      "descriptorCount": 1,
+      "stages": [
+        "vertex"
+      ],
+      "webgpuCompatible": true
+    },
+    {
+      "interface": "scene-lit-interface",
+      "name": "lightingUniform",
+      "binding": 3,
+      "bindingLayout": "material-uniforms",
+      "descriptorType": "uniform-buffer",
+      "descriptorCount": 1,
+      "stages": [
+        "fragment"
+      ],
+      "webgpuCompatible": true
+    }
+  ],
+  "vertexInputs": [
+    {
+      "interface": "scene-lit-interface",
+      "name": "position",
+      "location": 0,
+      "binding": 0,
+      "format": "vec3-f32",
+      "rate": "vertex",
+      "webgpuCompatible": true
+    },
+    {
+      "interface": "scene-lit-interface",
+      "name": "normal",
+      "location": 1,
+      "binding": 0,
+      "format": "vec3-f32",
+      "rate": "vertex",
+      "webgpuCompatible": true
+    },
+    {
+      "interface": "scene-lit-interface",
+      "name": "color",
+      "location": 2,
+      "binding": 0,
+      "format": "vec4-f32",
+      "rate": "vertex",
+      "webgpuCompatible": true
+    },
+    {
+      "interface": "scene-lit-interface",
+      "name": "uv",
+      "location": 3,
+      "binding": 0,
+      "format": "vec2-f32",
+      "rate": "vertex",
+      "webgpuCompatible": true
+    },
+    {
+      "interface": "scene-lit-interface",
+      "name": "instanceTransform0",
+      "location": 4,
+      "binding": 1,
+      "format": "vec4-f32",
+      "rate": "instance",
+      "webgpuCompatible": true
+    },
+    {
+      "interface": "scene-lit-interface",
+      "name": "instanceTransform1",
+      "location": 5,
+      "binding": 1,
+      "format": "vec4-f32",
+      "rate": "instance",
+      "webgpuCompatible": true
+    },
+    {
+      "interface": "scene-lit-interface",
+      "name": "instanceTransform2",
+      "location": 6,
+      "binding": 1,
+      "format": "vec4-f32",
+      "rate": "instance",
+      "webgpuCompatible": true
+    },
+    {
+      "interface": "scene-lit-interface",
+      "name": "instanceTransform3",
+      "location": 7,
+      "binding": 1,
+      "format": "vec4-f32",
+      "rate": "instance",
+      "webgpuCompatible": true
+    },
+    {
+      "interface": "scene-lit-interface",
+      "name": "instanceMaterial",
+      "location": 8,
+      "binding": 1,
+      "format": "u32",
+      "rate": "instance",
+      "webgpuCompatible": true
+    }
+  ],
+  "backendReflection": [
+    {
+      "backend": "vulkan",
+      "reflectionSource": "spirv-reflection",
+      "validatesDescriptorBindings": true,
+      "validatesVertexInputs": true,
+      "runtimeReflectionReady": false
+    },
+    {
+      "backend": "dx12",
+      "reflectionSource": "dxil-reflection",
+      "validatesDescriptorBindings": true,
+      "validatesVertexInputs": true,
+      "runtimeReflectionReady": false
+    },
+    {
+      "backend": "webgpu",
+      "reflectionSource": "wgsl-interface-validation",
+      "validatesDescriptorBindings": true,
+      "validatesVertexInputs": true,
+      "runtimeReflectionReady": false
+    }
+  ],
+  "counts": {
+    "shaderInterfaces": 1,
+    "descriptorBindings": 4,
+    "vertexInputs": 9,
+    "backendReflectionRows": 3,
+    "runtimeReadyInterfaces": 0,
+    "runtimeReadyReflectionBackends": 0,
+    "webgpuCompatibleDescriptorBindings": 4,
+    "webgpuCompatibleVertexInputs": 9
+  },
+  "validationGates": [
+    {
+      "id": "shader-contract-validate",
+      "status": "planned",
+      "evidence": "Shader interface rows, descriptor bindings, vertex inputs, and backend reflection requirements are declared from data."
+    },
+    {
+      "id": "resource-binding-linkage",
+      "status": "planned",
+      "evidence": "Descriptor bindings reference Phase 2 resource binding layout rows."
+    },
+    {
+      "id": "runtime-unchanged",
+      "status": "pass",
+      "evidence": "This schema foundation does not change runtime pipeline or shader behavior."
+    }
+  ]
+}

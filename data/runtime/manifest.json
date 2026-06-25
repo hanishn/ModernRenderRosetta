@@ -1,0 +1,95 @@
+{
+  "$schema": "../../schemas/runtime-tuning-manifest.schema.json",
+  "output": "../runtime-tuning.json",
+  "rootSchema": "../schemas/runtime-tuning.schema.json",
+  "parts": [
+    {
+      "path": "modes-and-defaults.json",
+      "keys": [
+        "scenes",
+        "renderModes",
+        "viewPresets",
+        "appDefaults",
+        "gpuDefaults",
+        "lightingDefaults",
+        "clearColor"
+      ]
+    },
+    {
+      "path": "materials.json",
+      "keys": [
+        "materialDefaults",
+        "materialPresets",
+        "textureAtlas"
+      ]
+    },
+    {
+      "path": "scene-geometry.json",
+      "keys": [
+        "sceneGeometry"
+      ]
+    },
+    {
+      "path": "controls-and-limits.json",
+      "keys": [
+        "camera",
+        "animation",
+        "limits"
+      ]
+    },
+    {
+      "path": "input-bindings.json",
+      "keys": [
+        "inputBindings"
+      ]
+    },
+    {
+      "path": "command-line.json",
+      "keys": [
+        "commandLineUsage"
+      ]
+    },
+    {
+      "path": "command-line-options.json",
+      "keys": [
+        "commandLineOptions"
+      ]
+    },
+    {
+      "path": "scenario-render-options.json",
+      "keys": [
+        "scenarioRenderOptions"
+      ]
+    },
+    {
+      "path": "stats-hud.json",
+      "keys": [
+        "statsHud"
+      ]
+    },
+    {
+      "path": "log-categories.json",
+      "keys": [
+        "logCategories"
+      ]
+    },
+    {
+      "path": "resource-labels.json",
+      "keys": [
+        "resourceLabels"
+      ]
+    },
+    {
+      "path": "diagnostic-messages.json",
+      "keys": [
+        "diagnosticMessages"
+      ]
+    },
+    {
+      "path": "file-format-contracts.json",
+      "keys": [
+        "fileFormatContracts"
+      ]
+    }
+  ]
+}

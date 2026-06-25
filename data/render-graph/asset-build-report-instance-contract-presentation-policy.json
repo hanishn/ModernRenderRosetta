@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/render-graph/asset-build-report-instance-contract-presentation-policy.schema.json",
+  "markdown": {
+    "title": "Asset Build Report Instance Contract",
+    "intro": "Generated from `data/render-graph/asset-build-report-instance-contract.json`. Do not hand-edit.",
+    "sections": {
+      "sampleReports": "Sample Reports",
+      "invalidCases": "Invalid Cases",
+      "validationGates": "Validation Gates"
+    },
+    "labels": {
+      "schemaFoundation": "Schema foundation",
+      "reproducibleBuildManifest": "Reproducible build manifest",
+      "assetBuildReportSchema": "Asset build report schema",
+      "runtimeAssetLoadingBehaviorChanged": "Runtime asset loading behavior changed"
+    },
+    "tables": {
+      "sampleReports": ["Derived", "Build row", "Report path", "Tool input", "Derived path", "Runtime ready"],
+      "invalidCases": ["Case", "Expected error", "Status"],
+      "validationGates": ["Gate", "Status", "Evidence"]
+    }
+  },
+  "cliSummary": {
+    "fields": [
+      {"key": "status", "source": "status.pass"},
+      {"key": "checked", "source": "args.check"},
+      {"key": "report", "source": "artifact.report"},
+      {"key": "markdown", "source": "artifact.markdown"},
+      {"key": "sampleReports", "source": "counts.sampleReports"},
+      {"key": "invalidCases", "source": "counts.invalidCases"},
+      {"key": "requiredFieldsCovered", "source": "counts.requiredFieldsCovered"},
+      {"key": "derivedCategoriesCovered", "source": "counts.derivedCategoriesCovered"},
+      {"key": "buildRowsCovered", "source": "counts.buildRowsCovered"},
+      {"key": "runtimeReadySampleReports", "source": "counts.runtimeReadySampleReports"}
+    ]
+  }
+}

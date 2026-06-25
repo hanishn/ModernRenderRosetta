@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Developer Tools Platform Inventory",
+  "type": "object",
+  "required": ["$schema", "id", "sourceInventory", "roadmap", "policy", "toolRows", "workflowRows", "artifactRows", "backendParityRows", "counts", "readinessGates"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceInventory": {"type": "string", "minLength": 1},
+    "roadmap": {"type": "object"},
+    "policy": {"type": "object"},
+    "toolRows": {"type": "array", "minItems": 5},
+    "workflowRows": {"type": "array", "minItems": 4},
+    "artifactRows": {"type": "array", "minItems": 5},
+    "backendParityRows": {"type": "array", "minItems": 3},
+    "counts": {
+      "type": "object",
+      "required": [
+        "toolRows",
+        "workflowRows",
+        "artifactRows",
+        "backendParityRows",
+        "humanTweakableTools",
+        "reproCommandWorkflows",
+        "screenshotSmokeWorkflows",
+        "schemaBackedArtifacts",
+        "humanReviewArtifacts",
+        "runtimeAuthoritativeArtifacts",
+        "runtimeReadyTools",
+        "runtimeReadyWorkflows",
+        "runtimeReadyBackends"
+      ],
+      "properties": {
+        "toolRows": {"type": "integer", "minimum": 5},
+        "workflowRows": {"type": "integer", "minimum": 4},
+        "artifactRows": {"type": "integer", "minimum": 5},
+        "backendParityRows": {"type": "integer", "minimum": 3},
+        "humanTweakableTools": {"type": "integer", "minimum": 5},
+        "reproCommandWorkflows": {"type": "integer", "minimum": 4},
+        "screenshotSmokeWorkflows": {"type": "integer", "minimum": 1},
+        "schemaBackedArtifacts": {"type": "integer", "minimum": 5},
+        "humanReviewArtifacts": {"type": "integer", "minimum": 5},
+        "runtimeAuthoritativeArtifacts": {"const": 0},
+        "runtimeReadyTools": {"const": 0},
+        "runtimeReadyWorkflows": {"const": 0},
+        "runtimeReadyBackends": {"const": 0}
+      },
+      "additionalProperties": false
+    },
+    "readinessGates": {"type": "array", "minItems": 1}
+  },
+  "additionalProperties": false
+}

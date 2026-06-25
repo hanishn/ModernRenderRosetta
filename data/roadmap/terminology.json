@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/roadmap/terminology.schema.json",
+  "terminology": {
+    "scan": {
+      "include": ["docs/roadmap/*.md"],
+      "exclude": []
+    },
+    "preferredSpellings": [
+      {
+        "canonical": "Vulkan",
+        "forbidden": ["vulkan"],
+        "reason": "Use product/API capitalization in prose. Lowercase backend ids are allowed inside code spans."
+      },
+      {
+        "canonical": "WebGPU",
+        "forbidden": ["Webgpu", "Web GPU", "webgpu"],
+        "reason": "Use the API's canonical spelling in prose. Lowercase backend ids are allowed inside code spans."
+      },
+      {
+        "canonical": "DirectX 12",
+        "forbidden": ["DirectX12", "DX 12"],
+        "reason": "Use the full product spelling in prose unless referring to the backend id `dx12` or shorthand label `DX12`."
+      },
+      {
+        "canonical": "Rosetta",
+        "forbidden": ["rosetta"],
+        "reason": "Use project vocabulary capitalization in prose. Lowercase ids are allowed inside code spans."
+      },
+      {
+        "canonical": "frame graph",
+        "forbidden": ["FrameGraph", "framegraph"],
+        "reason": "Use the glossary term consistently."
+      },
+      {
+        "canonical": "async compute",
+        "forbidden": ["asyncCompute"],
+        "reason": "Use the glossary term consistently."
+      }
+    ],
+    "requiredGlossaryCoverage": {
+      "paths": ["docs/roadmap/*.md"],
+      "allowAliases": true
+    }
+  }
+}

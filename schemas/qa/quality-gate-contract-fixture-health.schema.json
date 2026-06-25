@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Quality Gate Contract Fixture Health",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "status",
+    "checked",
+    "fixture",
+    "schemas",
+    "requirements",
+    "checks",
+    "errors"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "enum": [
+        "schemas/qa/quality-gate-contract-fixture-health.schema.json"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail"
+      ]
+    },
+    "checked": {
+      "type": "string",
+      "enum": [
+        "qualityGateContractFixtureHealth"
+      ]
+    },
+    "fixture": {
+      "type": "string",
+      "enum": [
+        "tools/tests/fixtures/quality_gate_contract_evidence.json"
+      ]
+    },
+    "schemas": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "schemas/qa/quality-gate-contract-evidence-fixture.schema.json",
+          "schemas/qa/quality-gate-contract-evidence.schema.json"
+        ]
+      }
+    },
+    "requirements": {
+      "type": "string",
+      "enum": [
+        "data/qa/quality-gate-contract-step-requirements.json"
+      ]
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "status",
+          "command",
+          "errors"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "qualityGateContractEvidenceFixture",
+              "qualityGateContractEvidenceFixtureCommands",
+              "qualityGateContractEvidenceFixtureSchemaCommands",
+              "qualityGateContractEvidenceHelperSchemaParity",
+              "qualityGateContractEvidenceSchemaCommands"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail"
+            ]
+          },
+          "command": {
+            "type": "string",
+            "minLength": 1
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

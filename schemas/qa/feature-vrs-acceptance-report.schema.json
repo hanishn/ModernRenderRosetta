@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Feature VRS Acceptance Report",
+  "type": "object",
+  "required": ["$schema", "status", "feature", "gates", "counts", "artifacts", "errors"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "status": {"enum": ["pass", "fail"]},
+    "feature": {
+      "type": "object",
+      "required": [
+        "id",
+        "roadmapStatus",
+        "readyToAccept",
+        "runtimeImageQualityBehaviorChanged",
+        "runtimeVrsBehaviorChanged",
+        "runtimeReadyCapabilityRows",
+        "runtimeReadyVisualCorrectnessRows",
+        "runtimeReadyPolicyBackends",
+        "runtimeReadyFixtureRows",
+        "runtimeReadyFixtureBackends",
+        "acceptanceGates",
+        "dependencies"
+      ],
+      "properties": {
+        "id": {"enum": ["feature-vrs"]},
+        "roadmapStatus": {"enum": ["accepted"]},
+        "readyToAccept": {"type": "boolean"},
+        "runtimeImageQualityBehaviorChanged": {"const": false},
+        "runtimeVrsBehaviorChanged": {"const": false},
+        "runtimeReadyCapabilityRows": {"const": 0},
+        "runtimeReadyVisualCorrectnessRows": {"const": 0},
+        "runtimeReadyPolicyBackends": {"const": 0},
+        "runtimeReadyFixtureRows": {"const": 0},
+        "runtimeReadyFixtureBackends": {"const": 0},
+        "acceptanceGates": {
+          "type": "array",
+          "minItems": 2,
+          "items": {"enum": ["capability-policy", "visual-correctness-without-vrs"]}
+        },
+        "dependencies": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        }
+      },
+      "additionalProperties": false
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "evidence", "command"],
+        "properties": {
+          "status": {"enum": ["pass", "fail"]},
+          "evidence": {"type": "string", "minLength": 1},
+          "command": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "capabilityRows",
+        "visualCorrectnessRows",
+        "backendCapabilityRows",
+        "fixtureRows",
+        "visualCorrectnessRowsCovered",
+        "fixtureBackendParityRows",
+        "fallbackCapabilityRows",
+        "fallbackBackendRows",
+        "fixtureFallbackBackendRows",
+        "vrsRequiredForCorrectnessRows",
+        "vrsDisabledBaselineRows",
+        "deterministicFixtureRows",
+        "runtimeReadyCapabilityRows",
+        "runtimeReadyVisualCorrectnessRows",
+        "runtimeReadyPolicyBackends",
+        "runtimeReadyFixtureRows",
+        "runtimeReadyFixtureBackends",
+        "qualityGateSteps"
+      ],
+      "properties": {
+        "capabilityRows": {"type": "integer", "minimum": 5},
+        "visualCorrectnessRows": {"type": "integer", "minimum": 5},
+        "backendCapabilityRows": {"type": "integer", "minimum": 3},
+        "fixtureRows": {"type": "integer", "minimum": 5},
+        "visualCorrectnessRowsCovered": {"type": "integer", "minimum": 5},
+        "fixtureBackendParityRows": {"type": "integer", "minimum": 3},
+        "fallbackCapabilityRows": {"type": "integer", "minimum": 5},
+        "fallbackBackendRows": {"type": "integer", "minimum": 3},
+        "fixtureFallbackBackendRows": {"type": "integer", "minimum": 3},
+        "vrsRequiredForCorrectnessRows": {"const": 0},
+        "vrsDisabledBaselineRows": {"type": "integer", "minimum": 5},
+        "deterministicFixtureRows": {"type": "integer", "minimum": 5},
+        "runtimeReadyCapabilityRows": {"const": 0},
+        "runtimeReadyVisualCorrectnessRows": {"const": 0},
+        "runtimeReadyPolicyBackends": {"const": 0},
+        "runtimeReadyFixtureRows": {"const": 0},
+        "runtimeReadyFixtureBackends": {"const": 0},
+        "qualityGateSteps": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "errors": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "additionalProperties": false
+}

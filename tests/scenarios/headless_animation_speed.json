@@ -1,0 +1,131 @@
+{
+  "name": "headless-animation-speed",
+  "feature": "Headless GPU textured cubes honor an animation speed multiplier while preserving screenshot metadata, frame-diff evidence, JSONL diagnostics, and clean resource teardown.",
+  "render": {
+    "mode": "headless-gpu",
+    "scene": "textured-cubes",
+    "frames": 5,
+    "width": 960,
+    "height": 640,
+    "requireScreenshot": true,
+    "requireFrameDiff": true,
+    "view": "isometric",
+    "cameraDistance": "3.10",
+    "cameraFov": "38.00",
+    "animationTime": "0.50",
+    "animationSpeed": "2.50",
+    "renderMode": "normal"
+  },
+  "expectations": {
+    "events": [
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "Animation speed: 2.500000"
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU animation: speed 2.500000"
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU: wrote offscreen frame dump 5",
+        "context": {
+          "screenshot": {
+            "event": "image-written",
+            "captureKind": "headless-frame",
+            "sequence": 5,
+            "renderMode": "normal",
+            "viewPreset": "isometric",
+            "width": 960,
+            "height": 640,
+            "readback": true,
+            "metadata": true
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU: wrote offscreen readback screenshot",
+        "context": {
+          "screenshot": {
+            "event": "image-written",
+            "captureKind": "headless-final",
+            "sequence": 0,
+            "renderMode": "normal",
+            "viewPreset": "isometric",
+            "width": 960,
+            "height": 640,
+            "readback": true,
+            "metadata": true
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "Live resources: 0",
+        "context": {
+          "lifecycle": {
+            "state": "live-resource-summary",
+            "liveResources": 0
+          }
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "textured-cubes.ppm",
+        "minBytes": 1000
+      },
+      {
+        "path": "textured-cubes.json",
+        "minBytes": 100,
+        "jsonContains": {
+          "contracts": {
+            "frameGraphPass": "scene-color-depth",
+            "renderGraphPass": "scene-color-pass",
+            "renderGraphMapped": true,
+            "asyncScheduler": {
+              "pass": "stats-prepare",
+              "queue": "compute",
+              "fallbackQueue": "graphics",
+              "mode": "fallback",
+              "asyncEnabledByDefault": false,
+              "reason": "Stats preparation remains an async architecture candidate, not a default async runtime path, until measured evidence exists.",
+              "requiresDeviceTruthTable": true,
+              "requiresGpuTiming": true,
+              "requiresCpuTiming": true,
+              "regressionWindow": "future-ci-matrix"
+            }
+          }
+        }
+      }
+    ],
+    "negative": {
+      "noSeverityAtOrAbove": [
+        "Error"
+      ],
+      "messageNotContains": [
+        "Vulkan validation:",
+        "validation error",
+        "device lost",
+        "Live resources: 1",
+        "leak"
+      ],
+      "noValidationMessages": true
+    }
+  },
+  "log": {
+    "minSeverity": "debug"
+  },
+  "report": {
+    "lastEvents": 20,
+    "hints": [
+      "Inspect frame metadata animationTime values if speed changes do not produce expected frame-diff evidence."
+    ]
+  }
+}

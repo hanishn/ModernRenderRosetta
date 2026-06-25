@@ -1,0 +1,305 @@
+version: 1
+description: "Shared source definition for QA diagnostic findings, generated schemas, templates, and docs."
+sourceOfTruth:
+  format: yaml
+  generates:
+    - docs/qa/schema/diagnostic-finding.schema.json
+    - docs/qa/schema/run-manifest.schema.json
+    - docs/qa/schema/diagnostic-event.schema.json
+    - docs/qa/templates/diagnostic-finding.md
+    - docs/qa/diagnostic-contract.md
+storage:
+  sourceFindings: docs/qa/findings
+  generatedFindings: build/qa/findings
+  generatedRunArtifacts: build/qa
+identity:
+  idFormat: "qa-YYYY-MM-DD-parent.child-short-slug"
+  idExample: "qa-2026-06-20-render.frame_capture-black-frame"
+  oneFindingPerFile: true
+  categorySource: docs/qa/spec/category-taxonomy.yml
+  rosterSource: docs/qa/spec/roster.yml
+enums:
+  severity:
+    blocker: "Impact if true: blocks development, release, or trustworthy QA until resolved."
+    critical: "Impact if true: causes crash, hang, data loss, device loss, or severe user-visible breakage."
+    major: "Impact if true: materially degrades correctness, reproducibility, rendering, performance, or workflow confidence."
+    minor: "Impact if true: limited defect or workflow gap with contained impact."
+    info: "Impact if true: informational finding that does not currently imply a defect."
+  priority:
+    P0: "Act immediately; stop-the-line or prerequisite for trustworthy work."
+    P1: "Act in the current sprint or before dependent work proceeds."
+    P2: "Schedule after higher-priority work; important but not immediately blocking."
+    P3: "Backlog or opportunistic follow-up."
+  confidence:
+    confirmed: "Requires successful repro command plus matching log/evidence trail. Root cause may remain unknown only when the symptom is explicitly the confirmed claim."
+    likely: "One strong evidence source or multiple independent weaker signals point to the same conclusion; missing evidence must be named."
+    suspected: "Plausible concern with incomplete evidence; doNotConclude is required."
+    unknown: "Claim state is not established; doNotConclude and missing evidence reason are required."
+  status:
+    new: "Reported but not triaged."
+    triaged: "Reviewed and categorized."
+    diagnosing: "Evidence gathering is active."
+    partial: "Incomplete diagnosis with explicit audit trail and next step."
+    blocked: "Waiting on dependency, decision, environment, or human repro."
+    fix_ready: "Root cause and proposed fix are ready for implementation, or implemented fix is ready for verification."
+    verifying: "Verification is in progress."
+    resolved: "Evidence-gated resolution. Requires primary evidence and completed verification."
+    closed: "Human-accepted closure after resolution."
+    reopened: "Previously resolved or closed finding has new evidence requiring work."
+statusRules:
+  enforceAllowedValuesOnly: true
+  transitionsEnforced: false
+  everyStatusChangeRequiresAudit: true
+  auditFields:
+    - timestampUtc
+    - actor
+    - from
+    - to
+    - reason
+    - evidenceRef
+requiredSections:
+  - identity
+  - classification
+  - ownership
+  - lifecycle
+  - symptom
+  - rootCause
+  - fix
+  - verification
+  - reproducibility
+  - environment
+  - evidence
+  - claimDiscipline
+  - links
+  - audit
+diagnosticBar:
+  completeDiagnosisRequires:
+    - logTrail
+    - reproCommand
+    - rootCause
+    - fix
+    - verificationRun
+  partialDiagnosisRequires:
+    - attempted
+    - evidenceFound
+    - evidenceMissing
+    - incompleteReason
+    - nextConcreteStep
+    - owner
+unknownRules:
+  allowedWithReason: true
+  appliesToPartialRequiredFields: true
+  rootCauseUnknownAllowedStatuses:
+    - new
+    - triaged
+    - diagnosing
+    - partial
+    - blocked
+  rootCauseRequiredStatuses:
+    - fix_ready
+    - verifying
+    - resolved
+    - closed
+  confirmedSymptomUnknownRootCauseAllowed: true
+findingFields:
+  frontmatterRequired:
+    - id
+    - title
+    - status
+    - severity
+    - priority
+    - confidence
+    - category
+    - createdBy
+    - owner
+    - createdAt
+    - updatedAt
+  optional:
+    - example
+    - legacy
+    - collaborators
+    - watchers
+  lifecycle:
+    closedRequiresHumanApproval: true
+    resolvedRequires:
+      - primaryEvidence
+      - completedVerificationRun
+      - implementedFixOrNoChangeRationale
+  legacy:
+    allowed: true
+    requiredFields:
+      - id
+      - title
+      - status
+      - owner
+      - createdBy
+      - migrationNote
+      - expiresAt
+    expiredLegacyFailsQualityGate: true
+sections:
+  symptom:
+    required:
+      - summary
+      - impact
+      - confirmedSymptom
+  rootCause:
+    required:
+      - summary
+      - status
+      - evidence
+      - unknownReason
+  fix:
+    required:
+      - proposedFix
+      - implementedFix
+      - noCodeOrConfigChangeRationale
+  verification:
+    required:
+      - proposedVerification
+      - completedVerification
+    completedRunFields:
+      - command
+      - result
+      - reportPath
+      - evidenceHash
+  reproducibility:
+    required:
+      - reproCommand
+      - reproSteps
+      - expectedBehavior
+      - actualBehavior
+      - frequency
+      - determinism
+      - requiredAssetsConfig
+      - lastReproducedAt
+  environment:
+    requiredCore:
+      - os
+      - cpu
+      - gpu
+      - driver
+      - vulkanSdk
+      - compiler
+      - linker
+      - cmake
+      - ninja
+      - python
+      - shell
+      - rc
+      - mt
+    missingFieldPolicy: "unknown_with_reason"
+    extensionsAllowed: true
+  claimDiscipline:
+    required:
+      - known
+      - inferred
+      - unknown
+    doNotConclude:
+      requiredWhenConfidence:
+        - suspected
+        - unknown
+evidence:
+  pathPolicy:
+    repoRelativeOnly: true
+    rejectPathTraversal: true
+    rejectAbsolutePaths: true
+  hash:
+    algorithm: sha256
+    recomputeAndFailOnMismatch: true
+  roles:
+    primary: "Durable evidence required for substantive claims and resolved findings."
+    secondary: "Durable supporting artifact that corroborates primary evidence."
+    supporting: "Contextual evidence, including URLs and external references."
+  missingPolicy:
+    partialAllowsExplicitMissingWithReason: true
+    resolvedOrClosedMissingFails: true
+  urlPolicy:
+    allowedRole: supporting
+    required:
+      - url
+      - accessedAt
+      - snapshotPath
+      - noSnapshotReason
+  logEvidence:
+    preferredFormat: jsonl
+    legacyPlainTextAllowed: true
+    claimCitationRequired: true
+    citationFields:
+      - eventId
+      - path
+      - line
+  visualEvidence:
+    requiredMetadata:
+      - viewport
+      - frameNumberOrTimestamp
+      - renderBackend
+      - captureMethod
+      - colorFormat
+    comparisonFields:
+      - baselinePath
+      - candidatePath
+      - diffPath
+      - pixelDiffMetrics
+      - perceptualHashMetrics
+      - tolerance
+  performanceEvidence:
+    required:
+      - metric
+      - value
+      - unit
+      - sampleCount
+      - duration
+      - measurementTool
+      - scenario
+      - hardwareProfile
+      - budgetStatus
+    optionalStatistics:
+      - min
+      - median
+      - p95
+      - max
+    budgetRequiredWhenDefined: true
+  testEvidence:
+    required:
+      - command
+      - framework
+      - casesAssertions
+      - result
+      - reportPath
+      - evidenceHash
+  toolchainEvidence:
+    requiredWhenRelevant:
+      - executablePath
+      - version
+      - discoverySource
+links:
+  supported:
+    - todo
+    - sprint
+    - commit
+    - build
+  requireWorkTrackingBeyondStatus: triaged
+runManifest:
+  requiredEveryQualityGateRun: true
+  requiredOnEarlyFailure: true
+  manifestWriteFailureFailsGate: true
+  required:
+    - environment
+    - commands
+    - artifacts
+    - hashes
+    - linkedFindings
+    - status
+diagnosticEvent:
+  format: jsonl
+  requiredEnvelope:
+    - timestampUtc
+    - eventId
+    - level
+    - subsystem
+    - category
+    - message
+    - context
+    - runId
+    - sessionId
+    - correlationId

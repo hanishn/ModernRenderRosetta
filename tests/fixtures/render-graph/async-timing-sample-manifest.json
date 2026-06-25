@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schemas/render-graph/async-timing-sample-manifest.schema.json",
+  "schema": "schemas/render-graph/async-timing-samples.schema.json",
+  "graph": "bootstrap-render-graph",
+  "sourceOfTruth": "Dry-run timing sample manifest fixture for validator coverage only. It defines future manifest shape and planned sample paths without writing runtime files.",
+  "capturePlan": "docs/render-graph/bootstrap-async-timing-evidence-capture.json",
+  "exportContract": "data/render-graph/async-timing-sample-export-contract.json",
+  "generatedUtc": "dry-run-fixture",
+  "runtimeWritesEnabled": false,
+  "manifestPolicy": {
+    "dryRunOnly": true,
+    "measurementExecutionEnabled": false,
+    "writesTruthTableRows": false,
+    "manifestOutputReady": false,
+    "asyncDefaultAllowed": false
+  },
+  "sampleFiles": [
+    {
+      "backend": "vulkan",
+      "sampleId": "fixture-vulkan-shared-queue",
+      "deviceHash": "fixture-vulkan-shared-queue",
+      "path": "build/async-timing-samples/vulkan/fixture-vulkan-shared-queue/timing-sample.json",
+      "schema": "schemas/render-graph/async-timing-samples.schema.json",
+      "sampleOutputReady": false,
+      "asyncDefaultAllowed": false
+    },
+    {
+      "backend": "dx12",
+      "sampleId": "fixture-dx12-shared-queue",
+      "deviceHash": "fixture-dx12-shared-queue",
+      "path": "build/async-timing-samples/dx12/fixture-dx12-shared-queue/timing-sample.json",
+      "schema": "schemas/render-graph/async-timing-samples.schema.json",
+      "sampleOutputReady": false,
+      "asyncDefaultAllowed": false
+    },
+    {
+      "backend": "webgpu",
+      "sampleId": "fixture-webgpu-single-queue",
+      "deviceHash": "fixture-webgpu-single-queue",
+      "path": "build/async-timing-samples/webgpu/fixture-webgpu-single-queue/timing-sample.json",
+      "schema": "schemas/render-graph/async-timing-samples.schema.json",
+      "sampleOutputReady": false,
+      "asyncDefaultAllowed": false
+    }
+  ]
+}

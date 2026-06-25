@@ -1,0 +1,69 @@
+{
+  "$schema": "schemas/render-graph/async-timing-evidence-capture.schema.json",
+  "graph": "bootstrap-render-graph",
+  "sourceCapturePlan": "data/render-graph/async-timing-evidence-capture.json",
+  "sourceTruthTable": "data/render-graph/async-device-truth-table.json",
+  "sourceIdentityCapture": "data/render-graph/async-device-identity-capture.json",
+  "capturePolicy": {
+    "dryRunOnly": true,
+    "allowUnknownDevices": true,
+    "unknownDeviceMode": "fallback",
+    "backendAsyncExecutionEnabled": false,
+    "measurementExecutionEnabled": false,
+    "writesTruthTableRows": false
+  },
+  "requiredTruthTableEvidence": [
+    "device-identity",
+    "driver-version",
+    "queue-family-topology",
+    "gpu-timing",
+    "cpu-timing",
+    "regression-window"
+  ],
+  "prerequisiteEvidence": [
+    "device-identity",
+    "driver-version",
+    "queue-family-topology"
+  ],
+  "capturedEvidence": [
+    "gpu-timing",
+    "cpu-timing",
+    "regression-window"
+  ],
+  "backendRows": [
+    {
+      "backend": "vulkan",
+      "captureMode": "dry-run",
+      "gpuTimingSource": "VkQueryPool timestamp queries",
+      "cpuTimingSource": "host monotonic frame phase timer",
+      "regressionWindowSource": "quality gate scenario timing history",
+      "measurementOutputReady": false,
+      "outputRowReady": false,
+      "asyncDefaultAllowed": false
+    },
+    {
+      "backend": "dx12",
+      "captureMode": "dry-run",
+      "gpuTimingSource": "D3D12 timestamp query heap",
+      "cpuTimingSource": "host monotonic frame phase timer",
+      "regressionWindowSource": "quality gate scenario timing history",
+      "measurementOutputReady": false,
+      "outputRowReady": false,
+      "asyncDefaultAllowed": false
+    },
+    {
+      "backend": "webgpu",
+      "captureMode": "dry-run",
+      "gpuTimingSource": "WebGPU timestamp query when available",
+      "cpuTimingSource": "browser performance timeline",
+      "regressionWindowSource": "browser scenario timing history",
+      "measurementOutputReady": false,
+      "outputRowReady": false,
+      "asyncDefaultAllowed": false
+    }
+  ],
+  "captureRowCount": 3,
+  "measurementOutputReadyCount": 0,
+  "outputRowReadyCount": 0,
+  "asyncDefaultAllowed": false
+}

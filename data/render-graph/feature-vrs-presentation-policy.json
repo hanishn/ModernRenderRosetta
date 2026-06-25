@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/render-graph/feature-vrs-presentation-policy.schema.json",
+  "markdown": {
+    "title": "Feature VRS Acceptance Report",
+    "intro": "Generated from roadmap, VRS policy artifacts, VRS-disabled fixture artifacts, and quality-gate evidence. Do not hand-edit.",
+    "sections": {
+      "gates": "Gates",
+      "counts": "Counts",
+      "artifacts": "Artifacts",
+      "errors": "Errors"
+    },
+    "labels": {
+      "status": "Status",
+      "feature": "Feature",
+      "roadmapStatus": "Roadmap status",
+      "readyToAccept": "Ready to accept",
+      "runtimeImageQualityBehaviorChanged": "Runtime image-quality behavior changed",
+      "runtimeVrsBehaviorChanged": "Runtime VRS behavior changed",
+      "runtimeReadyPolicyBackends": "Runtime-ready policy backends",
+      "runtimeReadyFixtureBackends": "Runtime-ready fixture backends"
+    },
+    "tables": {
+      "gates": ["Gate", "Status", "Evidence", "Repro command"]
+    }
+  },
+  "cliSummary": {
+    "fields": [
+      {"key": "status", "source": "status.pass"},
+      {"key": "checked", "source": "args.check"},
+      {"key": "report", "source": "artifact.report"},
+      {"key": "markdown", "source": "artifact.markdown"},
+      {"key": "readyToAccept", "source": "feature.readyToAccept"},
+      {"key": "runtimeImageQualityBehaviorChanged", "source": "feature.runtimeImageQualityBehaviorChanged"},
+      {"key": "runtimeVrsBehaviorChanged", "source": "feature.runtimeVrsBehaviorChanged"},
+      {"key": "runtimeReadyCapabilityRows", "source": "feature.runtimeReadyCapabilityRows"},
+      {"key": "runtimeReadyVisualCorrectnessRows", "source": "feature.runtimeReadyVisualCorrectnessRows"},
+      {"key": "runtimeReadyPolicyBackends", "source": "feature.runtimeReadyPolicyBackends"},
+      {"key": "runtimeReadyFixtureRows", "source": "feature.runtimeReadyFixtureRows"},
+      {"key": "runtimeReadyFixtureBackends", "source": "feature.runtimeReadyFixtureBackends"},
+      {"key": "gates", "source": "gates.sorted"}
+    ]
+  }
+}

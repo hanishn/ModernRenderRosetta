@@ -1,0 +1,126 @@
+{
+  "name": "headless-clear-color-pilot",
+  "feature": "Feature pilot: headless GPU renders with a runtime clear color while preserving diagnostics, screenshot output, and clean teardown.",
+  "render": {
+    "mode": "headless-gpu",
+    "scene": "triangle",
+    "frames": 3,
+    "width": 640,
+    "height": 480,
+    "requireScreenshot": true,
+    "clearColor": "0.18,0.05,0.22"
+  },
+  "expectations": {
+    "events": [
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "Clear color: 0.180000,0.050000,0.220000"
+      },
+      {
+        "category": "renderer.device.adapter",
+        "severity": "Info",
+        "messageContains": "GPU device selected",
+        "context": {
+          "device": {
+            "event": "selected",
+            "graphics": true,
+            "present": false
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "GPU: wrote offscreen readback screenshot",
+        "context": {
+          "screenshot": {
+            "event": "image-written",
+            "captureKind": "headless-final",
+            "sequence": 0,
+            "width": 640,
+            "height": 480,
+            "readback": true,
+            "metadata": true
+          }
+        }
+      },
+      {
+        "category": "renderer.resource.memory",
+        "severity": "Info",
+        "messageContains": "GPU memory summary: headless-shutdown",
+        "context": {
+          "resource": {
+            "type": "allocator"
+          },
+          "memory": {
+            "event": "headless-shutdown",
+            "budgetAvailable": true
+          }
+        }
+      },
+      {
+        "category": "app.lifecycle",
+        "severity": "Info",
+        "messageContains": "Live resources: 0",
+        "context": {
+          "lifecycle": {
+            "state": "live-resource-summary",
+            "liveResources": 0
+          }
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "triangle.ppm",
+        "minBytes": 1000
+      },
+      {
+        "path": "triangle.json",
+        "minBytes": 100,
+        "jsonContains": {
+          "contracts": {
+            "frameGraphPass": "scene-color-depth",
+            "renderGraphPass": "scene-color-pass",
+            "renderGraphMapped": true,
+            "asyncScheduler": {
+              "pass": "stats-prepare",
+              "queue": "compute",
+              "fallbackQueue": "graphics",
+              "mode": "fallback",
+              "asyncEnabledByDefault": false,
+              "reason": "Stats preparation remains an async architecture candidate, not a default async runtime path, until measured evidence exists.",
+              "requiresDeviceTruthTable": true,
+              "requiresGpuTiming": true,
+              "requiresCpuTiming": true,
+              "regressionWindow": "future-ci-matrix"
+            }
+          }
+        }
+      }
+    ],
+    "negative": {
+      "noSeverityAtOrAbove": [
+        "Error"
+      ],
+      "messageNotContains": [
+        "Vulkan validation:",
+        "validation error",
+        "device lost",
+        "Live resources: 1",
+        "leak"
+      ],
+      "noValidationMessages": true
+    }
+  },
+  "log": {
+    "minSeverity": "debug"
+  },
+  "report": {
+    "lastEvents": 24,
+    "hints": [
+      "This is the first feature-readiness pilot; inspect clear color logs and screenshot metadata together."
+    ]
+  }
+}

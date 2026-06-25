@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/roadmap/schema-stubs.schema.json",
+  "schemaStubs": {
+    "capabilityTruthTable": {
+      "schemaPath": "schemas/roadmap/capability-truth-table.schema.json",
+      "purpose": "Future vendor/device/driver/API observations, policy overrides, provenance, expiry, and retest dates.",
+      "requiredFields": ["vendorId", "deviceId", "driverVersion", "api", "observedCapabilities", "evidence", "policyOverrides", "provenance", "retestDate"]
+    },
+    "artifactManifest": {
+      "schemaPath": "schemas/roadmap/reference-artifact-manifest.schema.json",
+      "purpose": "Future golden screenshots, perf traces, hashes, backend/platform metadata, tolerance profiles, and update policy.",
+      "requiredFields": ["id", "kind", "path", "sha256", "backend", "platform", "toleranceProfile", "updatePolicy"]
+    },
+    "shaderInterface": {
+      "schemaPath": "schemas/roadmap/shader-interface.schema.json",
+      "purpose": "Future canonical shader contracts for bind groups/descriptors, vertex layouts, entry points, variants, HLSL/WGSL targets, and reflection expectations.",
+      "requiredFields": ["id", "entryPoints", "bindings", "vertexLayouts", "targets", "variants", "reflectionExpectations"]
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "$schema": "schemas/qa/quality-gate-contract-step-requirements.schema.json",
+  "requirements": [
+    {
+      "id": "contractFixtureSchema",
+      "command": [
+        "tools/quality_gate_contract_fixtures.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/quality_gate_contract_fixtures.py --check",
+      "order": 10,
+      "requiredInQualityGate": true,
+      "publishesContractEvidence": true,
+      "includedInFixtureHealth": true,
+      "purpose": "Validate the shared fixture data used by quality gate contract evidence tests."
+    },
+    {
+      "id": "contractFixtureCommands",
+      "command": [
+        "tools/quality_gate_contract_fixtures.py",
+        "--check-fixture-commands"
+      ],
+      "projectedCommand": "tools/quality_gate_contract_fixtures.py --check-fixture-commands",
+      "order": 15,
+      "requiredInQualityGate": true,
+      "publishesContractEvidence": false,
+      "includedInFixtureHealth": true,
+      "purpose": "Validate fixture command arrays and projected commands against shared contract-step data."
+    },
+    {
+      "id": "contractFixtureSchemaCommands",
+      "command": [
+        "tools/quality_gate_contract_fixtures.py",
+        "--check-fixture-schema-commands"
+      ],
+      "projectedCommand": "tools/quality_gate_contract_fixtures.py --check-fixture-schema-commands",
+      "order": 17,
+      "requiredInQualityGate": true,
+      "publishesContractEvidence": false,
+      "includedInFixtureHealth": true,
+      "purpose": "Validate fixture schema command enums against shared contract-step data."
+    },
+    {
+      "id": "contractEvidenceHelperSchemaParity",
+      "command": [
+        "tools/quality_gate_contract_fixtures.py",
+        "--check-parity"
+      ],
+      "projectedCommand": "tools/quality_gate_contract_fixtures.py --check-parity",
+      "order": 20,
+      "requiredInQualityGate": true,
+      "publishesContractEvidence": false,
+      "includedInFixtureHealth": true,
+      "purpose": "Validate parity between fixture data, helper projections, and the shared contract-evidence schema."
+    },
+    {
+      "id": "contractEvidenceSchemaCommands",
+      "command": [
+        "tools/quality_gate_contract_fixtures.py",
+        "--check-schema-commands"
+      ],
+      "projectedCommand": "tools/quality_gate_contract_fixtures.py --check-schema-commands",
+      "order": 25,
+      "requiredInQualityGate": true,
+      "publishesContractEvidence": false,
+      "includedInFixtureHealth": true,
+      "purpose": "Validate quality-gate contract evidence schema command enums against shared contract-step data."
+    },
+    {
+      "id": "contractFixtureHealth",
+      "command": [
+        "tools/quality_gate_contract_fixtures.py",
+        "--check-health"
+      ],
+      "projectedCommand": "tools/quality_gate_contract_fixtures.py --check-health",
+      "order": 27,
+      "requiredInQualityGate": true,
+      "publishesContractEvidence": false,
+      "includedInFixtureHealth": false,
+      "purpose": "Validate aggregate quality-gate contract fixture health across all focused fixture checks."
+    },
+    {
+      "id": "contractFixtureHealthSchema",
+      "command": [
+        "tools/quality_gate_contract_fixtures.py",
+        "--check-health-schema"
+      ],
+      "projectedCommand": "tools/quality_gate_contract_fixtures.py --check-health-schema",
+      "order": 28,
+      "requiredInQualityGate": true,
+      "publishesContractEvidence": false,
+      "includedInFixtureHealth": false,
+      "purpose": "Validate aggregate fixture health schema expectations against shared contract-step membership data."
+    },
+    {
+      "id": "contractFixtureHealthSchemaGenerated",
+      "command": [
+        "tools/quality_gate_contract_fixtures.py",
+        "--generate-health-schema",
+        "--check-generated"
+      ],
+      "projectedCommand": "tools/quality_gate_contract_fixtures.py --generate-health-schema --check-generated",
+      "order": 29,
+      "requiredInQualityGate": true,
+      "publishesContractEvidence": false,
+      "includedInFixtureHealth": false,
+      "purpose": "Validate the aggregate fixture health schema is generated from shared contract-step data."
+    },
+    {
+      "id": "schemaRefInventory",
+      "command": [
+        "tools/check_report_contract.py",
+        "--check-schema-refs"
+      ],
+      "projectedCommand": "tools/check_report_contract.py --check-schema-refs",
+      "order": 30,
+      "requiredInQualityGate": true,
+      "publishesContractEvidence": true,
+      "includedInFixtureHealth": false,
+      "purpose": "Validate the supported schema-ref inventory for quality gate report and manifest schemas."
+    },
+    {
+      "id": "reportContract",
+      "command": [
+        "tools/check_report_contract.py"
+      ],
+      "projectedCommand": "tools/check_report_contract.py",
+      "order": 40,
+      "requiredInQualityGate": true,
+      "publishesContractEvidence": false,
+      "includedInFixtureHealth": false,
+      "purpose": "Validate generated quality gate reports, run manifests, and scenario batch reports against their contracts."
+    },
+    {
+      "id": "contractStepRequirementsSchemaGenerated",
+      "command": [
+        "tools/quality_gate_contract_steps.py",
+        "--generate-schema",
+        "--check-generated"
+      ],
+      "projectedCommand": "tools/quality_gate_contract_steps.py --generate-schema --check-generated",
+      "order": 45,
+      "requiredInQualityGate": true,
+      "publishesContractEvidence": false,
+      "includedInFixtureHealth": false,
+      "purpose": "Validate the contract-step requirements schema is generated from shared requirement data."
+    }
+  ]
+}

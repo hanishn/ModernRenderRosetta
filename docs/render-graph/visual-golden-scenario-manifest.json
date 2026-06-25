@@ -1,0 +1,134 @@
+{
+  "$schema": "schemas/render-graph/visual-golden-scenario-manifest.schema.json",
+  "id": "phase-4-visual-golden-scenario-manifest",
+  "sourceManifest": "data/render-graph/visual-golden-scenario-manifest.json",
+  "sourceInventory": "docs/render-graph/commercial-visual-baseline-inventory.json",
+  "policy": {
+    "runtimeVisualBehaviorChanged": false,
+    "dataDrivenGoldenScenariosRequired": true,
+    "webgpuParityRequired": true,
+    "broadHardwareOnly": true,
+    "generatedRuntimeHeaderChangeAllowed": false
+  },
+  "tolerancePolicy": {
+    "id": "phase-4-initial-visual-golden-tolerance",
+    "metric": "rgba8-perceptual-delta",
+    "maxMeanDelta": 1.5,
+    "maxPixelDelta": 8,
+    "maxFailingPixelRatio": 0.001,
+    "webgpuCompatible": true,
+    "runtimeImplementationReady": false
+  },
+  "goldenScenarios": [
+    {
+      "id": "golden-materials-baseline",
+      "visualCategory": "materials",
+      "scene": "pbr-material-turntable",
+      "expectedOutput": "build/visual-goldens/materials-baseline.rgba8.png",
+      "requiredBackends": [
+        "vulkan",
+        "dx12",
+        "webgpu"
+      ],
+      "planned": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "golden-lighting-baseline",
+      "visualCategory": "lighting",
+      "scene": "directional-punctual-lighting",
+      "expectedOutput": "build/visual-goldens/lighting-baseline.rgba8.png",
+      "requiredBackends": [
+        "vulkan",
+        "dx12",
+        "webgpu"
+      ],
+      "planned": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "golden-shadow-baseline",
+      "visualCategory": "shadows",
+      "scene": "single-cascade-shadow-map",
+      "expectedOutput": "build/visual-goldens/shadow-baseline.rgba8.png",
+      "requiredBackends": [
+        "vulkan",
+        "dx12",
+        "webgpu"
+      ],
+      "planned": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "golden-hdr-post-baseline",
+      "visualCategory": "hdr-post",
+      "scene": "hdr-tonemap-bloom-exposure",
+      "expectedOutput": "build/visual-goldens/hdr-post-baseline.rgba8.png",
+      "requiredBackends": [
+        "vulkan",
+        "dx12",
+        "webgpu"
+      ],
+      "planned": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "golden-integrated-baseline",
+      "visualCategory": "golden-tests",
+      "scene": "integrated-commercial-baseline",
+      "expectedOutput": "build/visual-goldens/integrated-baseline.rgba8.png",
+      "requiredBackends": [
+        "vulkan",
+        "dx12",
+        "webgpu"
+      ],
+      "planned": true,
+      "runtimeImplementationReady": false
+    }
+  ],
+  "backendCoverageRows": [
+    {
+      "backend": "vulkan",
+      "coverageRole": "reference",
+      "requiredScenarioCount": 5,
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "dx12",
+      "coverageRole": "architecture-parity-validator",
+      "requiredScenarioCount": 5,
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "webgpu",
+      "coverageRole": "product-baseline",
+      "requiredScenarioCount": 5,
+      "runtimeImplementationReady": false
+    }
+  ],
+  "counts": {
+    "goldenScenarios": 5,
+    "visualCategoriesCovered": 5,
+    "backendCoverageRows": 3,
+    "plannedScenarios": 5,
+    "runtimeReadyScenarios": 0,
+    "runtimeReadyBackends": 0
+  },
+  "validationGates": [
+    {
+      "id": "visual-baseline-goldens",
+      "status": "planned",
+      "evidence": "Every Phase 4 visual category has a planned golden scenario row."
+    },
+    {
+      "id": "webgpu-parity",
+      "status": "planned",
+      "evidence": "Every golden scenario requires Vulkan, D3D12, and WebGPU backend coverage."
+    },
+    {
+      "id": "runtime-unchanged",
+      "status": "pass",
+      "evidence": "This manifest does not change runtime rendering behavior."
+    }
+  ]
+}

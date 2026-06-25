@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/render-graph/phase5-content-pipeline-foundation-presentation-policy.schema.json",
+  "markdown": {
+    "title": "Phase 5 Content Pipeline Foundation Acceptance Report",
+    "intro": "Generated from roadmap, Phase 5 content-pipeline artifacts, and quality-gate evidence. Do not hand-edit.",
+    "sections": {
+      "gates": "Gates",
+      "counts": "Counts",
+      "artifacts": "Artifacts",
+      "errors": "Errors"
+    },
+    "labels": {
+      "status": "Status",
+      "milestone": "Milestone",
+      "roadmapStatus": "Roadmap status",
+      "readyToAccept": "Ready to accept",
+      "runtimeAssetLoadingBehaviorChanged": "Runtime asset loading behavior changed",
+      "runtimeReadyBackends": "Runtime-ready backends"
+    },
+    "tables": {
+      "gates": ["Gate", "Status", "Evidence", "Repro command"]
+    }
+  },
+  "cliSummary": {
+    "fields": [
+      {"key": "status", "source": "status.pass"},
+      {"key": "checked", "source": "args.check"},
+      {"key": "report", "source": "artifact.report"},
+      {"key": "markdown", "source": "artifact.markdown"},
+      {"key": "readyToAccept", "source": "milestone.readyToAccept"},
+      {"key": "runtimeAssetLoadingBehaviorChanged", "source": "milestone.runtimeAssetLoadingBehaviorChanged"},
+      {"key": "runtimeReadySourceCategories", "source": "milestone.runtimeReadySourceCategories"},
+      {"key": "runtimeReadyDerivedCategories", "source": "milestone.runtimeReadyDerivedCategories"},
+      {"key": "runtimeReadyBackends", "source": "milestone.runtimeReadyBackends"},
+      {"key": "runtimeReadyToolInputs", "source": "milestone.runtimeReadyToolInputs"},
+      {"key": "runtimeReadyBuildRows", "source": "milestone.runtimeReadyBuildRows"},
+      {"key": "runtimeReadyHashRows", "source": "milestone.runtimeReadyHashRows"},
+      {"key": "runtimeReadyReportRows", "source": "milestone.runtimeReadyReportRows"},
+      {"key": "runtimeReadySampleReports", "source": "milestone.runtimeReadySampleReports"},
+      {"key": "gates", "source": "gates.sorted"}
+    ]
+  }
+}

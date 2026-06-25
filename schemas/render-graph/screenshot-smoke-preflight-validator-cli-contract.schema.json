@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Screenshot Smoke Preflight Validator CLI Contract",
+  "type": "object",
+  "required": ["$schema", "id", "sourceContract", "sourceValidatorContract", "roadmap", "policy", "cliRows", "counts"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceContract": {"type": "string", "minLength": 1},
+    "sourceValidatorContract": {"type": "string", "minLength": 1},
+    "roadmap": {"type": "object"},
+    "policy": {"type": "object"},
+    "cliRows": {"type": "array", "minItems": 4},
+    "counts": {
+      "type": "object",
+      "required": ["cliRows", "positiveCliRows", "negativeCliRows", "expectedErrorRows", "runtimeBehaviorChanged", "executableCliRows", "artifactWriteRowsEnabled", "validatorResultRowsConsumed"],
+      "properties": {
+        "cliRows": {"type": "integer", "minimum": 4},
+        "positiveCliRows": {"type": "integer", "minimum": 2},
+        "negativeCliRows": {"type": "integer", "minimum": 2},
+        "expectedErrorRows": {"type": "integer", "minimum": 2},
+        "runtimeBehaviorChanged": {"const": false},
+        "executableCliRows": {"const": 0},
+        "artifactWriteRowsEnabled": {"const": 0},
+        "validatorResultRowsConsumed": {"type": "integer", "minimum": 12}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

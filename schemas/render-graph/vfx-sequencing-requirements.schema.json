@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VFX Sequencing Requirements",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "sourceInventory",
+    "roadmap",
+    "policy",
+    "requirementRows",
+    "sequenceSchemaFields",
+    "trackTypeRows",
+    "backendParityRows",
+    "counts",
+    "readinessGates"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceInventory": {"type": "string", "minLength": 1},
+    "roadmap": {"type": "object"},
+    "policy": {"type": "object"},
+    "requirementRows": {"type": "array", "minItems": 1},
+    "sequenceSchemaFields": {"type": "array", "minItems": 1},
+    "trackTypeRows": {"type": "array", "minItems": 1},
+    "backendParityRows": {"type": "array", "minItems": 3},
+    "counts": {
+      "type": "object",
+      "required": [
+        "requirementRows",
+        "sequenceSchemaFields",
+        "requiredSequenceSchemaFields",
+        "humanTweakableSequenceFields",
+        "trackTypeRows",
+        "deterministicTrackTypes",
+        "backendParityRows",
+        "asyncMeasuredOnlyBackends",
+        "runtimeReadyRequirements",
+        "runtimeReadySequenceFields",
+        "runtimeReadyTrackTypes",
+        "runtimeReadyBackends"
+      ],
+      "properties": {
+        "requirementRows": {"type": "integer", "minimum": 5},
+        "sequenceSchemaFields": {"type": "integer", "minimum": 8},
+        "requiredSequenceSchemaFields": {"type": "integer", "minimum": 8},
+        "humanTweakableSequenceFields": {"type": "integer", "minimum": 8},
+        "trackTypeRows": {"type": "integer", "minimum": 5},
+        "deterministicTrackTypes": {"type": "integer", "minimum": 5},
+        "backendParityRows": {"type": "integer", "minimum": 3},
+        "asyncMeasuredOnlyBackends": {"type": "integer", "minimum": 3},
+        "runtimeReadyRequirements": {"const": 0},
+        "runtimeReadySequenceFields": {"const": 0},
+        "runtimeReadyTrackTypes": {"const": 0},
+        "runtimeReadyBackends": {"const": 0}
+      },
+      "additionalProperties": false
+    },
+    "readinessGates": {"type": "array", "minItems": 1}
+  },
+  "additionalProperties": false
+}

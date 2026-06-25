@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/render-graph/phase6-visibility-gpu-work-submission-presentation-policy.schema.json",
+  "markdown": {
+    "title": "Phase 6 Visibility GPU Work Submission Acceptance Report",
+    "intro": "Generated from roadmap, Phase 6 visibility/GPU-work artifacts, and quality-gate evidence. Do not hand-edit.",
+    "sections": {
+      "gates": "Gates",
+      "counts": "Counts",
+      "artifacts": "Artifacts",
+      "errors": "Errors"
+    },
+    "labels": {
+      "status": "Status",
+      "milestone": "Milestone",
+      "roadmapStatus": "Roadmap status",
+      "readyToAccept": "Ready to accept",
+      "runtimeVisibilityBehaviorChanged": "Runtime visibility behavior changed",
+      "runtimeSubmissionBehaviorChanged": "Runtime submission behavior changed",
+      "runtimeTelemetryBehaviorChanged": "Runtime telemetry behavior changed",
+      "runtimeReadyTelemetryBackends": "Runtime-ready telemetry backends"
+    },
+    "tables": {
+      "gates": ["Gate", "Status", "Evidence", "Repro command"]
+    }
+  },
+  "cliSummary": {
+    "fields": [
+      {"key": "status", "source": "status.pass"},
+      {"key": "checked", "source": "args.check"},
+      {"key": "report", "source": "artifact.report"},
+      {"key": "markdown", "source": "artifact.markdown"},
+      {"key": "readyToAccept", "source": "milestone.readyToAccept"},
+      {"key": "runtimeVisibilityBehaviorChanged", "source": "milestone.runtimeVisibilityBehaviorChanged"},
+      {"key": "runtimeSubmissionBehaviorChanged", "source": "milestone.runtimeSubmissionBehaviorChanged"},
+      {"key": "runtimeTelemetryBehaviorChanged", "source": "milestone.runtimeTelemetryBehaviorChanged"},
+      {"key": "runtimeReadyVisibilityCategories", "source": "milestone.runtimeReadyVisibilityCategories"},
+      {"key": "runtimeReadySubmissionWorkItems", "source": "milestone.runtimeReadySubmissionWorkItems"},
+      {"key": "runtimeReadyTelemetryRows", "source": "milestone.runtimeReadyTelemetryRows"},
+      {"key": "runtimeReadyInventoryBackends", "source": "milestone.runtimeReadyInventoryBackends"},
+      {"key": "runtimeReadyFixtureRows", "source": "milestone.runtimeReadyFixtureRows"},
+      {"key": "runtimeReadyFixtureBackends", "source": "milestone.runtimeReadyFixtureBackends"},
+      {"key": "runtimeReadyTelemetryMetricRows", "source": "milestone.runtimeReadyTelemetryMetricRows"},
+      {"key": "runtimeReadyTelemetryBackends", "source": "milestone.runtimeReadyTelemetryBackends"},
+      {"key": "gates", "source": "gates.sorted"}
+    ]
+  }
+}

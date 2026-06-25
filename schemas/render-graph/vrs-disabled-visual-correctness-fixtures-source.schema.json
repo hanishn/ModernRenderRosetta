@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VRS Disabled Visual Correctness Fixtures Source",
+  "type": "object",
+  "required": ["$schema", "id", "sourcePolicy", "policy", "fixtureRows", "backendParityRows", "readinessGates"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourcePolicy": {"type": "string", "minLength": 1},
+    "policy": {
+      "type": "object",
+      "required": [
+        "runtimeImageQualityBehaviorChanged",
+        "runtimeVrsBehaviorChanged",
+        "fixturesAreRuntimeAuthoritative",
+        "deterministicFixturesRequired",
+        "vrsDisabledBaselineRequired",
+        "fullRateShadingRequired",
+        "backendParityRequired",
+        "webgpuProductBaselineRequired",
+        "commercialShippingFeaturesOnly"
+      ],
+      "properties": {
+        "runtimeImageQualityBehaviorChanged": {"type": "boolean"},
+        "runtimeVrsBehaviorChanged": {"type": "boolean"},
+        "fixturesAreRuntimeAuthoritative": {"type": "boolean"},
+        "deterministicFixturesRequired": {"type": "boolean"},
+        "vrsDisabledBaselineRequired": {"type": "boolean"},
+        "fullRateShadingRequired": {"type": "boolean"},
+        "backendParityRequired": {"type": "boolean"},
+        "webgpuProductBaselineRequired": {"type": "boolean"},
+        "commercialShippingFeaturesOnly": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "fixtureRows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "visualCorrectnessRow", "scenario", "vrsDisabled", "fullRateShading", "deterministic", "runtimeImplementationReady"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "visualCorrectnessRow": {"type": "string", "minLength": 1},
+          "scenario": {"type": "string", "minLength": 1},
+          "vrsDisabled": {"type": "boolean"},
+          "fullRateShading": {"type": "boolean"},
+          "deterministic": {"type": "boolean"},
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "backendParityRows": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["backend", "parityRole", "requiredFixtureOutput", "fallbackWhenUnavailable", "runtimeImplementationReady"],
+        "properties": {
+          "backend": {"enum": ["vulkan", "dx12", "webgpu"]},
+          "parityRole": {"type": "string", "minLength": 1},
+          "requiredFixtureOutput": {"type": "string", "minLength": 1},
+          "fallbackWhenUnavailable": {"type": "string", "minLength": 1},
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "readinessGates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "evidence"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "status": {"enum": ["planned", "pass", "fail"]},
+          "evidence": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

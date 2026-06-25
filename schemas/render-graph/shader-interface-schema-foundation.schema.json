@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shader Interface Schema Foundation",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "sourceFoundation",
+    "sourceInventory",
+    "resourceBindingContract",
+    "policy",
+    "shaderInterfaces",
+    "descriptorBindings",
+    "vertexInputs",
+    "backendReflection",
+    "counts",
+    "validationGates"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceFoundation": {"type": "string", "minLength": 1},
+    "sourceInventory": {"type": "string", "minLength": 1},
+    "resourceBindingContract": {"type": "string", "minLength": 1},
+    "policy": {"type": "object"},
+    "shaderInterfaces": {"type": "array", "minItems": 1},
+    "descriptorBindings": {"type": "array", "minItems": 1},
+    "vertexInputs": {"type": "array", "minItems": 1},
+    "backendReflection": {"type": "array", "minItems": 3},
+    "counts": {
+      "type": "object",
+      "required": [
+        "shaderInterfaces",
+        "descriptorBindings",
+        "vertexInputs",
+        "backendReflectionRows",
+        "runtimeReadyInterfaces",
+        "runtimeReadyReflectionBackends",
+        "webgpuCompatibleDescriptorBindings",
+        "webgpuCompatibleVertexInputs"
+      ],
+      "properties": {
+        "shaderInterfaces": {"type": "integer", "minimum": 1},
+        "descriptorBindings": {"type": "integer", "minimum": 1},
+        "vertexInputs": {"type": "integer", "minimum": 1},
+        "backendReflectionRows": {"type": "integer", "minimum": 3},
+        "runtimeReadyInterfaces": {"const": 0},
+        "runtimeReadyReflectionBackends": {"const": 0},
+        "webgpuCompatibleDescriptorBindings": {"type": "integer", "minimum": 1},
+        "webgpuCompatibleVertexInputs": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "validationGates": {"type": "array", "minItems": 1}
+  },
+  "additionalProperties": false
+}

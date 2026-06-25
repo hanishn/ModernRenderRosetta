@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schemas/render-graph/phase2-resource-binding-architecture-presentation-policy.schema.json",
+  "markdown": {
+    "title": "Phase 2 Resource Binding Architecture Acceptance Report",
+    "intro": "Generated from roadmap, resource binding, contract surface, and quality-gate evidence. Do not hand-edit.",
+    "sections": {
+      "gates": "Gates",
+      "counts": "Counts",
+      "artifacts": "Artifacts",
+      "errors": "Errors"
+    },
+    "labels": {
+      "status": "Status",
+      "milestone": "Milestone",
+      "roadmapStatus": "Roadmap status",
+      "readyToAccept": "Ready to accept",
+      "runtimeBindingBehaviorChanged": "Runtime binding behavior changed",
+      "runtimeReadyBackends": "Runtime-ready backends",
+      "overBudgetRows": "Over-budget rows"
+    },
+    "tables": {
+      "gates": ["Gate", "Status", "Evidence", "Repro command"]
+    }
+  },
+  "cliSummary": {
+    "fields": [
+      {"key": "status", "source": "status.pass"},
+      {"key": "checked", "source": "args.check"},
+      {"key": "report", "source": "artifact.report"},
+      {"key": "markdown", "source": "artifact.markdown"},
+      {"key": "readyToAccept", "source": "milestone.readyToAccept"},
+      {"key": "runtimeBindingBehaviorChanged", "source": "milestone.runtimeBindingBehaviorChanged"},
+      {"key": "runtimeReadyBackends", "source": "milestone.runtimeReadyBackends"},
+      {"key": "overBudgetRows", "source": "milestone.overBudgetRows"},
+      {"key": "gates", "source": "gates.sorted"}
+    ]
+  }
+}

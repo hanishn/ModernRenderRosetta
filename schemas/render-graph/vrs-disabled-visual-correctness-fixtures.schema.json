@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VRS Disabled Visual Correctness Fixtures",
+  "type": "object",
+  "required": ["$schema", "id", "sourceManifest", "sourcePolicy", "policy", "fixtureRows", "backendParityRows", "counts", "readinessGates"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceManifest": {"type": "string", "minLength": 1},
+    "sourcePolicy": {"type": "string", "minLength": 1},
+    "policy": {"type": "object"},
+    "fixtureRows": {"type": "array"},
+    "backendParityRows": {"type": "array"},
+    "counts": {
+      "type": "object",
+      "required": [
+        "fixtureRows",
+        "visualCorrectnessRowsCovered",
+        "backendParityRows",
+        "deterministicFixtureRows",
+        "vrsDisabledFixtureRows",
+        "fullRateFixtureRows",
+        "fallbackBackendRows",
+        "runtimeReadyFixtureRows",
+        "runtimeReadyBackends"
+      ],
+      "properties": {
+        "fixtureRows": {"type": "integer", "minimum": 5},
+        "visualCorrectnessRowsCovered": {"type": "integer", "minimum": 5},
+        "backendParityRows": {"type": "integer", "minimum": 3},
+        "deterministicFixtureRows": {"type": "integer", "minimum": 5},
+        "vrsDisabledFixtureRows": {"type": "integer", "minimum": 5},
+        "fullRateFixtureRows": {"type": "integer", "minimum": 5},
+        "fallbackBackendRows": {"type": "integer", "minimum": 3},
+        "runtimeReadyFixtureRows": {"const": 0},
+        "runtimeReadyBackends": {"const": 0}
+      },
+      "additionalProperties": false
+    },
+    "readinessGates": {"type": "array"}
+  },
+  "additionalProperties": false
+}

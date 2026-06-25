@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schemas/render-graph/phase1-frame-graph-foundation-presentation-policy.schema.json",
+  "markdown": {
+    "title": "Phase 1 Frame Graph Foundation Acceptance Report",
+    "intro": "Generated from roadmap, render-graph, scenario, runtime, and quality-gate evidence. Do not hand-edit.",
+    "sections": {
+      "gates": "Gates",
+      "counts": "Counts",
+      "artifacts": "Artifacts",
+      "errors": "Errors"
+    },
+    "labels": {
+      "status": "Status",
+      "milestone": "Milestone",
+      "roadmapStatus": "Roadmap status",
+      "readyToAccept": "Ready to accept"
+    },
+    "tables": {
+      "gates": ["Gate", "Status", "Evidence", "Repro command"]
+    }
+  },
+  "cliSummary": {
+    "fields": [
+      {"key": "status", "source": "status.pass"},
+      {"key": "checked", "source": "args.check"},
+      {"key": "report", "source": "artifact.report"},
+      {"key": "markdown", "source": "artifact.markdown"},
+      {"key": "readyToAccept", "source": "milestone.readyToAccept"},
+      {"key": "gates", "source": "gates.sorted"}
+    ]
+  }
+}

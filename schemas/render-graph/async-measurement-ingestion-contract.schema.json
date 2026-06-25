@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Async Measurement Ingestion Contract",
+  "type": "object",
+  "required": [
+    "$schema",
+    "graph",
+    "sourceContract",
+    "sourceTimingSampleManifest",
+    "sourceTruthTable",
+    "ingestionPolicy",
+    "inputs",
+    "outputs",
+    "requiredValidationGates",
+    "backendRows",
+    "ingestionReadyCount",
+    "measurementRowsAcceptedCount",
+    "truthTablePatchReadyCount",
+    "asyncDefaultAllowed"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "graph": {"type": "string", "minLength": 1},
+    "sourceContract": {"type": "string", "minLength": 1},
+    "sourceTimingSampleManifest": {"type": "string", "minLength": 1},
+    "sourceTruthTable": {"type": "string", "minLength": 1},
+    "ingestionPolicy": {
+      "type": "object",
+      "required": [
+        "dryRunOnly",
+        "runtimeWritesEnabled",
+        "measurementExecutionEnabled",
+        "writesTruthTableRows",
+        "asyncDefaultAllowed",
+        "allowUnknownDevices",
+        "unknownDeviceMode"
+      ],
+      "properties": {
+        "dryRunOnly": {"type": "boolean"},
+        "runtimeWritesEnabled": {"type": "boolean"},
+        "measurementExecutionEnabled": {"type": "boolean"},
+        "writesTruthTableRows": {"type": "boolean"},
+        "asyncDefaultAllowed": {"type": "boolean"},
+        "allowUnknownDevices": {"type": "boolean"},
+        "unknownDeviceMode": {"enum": ["fallback"]}
+      },
+      "additionalProperties": false
+    },
+    "inputs": {"type": "object"},
+    "outputs": {"type": "object"},
+    "requiredValidationGates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "backendRows": {
+      "type": "array",
+      "minItems": 3,
+      "items": {"$ref": "#/$defs/backendRow"}
+    },
+    "ingestionReadyCount": {"type": "integer", "minimum": 0},
+    "measurementRowsAcceptedCount": {"type": "integer", "minimum": 0},
+    "truthTablePatchReadyCount": {"type": "integer", "minimum": 0},
+    "asyncDefaultAllowed": {"type": "boolean"}
+  },
+  "$defs": {
+    "backendRow": {
+      "type": "object",
+      "required": [
+        "backend",
+        "manifestSampleFilePresent",
+        "timingSamplePresent",
+        "truthTableRequired",
+        "ingestionReady",
+        "measurementRowsAccepted",
+        "truthTablePatchReady",
+        "asyncDefaultAllowed"
+      ],
+      "properties": {
+        "backend": {"enum": ["vulkan", "dx12", "webgpu"]},
+        "manifestSampleFilePresent": {"type": "boolean"},
+        "timingSamplePresent": {"type": "boolean"},
+        "truthTableRequired": {"type": "boolean"},
+        "ingestionReady": {"type": "boolean"},
+        "measurementRowsAccepted": {"type": "boolean"},
+        "truthTablePatchReady": {"type": "boolean"},
+        "asyncDefaultAllowed": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

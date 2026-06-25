@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schemas/render-graph/asset-build-report-schema-foundation-presentation-policy.schema.json",
+  "markdown": {
+    "title": "Asset Build Report Schema Foundation",
+    "intro": "Generated from `data/render-graph/asset-build-report-schema-foundation.json`. Do not hand-edit.",
+    "sections": {
+      "reportFields": "Report Fields",
+      "reportRows": "Report Rows",
+      "backendReportRows": "Backend Report Rows",
+      "validationGates": "Validation Gates"
+    },
+    "labels": {
+      "sourceInventory": "Source inventory",
+      "reproducibleBuildManifest": "Reproducible build manifest",
+      "runtimeAssetLoadingBehaviorChanged": "Runtime asset loading behavior changed"
+    },
+    "tables": {
+      "reportFields": ["Field", "Type", "Required", "Runtime ready"],
+      "reportRows": ["Derived", "Build row", "Report path", "Required fields", "Runtime ready"],
+      "backendReportRows": ["Backend", "Consumer", "Required report rows", "Runtime ready"],
+      "validationGates": ["Gate", "Status", "Evidence"]
+    }
+  },
+  "cliSummary": {
+    "fields": [
+      {"key": "status", "source": "status.pass"},
+      {"key": "checked", "source": "args.check"},
+      {"key": "report", "source": "artifact.report"},
+      {"key": "markdown", "source": "artifact.markdown"},
+      {"key": "reportFields", "source": "counts.reportFields"},
+      {"key": "reportRows", "source": "counts.reportRows"},
+      {"key": "backendReportRows", "source": "counts.backendReportRows"},
+      {"key": "derivedCategoriesCovered", "source": "counts.derivedCategoriesCovered"},
+      {"key": "buildRowsCovered", "source": "counts.buildRowsCovered"},
+      {"key": "runtimeReadyReportRows", "source": "counts.runtimeReadyReportRows"}
+    ]
+  }
+}

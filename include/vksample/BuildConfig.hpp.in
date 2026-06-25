@@ -1,0 +1,3 @@
+#pragma once
+
+#define VKSAMPLE_SHADER_DIR "@SHADER_OUTPUT_DIR@"

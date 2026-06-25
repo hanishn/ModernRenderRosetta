@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VFX Sequence Schema Validation Source",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "sourceRequirements",
+    "roadmap",
+    "policy",
+    "sampleSequenceRows",
+    "timingValidationRows",
+    "easingValidationRows",
+    "compositionPolicyRows",
+    "backendParityRows",
+    "readinessGates"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceRequirements": {"type": "string", "minLength": 1},
+    "roadmap": {
+      "type": "object",
+      "required": ["phase", "requiredAcceptedDependencies", "acceptanceGates"],
+      "properties": {
+        "phase": {"type": "string", "minLength": 1},
+        "requiredAcceptedDependencies": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "acceptanceGates": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      },
+      "additionalProperties": false
+    },
+    "policy": {
+      "type": "object",
+      "required": [
+        "runtimeVfxBehaviorChanged",
+        "sampleSequencesAreRuntimeAuthoritative",
+        "deterministicPlaybackRequired",
+        "dataDrivenTimingRequired",
+        "dataDrivenEasingRequired",
+        "compositionPolicyCoverageRequired",
+        "backendParityRequired",
+        "webgpuProductBaselineRequired",
+        "commercialShippingFeaturesOnly",
+        "researchOnlyFeaturesAllowed"
+      ],
+      "properties": {
+        "runtimeVfxBehaviorChanged": {"type": "boolean"},
+        "sampleSequencesAreRuntimeAuthoritative": {"type": "boolean"},
+        "deterministicPlaybackRequired": {"type": "boolean"},
+        "dataDrivenTimingRequired": {"type": "boolean"},
+        "dataDrivenEasingRequired": {"type": "boolean"},
+        "compositionPolicyCoverageRequired": {"type": "boolean"},
+        "backendParityRequired": {"type": "boolean"},
+        "webgpuProductBaselineRequired": {"type": "boolean"},
+        "commercialShippingFeaturesOnly": {"type": "boolean"},
+        "researchOnlyFeaturesAllowed": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "sampleSequenceRows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "sequenceId", "durationSeconds", "coveredTrackTypes", "coveredSchemaFields", "deterministicPlaybackFixture", "runtimeImplementationReady"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "sequenceId": {"type": "string", "minLength": 1},
+          "durationSeconds": {"type": "number", "exclusiveMinimum": 0},
+          "coveredTrackTypes": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+          "coveredSchemaFields": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+          "deterministicPlaybackFixture": {"type": "string", "minLength": 1},
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "timingValidationRows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "jsonPath", "rule", "failureMode", "runtimeImplementationReady"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "jsonPath": {"type": "string", "minLength": 1},
+          "rule": {"type": "string", "minLength": 1},
+          "failureMode": {"enum": ["reject"]},
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "easingValidationRows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "category", "requiresDataDefinition", "webgpuCompatible", "runtimeImplementationReady"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "category": {"type": "string", "minLength": 1},
+          "requiresDataDefinition": {"type": "boolean"},
+          "webgpuCompatible": {"type": "boolean"},
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "compositionPolicyRows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "blendMode", "sortPolicy", "depthPolicy", "webgpuCompatible", "runtimeImplementationReady"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "blendMode": {"type": "string", "minLength": 1},
+          "sortPolicy": {"type": "string", "minLength": 1},
+          "depthPolicy": {"type": "string", "minLength": 1},
+          "webgpuCompatible": {"type": "boolean"},
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "backendParityRows": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["backend", "parityRole", "requiredOutput", "fallbackWhenAsyncUnavailable", "runtimeImplementationReady"],
+        "properties": {
+          "backend": {"enum": ["vulkan", "dx12", "webgpu"]},
+          "parityRole": {"type": "string", "minLength": 1},
+          "requiredOutput": {"type": "string", "minLength": 1},
+          "fallbackWhenAsyncUnavailable": {"type": "string", "minLength": 1},
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "readinessGates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "evidence"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "status": {"enum": ["planned", "pass", "fail"]},
+          "evidence": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

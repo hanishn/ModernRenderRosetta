@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Screenshot Smoke Preflight Request Batch Contract",
+  "type": "object",
+  "required": ["$schema", "id", "sourceContract", "sourceRequestInstanceContract", "roadmap", "policy", "batchRows", "counts"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceContract": {"type": "string", "minLength": 1},
+    "sourceRequestInstanceContract": {"type": "string", "minLength": 1},
+    "roadmap": {"type": "object"},
+    "policy": {"type": "object"},
+    "batchRows": {"type": "array", "minItems": 1},
+    "counts": {
+      "type": "object",
+      "required": [
+        "batchRows",
+        "requestRowsReferenced",
+        "positiveBatchRows",
+        "negativeBatchRows",
+        "expectedErrorRows",
+        "runtimeBehaviorChanged",
+        "executableBatchRows",
+        "artifactWriteRowsEnabled",
+        "requestRowsConsumed"
+      ],
+      "properties": {
+        "batchRows": {"type": "integer", "minimum": 1},
+        "requestRowsReferenced": {"type": "integer", "minimum": 2},
+        "positiveBatchRows": {"type": "integer", "minimum": 0},
+        "negativeBatchRows": {"type": "integer", "minimum": 1},
+        "expectedErrorRows": {"type": "integer", "minimum": 1},
+        "runtimeBehaviorChanged": {"const": false},
+        "executableBatchRows": {"const": 0},
+        "artifactWriteRowsEnabled": {"const": 0},
+        "requestRowsConsumed": {"type": "integer", "minimum": 2}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resource Binding Schema Foundation Source",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "sourceInventory",
+    "policy",
+    "resourceLifetimes",
+    "bindingSets",
+    "backendLimitClasses",
+    "validationGates"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceInventory": {"type": "string", "minLength": 1},
+    "policy": {
+      "type": "object",
+      "required": [
+        "runtimeBindingBehaviorChanged",
+        "unboundedBindlessAllowed",
+        "webgpuCompatibleLayoutsRequired",
+        "boundedFallbackRequired",
+        "generatedLimitsRequired"
+      ],
+      "properties": {
+        "runtimeBindingBehaviorChanged": {"type": "boolean"},
+        "unboundedBindlessAllowed": {"type": "boolean"},
+        "webgpuCompatibleLayoutsRequired": {"type": "boolean"},
+        "boundedFallbackRequired": {"type": "boolean"},
+        "generatedLimitsRequired": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "resourceLifetimes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "ownership", "uploadPath", "retirement", "cpuVisible"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "ownership": {"type": "string", "minLength": 1},
+          "uploadPath": {"type": "string", "minLength": 1},
+          "retirement": {"type": "string", "minLength": 1},
+          "cpuVisible": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "bindingSets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "frequency", "webgpuGroup", "boundedFallback", "layouts"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "frequency": {"type": "string", "minLength": 1},
+          "webgpuGroup": {"type": "integer", "minimum": 0},
+          "boundedFallback": {"type": "boolean"},
+          "layouts": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "bindingClass",
+                "resourceLifetime",
+                "arrayPolicy",
+                "maxBindingsClass",
+                "webgpuCompatible",
+                "unboundedBindless"
+              ],
+              "properties": {
+                "id": {"type": "string", "minLength": 1},
+                "bindingClass": {"type": "string", "minLength": 1},
+                "resourceLifetime": {"type": "string", "minLength": 1},
+                "arrayPolicy": {"enum": ["single", "bounded-array"]},
+                "maxBindingsClass": {"type": "string", "minLength": 1},
+                "webgpuCompatible": {"type": "boolean"},
+                "unboundedBindless": {"type": "boolean"}
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "backendLimitClasses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "description", "webgpuBaseline", "requiresGeneratedLimit"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "description": {"type": "string", "minLength": 1},
+          "webgpuBaseline": {"type": "boolean"},
+          "requiresGeneratedLimit": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "validationGates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "evidence"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "status": {"enum": ["planned", "pass", "fail"]},
+          "evidence": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

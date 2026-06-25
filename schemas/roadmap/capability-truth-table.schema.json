@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Capability Truth Table Observation",
+  "type": "object",
+  "required": ["vendorId", "deviceId", "driverVersion", "api", "observedCapabilities", "evidence", "policyOverrides", "provenance", "retestDate"],
+  "properties": {
+    "vendorId": {"type": "string"},
+    "deviceId": {"type": "string"},
+    "driverVersion": {"type": "string"},
+    "api": {"type": "string"},
+    "observedCapabilities": {"type": "array", "items": {"type": "object"}},
+    "evidence": {"type": "array", "items": {"type": "object"}},
+    "policyOverrides": {"type": "array", "items": {"type": "object"}},
+    "provenance": {"type": "object"},
+    "retestDate": {"type": "string"}
+  },
+  "additionalProperties": true
+}

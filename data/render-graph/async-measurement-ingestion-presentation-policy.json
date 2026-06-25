@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/render-graph/async-measurement-ingestion-presentation-policy.schema.json",
+  "cliSummary": {
+    "fields": [
+      {"key": "status", "source": "status.pass"},
+      {"key": "checked", "source": "args.check"},
+      {"key": "report", "source": "artifact.report"},
+      {"key": "mode", "source": "report.mode"},
+      {"key": "authority", "source": "report.authority"},
+      {"key": "truthTableMutationAllowed", "source": "report.truthTableMutationAllowed"},
+      {"key": "candidateTruthTablePatchWritten", "source": "report.candidateTruthTablePatchWritten"},
+      {"key": "backends", "source": "backendRows.ordered"}
+    ]
+  }
+}

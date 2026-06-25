@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schemas/render-graph/async-capability-policy-source.schema.json",
+  "graph": "bootstrap-render-graph",
+  "sourceOfTruth": "Data-backed commercial async policy for Vulkan, DX12, and WebGPU scheduler preparation.",
+  "requiredGates": ["async-scheduler-validate", "single-queue-fallback", "measured-default-policy"],
+  "candidateRequiredGates": ["async-eligibility-declared", "single-queue-fallback"],
+  "policy": {
+    "defaultMode": "fallback-until-measured",
+    "measurementRequiredBeforeAsyncDefault": true,
+    "truthTableRequired": true,
+    "fallbackRequiredForEveryAsyncCandidate": true
+  },
+  "backends": [
+    {
+      "id": "vulkan",
+      "queueModel": "explicit-multi-queue",
+      "asyncCapability": "device-dependent",
+      "fallbackMode": "graphics-queue",
+      "measuredDefault": "fallback-until-device-truth-table-passes",
+      "notes": "Use compute queues only when device truth-table evidence and measured overlap justify the async path."
+    },
+    {
+      "id": "dx12",
+      "queueModel": "explicit-multi-queue",
+      "asyncCapability": "device-dependent",
+      "fallbackMode": "graphics-queue",
+      "measuredDefault": "fallback-until-device-truth-table-passes",
+      "notes": "Use compute command queues only when adapter truth-table evidence and measured overlap justify the async path."
+    },
+    {
+      "id": "webgpu",
+      "queueModel": "single-queue-constrained",
+      "asyncCapability": "fallback-only",
+      "fallbackMode": "graphics-queue",
+      "measuredDefault": "fallback-required",
+      "notes": "WebGPU shipping baseline may collapse async candidates to ordered fallback execution without changing graph architecture."
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Asset Build Report Schema Foundation Source",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "sourceInventory",
+    "reproducibleBuildManifest",
+    "policy",
+    "reportFields",
+    "reportRows",
+    "backendReportRows",
+    "validationGates"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceInventory": {"type": "string", "minLength": 1},
+    "reproducibleBuildManifest": {"type": "string", "minLength": 1},
+    "policy": {
+      "type": "object",
+      "required": [
+        "runtimeAssetLoadingBehaviorChanged",
+        "assetReportSchemaRequired",
+        "derivedCategoryReportCoverageRequired",
+        "buildRowReportCoverageRequired",
+        "backendReportParityRequired",
+        "generatedRuntimeHeaderChangeAllowed"
+      ],
+      "properties": {
+        "runtimeAssetLoadingBehaviorChanged": {"type": "boolean"},
+        "assetReportSchemaRequired": {"type": "boolean"},
+        "derivedCategoryReportCoverageRequired": {"type": "boolean"},
+        "buildRowReportCoverageRequired": {"type": "boolean"},
+        "backendReportParityRequired": {"type": "boolean"},
+        "generatedRuntimeHeaderChangeAllowed": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "reportFields": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "fieldType", "required", "runtimeImplementationReady"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "fieldType": {"enum": ["string", "path", "sha256", "array-string"]},
+          "required": {"type": "boolean"},
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "reportRows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["derivedCategory", "buildRow", "reportPath", "requiredFields", "runtimeImplementationReady"],
+        "properties": {
+          "derivedCategory": {"type": "string", "minLength": 1},
+          "buildRow": {"type": "string", "minLength": 1},
+          "reportPath": {"type": "string", "minLength": 1},
+          "requiredFields": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string", "minLength": 1}
+          },
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "backendReportRows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["backend", "reportConsumer", "requiredReportRows", "runtimeImplementationReady"],
+        "properties": {
+          "backend": {"enum": ["vulkan", "dx12", "webgpu"]},
+          "reportConsumer": {"type": "string", "minLength": 1},
+          "requiredReportRows": {"type": "integer", "minimum": 1},
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "validationGates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "evidence"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "status": {"enum": ["planned", "pass", "fail"]},
+          "evidence": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

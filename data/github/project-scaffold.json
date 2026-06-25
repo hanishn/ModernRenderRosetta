@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schemas/github/project-scaffold.schema.json",
+  "githubProject": {
+    "outputs": {
+      "summary": "../../docs/github/project-scaffold.md",
+      "labels": "../../docs/github/labels.json",
+      "project": "../../docs/github/project-board.json",
+      "issues": "../../docs/github/issue-seed.json"
+    },
+    "project": {
+      "title": "Vulkan Renderer Roadmap",
+      "description": "Data-driven renderer roadmap board for QA-first Vulkan, DirectX 12, and WebGPU architecture work.",
+      "defaultColumn": "intake"
+    },
+    "columns": [
+      {"id": "intake", "name": "Intake", "mappedStatuses": []},
+      {"id": "ready", "name": "Ready", "mappedStatuses": ["planned"]},
+      {"id": "in-progress", "name": "In Progress", "mappedStatuses": ["in_progress"]},
+      {"id": "validation", "name": "Validation", "mappedStatuses": ["ready_for_review"]},
+      {"id": "blocked", "name": "Blocked", "mappedStatuses": ["blocked"]},
+      {"id": "done", "name": "Done", "mappedStatuses": ["accepted", "rejected"]}
+    ],
+    "labels": [
+      {"name": "severity:blocker", "color": "b60205", "description": "Blocks progress or release until resolved."},
+      {"name": "severity:critical", "color": "d93f0b", "description": "Critical defect or architecture risk."},
+      {"name": "severity:major", "color": "fbca04", "description": "Major issue requiring planned repair."},
+      {"name": "severity:minor", "color": "c2e0c6", "description": "Minor issue or polish item."},
+      {"name": "severity:info", "color": "bfdadc", "description": "Informational tracking item."},
+      {"name": "priority:critical", "color": "b60205", "description": "Highest roadmap priority."},
+      {"name": "priority:high", "color": "d93f0b", "description": "High roadmap priority."},
+      {"name": "priority:medium", "color": "fbca04", "description": "Medium roadmap priority."},
+      {"name": "priority:low", "color": "c2e0c6", "description": "Low roadmap priority."},
+      {"name": "area:architecture", "color": "1d76db", "description": "Renderer architecture work."},
+      {"name": "area:content", "color": "5319e7", "description": "Content pipeline and asset workflow work."},
+      {"name": "area:rendering", "color": "006b75", "description": "Rendering feature work."},
+      {"name": "area:tooling", "color": "0e8a16", "description": "Developer tooling, validation, and automation."},
+      {"name": "area:workflow", "color": "5319e7", "description": "Agentic workflow and project process work."},
+      {"name": "status:planned", "color": "bfdadc", "description": "Planned but not started."},
+      {"name": "status:in_progress", "color": "1d76db", "description": "Currently in progress."},
+      {"name": "status:blocked", "color": "b60205", "description": "Blocked pending another decision or repair."},
+      {"name": "status:ready_for_review", "color": "fbca04", "description": "Ready for validation or review."},
+      {"name": "status:accepted", "color": "0e8a16", "description": "Accepted and verified."},
+      {"name": "status:rejected", "color": "eeeeee", "description": "Rejected by roadmap policy."},
+      {"name": "type:roadmap-feature", "color": "5319e7", "description": "Roadmap feature item."},
+      {"name": "type:roadmap-milestone", "color": "1d76db", "description": "Roadmap milestone item."}
+    ],
+    "issueExport": {
+      "includeStatuses": ["planned", "in_progress", "blocked", "ready_for_review"],
+      "statusLabels": true,
+      "priorityLabels": true,
+      "typeLabels": true,
+      "categoryLabels": true,
+      "phaseLabels": true
+    }
+  }
+}

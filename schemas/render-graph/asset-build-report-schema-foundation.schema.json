@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Asset Build Report Schema Foundation",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "sourceManifest",
+    "sourceInventory",
+    "reproducibleBuildManifest",
+    "policy",
+    "reportFields",
+    "reportRows",
+    "backendReportRows",
+    "counts",
+    "validationGates"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceManifest": {"type": "string", "minLength": 1},
+    "sourceInventory": {"type": "string", "minLength": 1},
+    "reproducibleBuildManifest": {"type": "string", "minLength": 1},
+    "policy": {"type": "object"},
+    "reportFields": {"type": "array", "minItems": 1},
+    "reportRows": {"type": "array", "minItems": 1},
+    "backendReportRows": {"type": "array", "minItems": 1},
+    "counts": {
+      "type": "object",
+      "required": [
+        "reportFields",
+        "reportRows",
+        "backendReportRows",
+        "derivedCategoriesCovered",
+        "buildRowsCovered",
+        "runtimeReadyReportFields",
+        "runtimeReadyReportRows",
+        "runtimeReadyBackendReportRows"
+      ],
+      "properties": {
+        "reportFields": {"type": "integer", "minimum": 1},
+        "reportRows": {"type": "integer", "minimum": 1},
+        "backendReportRows": {"type": "integer", "minimum": 1},
+        "derivedCategoriesCovered": {"type": "integer", "minimum": 1},
+        "buildRowsCovered": {"type": "integer", "minimum": 1},
+        "runtimeReadyReportFields": {"const": 0},
+        "runtimeReadyReportRows": {"const": 0},
+        "runtimeReadyBackendReportRows": {"const": 0}
+      },
+      "additionalProperties": false
+    },
+    "validationGates": {"type": "array", "minItems": 1}
+  },
+  "additionalProperties": false
+}

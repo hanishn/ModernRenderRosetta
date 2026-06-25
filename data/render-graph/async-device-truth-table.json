@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schemas/render-graph/async-device-truth-table-source.schema.json",
+  "graph": "bootstrap-render-graph",
+  "sourceOfTruth": "Initial async device truth-table scaffold. Drivers lie, so async stays fallback-only until backend/device rows provide measured evidence.",
+  "truthTablePolicy": {
+    "measurementRequiredBeforeAsyncDefault": true,
+    "allowUnknownDevices": true,
+    "unknownDeviceMode": "fallback",
+    "backendAsyncExecutionEnabled": false
+  },
+  "requiredEvidence": [
+    "device-identity",
+    "driver-version",
+    "queue-family-topology",
+    "gpu-timing",
+    "cpu-timing",
+    "regression-window"
+  ],
+  "backends": [
+    {
+      "id": "vulkan",
+      "truthTableRequired": true,
+      "measuredDevices": []
+    },
+    {
+      "id": "dx12",
+      "truthTableRequired": true,
+      "measuredDevices": []
+    },
+    {
+      "id": "webgpu",
+      "truthTableRequired": true,
+      "measuredDevices": []
+    }
+  ]
+}

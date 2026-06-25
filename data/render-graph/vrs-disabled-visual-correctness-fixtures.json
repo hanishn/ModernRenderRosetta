@@ -1,0 +1,98 @@
+{
+  "$schema": "../../schemas/render-graph/vrs-disabled-visual-correctness-fixtures-source.schema.json",
+  "id": "feature-vrs-disabled-visual-correctness-fixtures",
+  "sourcePolicy": "../../docs/render-graph/vrs-capability-fallback-policy.json",
+  "policy": {
+    "runtimeImageQualityBehaviorChanged": false,
+    "runtimeVrsBehaviorChanged": false,
+    "fixturesAreRuntimeAuthoritative": false,
+    "deterministicFixturesRequired": true,
+    "vrsDisabledBaselineRequired": true,
+    "fullRateShadingRequired": true,
+    "backendParityRequired": true,
+    "webgpuProductBaselineRequired": true,
+    "commercialShippingFeaturesOnly": true
+  },
+  "fixtureRows": [
+    {
+      "id": "opaque-geometry-edge-baseline",
+      "visualCorrectnessRow": "opaque-geometry-full-rate",
+      "scenario": "opaque-thin-edge-geometry",
+      "vrsDisabled": true,
+      "fullRateShading": true,
+      "deterministic": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "alpha-tested-cutout-baseline",
+      "visualCorrectnessRow": "alpha-tested-content-full-rate",
+      "scenario": "alpha-cutout-foliage-and-fence",
+      "vrsDisabled": true,
+      "fullRateShading": true,
+      "deterministic": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "ui-text-hud-baseline",
+      "visualCorrectnessRow": "ui-and-text-full-rate",
+      "scenario": "high-contrast-ui-text-hud",
+      "vrsDisabled": true,
+      "fullRateShading": true,
+      "deterministic": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "velocity-depth-sensitive-baseline",
+      "visualCorrectnessRow": "velocity-and-depth-sensitive-full-rate",
+      "scenario": "thin-moving-depth-geometry",
+      "vrsDisabled": true,
+      "fullRateShading": true,
+      "deterministic": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "post-processing-parity-baseline",
+      "visualCorrectnessRow": "post-processing-baseline-parity",
+      "scenario": "taa-bloom-tonemap-upscale-inputs",
+      "vrsDisabled": true,
+      "fullRateShading": true,
+      "deterministic": true,
+      "runtimeImplementationReady": false
+    }
+  ],
+  "backendParityRows": [
+    {
+      "backend": "vulkan",
+      "parityRole": "reference",
+      "requiredFixtureOutput": "vrs-disabled-visual-baseline-report",
+      "fallbackWhenUnavailable": "full-rate-shading",
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "dx12",
+      "parityRole": "architecture-parity-validator",
+      "requiredFixtureOutput": "vrs-disabled-visual-baseline-report",
+      "fallbackWhenUnavailable": "full-rate-shading",
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "webgpu",
+      "parityRole": "product-baseline",
+      "requiredFixtureOutput": "vrs-disabled-visual-baseline-report",
+      "fallbackWhenUnavailable": "full-rate-shading",
+      "runtimeImplementationReady": false
+    }
+  ],
+  "readinessGates": [
+    {
+      "id": "visual-correctness-without-vrs",
+      "status": "planned",
+      "evidence": "Fixture rows cover every VRS policy visual-correctness row with VRS disabled and full-rate shading."
+    },
+    {
+      "id": "runtime-unchanged",
+      "status": "pass",
+      "evidence": "This fixture manifest does not change runtime image-quality or VRS behavior."
+    }
+  ]
+}

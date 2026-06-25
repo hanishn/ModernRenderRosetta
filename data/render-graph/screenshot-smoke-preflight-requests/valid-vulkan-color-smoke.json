@@ -1,0 +1,17 @@
+{
+  "$schema": "../../../schemas/render-graph/screenshot-smoke-preflight-request-instance.schema.json",
+  "id": "request-valid-vulkan-color-smoke",
+  "fixture": "valid-vulkan-color-smoke",
+  "backend": "vulkan",
+  "viewport": "desktop-1080p",
+  "scenario": "triangle-baseline",
+  "mode": "color-screenshot",
+  "outputRoot": "build/screenshot-smoke/vulkan/color-smoke",
+  "expectedArtifacts": ["screenshot", "metadata", "log", "repro-command", "hash"],
+  "captureTimeout": "default",
+  "failurePolicy": "fail-on-missing-artifact",
+  "unknownFields": [],
+  "unknownReason": "",
+  "captureExecutionEnabled": false,
+  "artifactWritesAllowed": false
+}

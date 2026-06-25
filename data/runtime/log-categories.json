@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/runtime-tuning.schema.json",
+  "logCategories": {
+    "appLifecycle": "app.lifecycle",
+    "rendererDeviceAdapter": "renderer.device.adapter",
+    "rendererFrameMetrics": "renderer.frame.metrics",
+    "rendererStatsHud": "renderer.stats.hud",
+    "rendererRenderGraphContract": "renderer.render_graph.contract",
+    "rendererMaterialState": "renderer.material.state",
+    "rendererResourceLabel": "renderer.resource.label",
+    "rendererResourceLeak": "renderer.resource.leak",
+    "rendererResourceLifecycle": "renderer.resource.lifecycle",
+    "rendererResourceMemory": "renderer.resource.memory",
+    "rendererValidationMessage": "renderer.validation.message",
+    "rendererValidationStatus": "renderer.validation.status"
+  }
+}

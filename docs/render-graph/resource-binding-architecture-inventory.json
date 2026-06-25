@@ -1,0 +1,128 @@
+{
+  "$schema": "schemas/render-graph/resource-binding-architecture-inventory.schema.json",
+  "id": "phase-2-resource-binding-architecture-inventory",
+  "sourceInventory": "data/render-graph/resource-binding-architecture-inventory.json",
+  "roadmap": {
+    "phase": "phase-2-resource-binding-architecture",
+    "feature": "feature-bindless-bounded-fallback",
+    "requiredAcceptedDependencies": [
+      "feature-async-compute"
+    ],
+    "acceptanceGates": [
+      "resource-lifetime-validate",
+      "binding-schema-validate",
+      "webgpu-fallback-path"
+    ]
+  },
+  "policy": {
+    "runtimeBindingBehaviorChanged": false,
+    "sharedBindingSchemaRequired": true,
+    "boundedFallbackRequired": true,
+    "unboundedBindlessAllowed": false,
+    "webgpuProductBaselineRequired": true,
+    "commercialHardwareOnly": true
+  },
+  "bindingClasses": [
+    {
+      "id": "sampled-textures",
+      "resourceKind": "texture",
+      "shaderVisibility": [
+        "fragment",
+        "compute"
+      ],
+      "bindlessIntent": "many-resource-indexing",
+      "fallbackModel": "bounded-array"
+    },
+    {
+      "id": "samplers",
+      "resourceKind": "sampler",
+      "shaderVisibility": [
+        "fragment",
+        "compute"
+      ],
+      "bindlessIntent": "stable-sampler-table",
+      "fallbackModel": "bounded-array"
+    },
+    {
+      "id": "uniform-buffers",
+      "resourceKind": "buffer",
+      "shaderVisibility": [
+        "vertex",
+        "fragment",
+        "compute"
+      ],
+      "bindlessIntent": "frame-and-material-constants",
+      "fallbackModel": "explicit-binding"
+    },
+    {
+      "id": "storage-buffers",
+      "resourceKind": "buffer",
+      "shaderVisibility": [
+        "compute"
+      ],
+      "bindlessIntent": "structured-data-indexing",
+      "fallbackModel": "bounded-array"
+    }
+  ],
+  "backendRows": [
+    {
+      "backend": "vulkan",
+      "bindingModel": "descriptor-sets",
+      "primaryMechanism": "descriptor-indexing-with-bounded-arrays",
+      "layoutMechanism": "descriptor-set-layouts-and-pipeline-layout",
+      "fallbackMechanism": "fixed-size-descriptor-arrays",
+      "commercialBaseline": true,
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false,
+      "requiresBoundedFallback": true,
+      "notes": "Use Vulkan descriptor indexing where available, but keep generated bounded array limits so the same binding contract can collapse to WebGPU-compatible layouts."
+    },
+    {
+      "backend": "dx12",
+      "bindingModel": "descriptor-heaps-root-signatures",
+      "primaryMechanism": "shader-visible-descriptor-heaps-with-root-signature-contract",
+      "layoutMechanism": "root-signature-and-descriptor-table-layout",
+      "fallbackMechanism": "bounded-descriptor-tables",
+      "commercialBaseline": true,
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false,
+      "requiresBoundedFallback": true,
+      "notes": "Use descriptor heaps and descriptor tables while preserving a generated root-signature contract that can be compared to Vulkan and WebGPU binding layouts."
+    },
+    {
+      "backend": "webgpu",
+      "bindingModel": "bind-groups",
+      "primaryMechanism": "bind-group-layouts-with-bounded-arrays",
+      "layoutMechanism": "bind-group-layout-and-pipeline-layout",
+      "fallbackMechanism": "explicit-bind-groups-and-bounded-arrays",
+      "commercialBaseline": true,
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false,
+      "requiresBoundedFallback": true,
+      "notes": "Treat WebGPU bind group and binding-array limits as the product baseline; no unbounded bindless assumptions are allowed."
+    }
+  ],
+  "counts": {
+    "bindingClasses": 4,
+    "backends": 3,
+    "webgpuCompatibleBackends": 3,
+    "runtimeReadyBackends": 0
+  },
+  "readinessGates": [
+    {
+      "id": "binding-schema-validate",
+      "status": "planned",
+      "evidence": "This inventory defines the first shared schema-backed binding contract for Phase 2."
+    },
+    {
+      "id": "webgpu-fallback-path",
+      "status": "planned",
+      "evidence": "Every backend row requires bounded fallback and WebGPU-compatible layout policy."
+    },
+    {
+      "id": "runtime-unchanged",
+      "status": "pass",
+      "evidence": "This slice does not change runtime binding behavior."
+    }
+  ]
+}

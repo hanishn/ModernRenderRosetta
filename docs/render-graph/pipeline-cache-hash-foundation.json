@@ -1,0 +1,172 @@
+{
+  "$schema": "schemas/render-graph/pipeline-cache-hash-foundation.schema.json",
+  "id": "phase-3-pipeline-cache-hash-foundation",
+  "sourceFoundation": "data/render-graph/pipeline-cache-hash-foundation.json",
+  "sourceInventory": "docs/render-graph/pipeline-shader-architecture-inventory.json",
+  "shaderInterfaceFoundation": "docs/render-graph/shader-interface-schema-foundation.json",
+  "policy": {
+    "runtimePipelineCacheBehaviorChanged": false,
+    "stableHashInputsRequired": true,
+    "shaderInterfaceHashRequired": true,
+    "resourceBindingHashRequired": true,
+    "webgpuCompatibleHashInputsRequired": true,
+    "generatedRuntimeHeaderChangeAllowed": false
+  },
+  "hashInputs": [
+    {
+      "id": "shader-bytecode",
+      "category": "shader",
+      "requiredFor": [
+        "graphics",
+        "compute"
+      ],
+      "source": "compiled-target-by-backend",
+      "stable": true,
+      "webgpuCompatible": true
+    },
+    {
+      "id": "shader-interface",
+      "category": "shader-interface",
+      "requiredFor": [
+        "graphics",
+        "compute"
+      ],
+      "source": "shader-interface-schema-foundation",
+      "stable": true,
+      "webgpuCompatible": true
+    },
+    {
+      "id": "resource-binding-layout",
+      "category": "binding-layout",
+      "requiredFor": [
+        "graphics",
+        "compute"
+      ],
+      "source": "resource-binding-contract-surface",
+      "stable": true,
+      "webgpuCompatible": true
+    },
+    {
+      "id": "render-target-format",
+      "category": "render-state",
+      "requiredFor": [
+        "graphics"
+      ],
+      "source": "pipeline-render-state",
+      "stable": true,
+      "webgpuCompatible": true
+    },
+    {
+      "id": "depth-state",
+      "category": "render-state",
+      "requiredFor": [
+        "graphics"
+      ],
+      "source": "pipeline-depth-state",
+      "stable": true,
+      "webgpuCompatible": true
+    },
+    {
+      "id": "raster-state",
+      "category": "render-state",
+      "requiredFor": [
+        "graphics"
+      ],
+      "source": "pipeline-raster-state",
+      "stable": true,
+      "webgpuCompatible": true
+    },
+    {
+      "id": "workgroup-layout",
+      "category": "compute-state",
+      "requiredFor": [
+        "compute"
+      ],
+      "source": "compute-dispatch-layout",
+      "stable": true,
+      "webgpuCompatible": true
+    }
+  ],
+  "variantHashRows": [
+    {
+      "variantFamily": "scene-lit",
+      "pipelineClass": "graphics",
+      "hashInputs": [
+        "shader-bytecode",
+        "shader-interface",
+        "resource-binding-layout",
+        "render-target-format",
+        "depth-state",
+        "raster-state"
+      ],
+      "runtimeCacheReady": false
+    },
+    {
+      "variantFamily": "fullscreen-post",
+      "pipelineClass": "graphics",
+      "hashInputs": [
+        "shader-bytecode",
+        "shader-interface",
+        "resource-binding-layout",
+        "render-target-format",
+        "depth-state",
+        "raster-state"
+      ],
+      "runtimeCacheReady": false
+    },
+    {
+      "variantFamily": "compute-dispatch",
+      "pipelineClass": "compute",
+      "hashInputs": [
+        "shader-bytecode",
+        "shader-interface",
+        "resource-binding-layout",
+        "workgroup-layout"
+      ],
+      "runtimeCacheReady": false
+    }
+  ],
+  "backendHashRows": [
+    {
+      "backend": "vulkan",
+      "cacheArtifact": "VkPipelineCache-compatible-key",
+      "runtimeCacheReady": false
+    },
+    {
+      "backend": "dx12",
+      "cacheArtifact": "D3D12-pso-stream-compatible-key",
+      "runtimeCacheReady": false
+    },
+    {
+      "backend": "webgpu",
+      "cacheArtifact": "pipeline-descriptor-contract-key",
+      "runtimeCacheReady": false
+    }
+  ],
+  "counts": {
+    "hashInputs": 7,
+    "variantHashRows": 3,
+    "backendHashRows": 3,
+    "runtimeReadyVariantCaches": 0,
+    "runtimeReadyBackendCaches": 0,
+    "stableHashInputs": 7,
+    "webgpuCompatibleHashInputs": 7
+  },
+  "validationGates": [
+    {
+      "id": "pipeline-cache-hash-validate",
+      "status": "planned",
+      "evidence": "Variant families and backend rows declare stable cache-hash inputs before runtime pipeline cache work."
+    },
+    {
+      "id": "shader-interface-linkage",
+      "status": "planned",
+      "evidence": "Hash inputs link shader bytecode, shader interface rows, and resource binding layout data into a portable key contract."
+    },
+    {
+      "id": "runtime-unchanged",
+      "status": "pass",
+      "evidence": "This foundation does not change runtime pipeline cache behavior."
+    }
+  ]
+}

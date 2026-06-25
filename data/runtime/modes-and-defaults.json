@@ -1,0 +1,70 @@
+{
+  "$schema": "../../schemas/runtime-tuning.schema.json",
+  "scenes": [
+    "triangle",
+    "quad",
+    "textured-quad",
+    "textured-cube",
+    "textured-cubes"
+  ],
+  "renderModes": [
+    "lit",
+    "albedo",
+    "normal",
+    "uv"
+  ],
+  "viewPresets": [
+    {
+      "name": "front",
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "name": "right",
+      "yaw": 1.5707963267948966,
+      "pitch": 0.0
+    },
+    {
+      "name": "top",
+      "yaw": 0.0,
+      "pitch": -1.1
+    },
+    {
+      "name": "isometric",
+      "yaw": -0.65,
+      "pitch": -0.45
+    },
+    {
+      "name": "custom",
+      "yaw": 0.0,
+      "pitch": 0.0
+    }
+  ],
+  "appDefaults": {
+    "scene": "triangle",
+    "viewPreset": "front",
+    "frames": 1,
+    "width": 640,
+    "height": 480,
+    "holdSeconds": 0
+  },
+  "gpuDefaults": {
+    "frames": 3,
+    "width": 960,
+    "height": 640
+  },
+  "lightingDefaults": {
+    "direction": [
+      0.45,
+      0.72,
+      0.53
+    ],
+    "ambient": 0.34,
+    "diffuse": 0.76
+  },
+  "clearColor": [
+    0.02,
+    0.03,
+    0.04
+  ]
+}

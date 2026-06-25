@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/runtime-tuning.schema.json",
+  "commandLineUsage": [
+    "usage: vulkan_sample [--scene {scenes}]",
+    "[--frames N] [--width N] [--height N]",
+    "[--validate] [--gpu|--headless-gpu] [--isolate-input]",
+    "[--shader-dir PATH] [--log-file PATH]",
+    "[--log-include CATEGORY[,CATEGORY...]] [--log-exclude CATEGORY[,CATEGORY...]]",
+    "[--log-min-severity trace|debug|info|warn|error|fatal]",
+    "[--screenshot PATH] [--frame-dump-dir PATH]",
+    "[--light-dir x,y,z] [--light-ambient N] [--light-diffuse N]",
+    "[--clear-color r,g,b]",
+    "[--material-tint r,g,b] [--material-texture-mix N] [--material-emissive N]",
+    "[--render-mode {renderModes}] [--view {viewPresets}]",
+    "[--camera-distance N] [--camera-fov N] [--camera-yaw RADIANS] [--camera-pitch RADIANS]",
+    "[--animation-time SECONDS] [--animation-speed N]",
+    "[--stats-hud] [--stats-hud-profile {statsHudProfiles}]",
+    "[--scripted-input FRAME:KEY] [--scripted-resize FRAME:WIDTHxHEIGHT]"
+  ]
+}

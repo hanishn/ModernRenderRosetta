@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Roadmap Task Export",
+  "type": "object",
+  "required": ["taskExport"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "taskExport": {
+      "type": "object",
+      "required": ["outputs", "sourceOfTruth", "defaultStatus", "allowedStatuses", "priorityByReadiness", "taskTypes", "requiredFields"],
+      "properties": {
+        "outputs": {
+          "type": "object",
+          "required": ["markdown", "json"],
+          "properties": {
+            "markdown": {"type": "string", "minLength": 1},
+            "json": {"type": "string", "minLength": 1}
+          },
+          "additionalProperties": false
+        },
+        "sourceOfTruth": {"type": "string", "minLength": 1},
+        "defaultStatus": {"type": "string", "minLength": 1},
+        "allowedStatuses": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+        "statusOverrides": {
+          "type": "object",
+          "patternProperties": {
+            "^[a-z0-9][a-z0-9_-]*$": {"type": "string", "minLength": 1}
+          },
+          "additionalProperties": false
+        },
+        "priorityByReadiness": {
+          "type": "object",
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]*$": {"type": "string", "minLength": 1}
+          },
+          "additionalProperties": false
+        },
+        "taskTypes": {
+          "type": "object",
+          "required": ["milestone", "feature"],
+          "properties": {
+            "milestone": {"type": "string", "minLength": 1},
+            "feature": {"type": "string", "minLength": 1}
+          },
+          "additionalProperties": false
+        },
+        "requiredFields": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

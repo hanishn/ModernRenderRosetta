@@ -1,0 +1,126 @@
+{
+  "$schema": "../../schemas/render-graph/async-device-truth-table-source.schema.json",
+  "graph": "bootstrap-render-graph",
+  "sourceOfTruth": "Measured-device fixture for validator coverage only. It is not the canonical async default policy.",
+  "truthTablePolicy": {
+    "measurementRequiredBeforeAsyncDefault": true,
+    "allowUnknownDevices": true,
+    "unknownDeviceMode": "fallback",
+    "backendAsyncExecutionEnabled": false
+  },
+  "requiredEvidence": [
+    "device-identity",
+    "driver-version",
+    "queue-family-topology",
+    "gpu-timing",
+    "cpu-timing",
+    "regression-window"
+  ],
+  "backends": [
+    {
+      "id": "vulkan",
+      "truthTableRequired": true,
+      "measuredDevices": [
+        {
+          "deviceIdentity": {
+            "vendorId": "fixture-vendor-vulkan",
+            "deviceId": "fixture-device-vulkan",
+            "deviceName": "Fixture Vulkan Device"
+          },
+          "driverVersion": "fixture-driver-vulkan",
+          "queueFamilyTopology": {
+            "graphicsQueueCount": 1,
+            "computeQueueCount": 1,
+            "asyncComputeQueueCount": 0,
+            "sharedGraphicsComputeQueue": true
+          },
+          "gpuTiming": {
+            "sampleCount": 30,
+            "medianMicroseconds": 16000,
+            "p95Microseconds": 18000
+          },
+          "cpuTiming": {
+            "sampleCount": 30,
+            "medianMicroseconds": 4000,
+            "p95Microseconds": 6000
+          },
+          "regressionWindow": {
+            "baselineId": "fixture-baseline-vulkan",
+            "maxRegressionBasisPoints": 500
+          },
+          "asyncDefaultAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "dx12",
+      "truthTableRequired": true,
+      "measuredDevices": [
+        {
+          "deviceIdentity": {
+            "vendorId": "fixture-vendor-dx12",
+            "deviceId": "fixture-device-dx12",
+            "deviceName": "Fixture DX12 Device"
+          },
+          "driverVersion": "fixture-driver-dx12",
+          "queueFamilyTopology": {
+            "graphicsQueueCount": 1,
+            "computeQueueCount": 1,
+            "asyncComputeQueueCount": 0,
+            "sharedGraphicsComputeQueue": true
+          },
+          "gpuTiming": {
+            "sampleCount": 30,
+            "medianMicroseconds": 16000,
+            "p95Microseconds": 18000
+          },
+          "cpuTiming": {
+            "sampleCount": 30,
+            "medianMicroseconds": 4000,
+            "p95Microseconds": 6000
+          },
+          "regressionWindow": {
+            "baselineId": "fixture-baseline-dx12",
+            "maxRegressionBasisPoints": 500
+          },
+          "asyncDefaultAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "webgpu",
+      "truthTableRequired": true,
+      "measuredDevices": [
+        {
+          "deviceIdentity": {
+            "vendorId": "fixture-vendor-webgpu",
+            "deviceId": "fixture-device-webgpu",
+            "deviceName": "Fixture WebGPU Device"
+          },
+          "driverVersion": "fixture-driver-webgpu",
+          "queueFamilyTopology": {
+            "graphicsQueueCount": 1,
+            "computeQueueCount": 1,
+            "asyncComputeQueueCount": 0,
+            "sharedGraphicsComputeQueue": true
+          },
+          "gpuTiming": {
+            "sampleCount": 30,
+            "medianMicroseconds": 16000,
+            "p95Microseconds": 18000
+          },
+          "cpuTiming": {
+            "sampleCount": 30,
+            "medianMicroseconds": 4000,
+            "p95Microseconds": 6000
+          },
+          "regressionWindow": {
+            "baselineId": "fixture-baseline-webgpu",
+            "maxRegressionBasisPoints": 500
+          },
+          "asyncDefaultAllowed": false
+        }
+      ]
+    }
+  ]
+}

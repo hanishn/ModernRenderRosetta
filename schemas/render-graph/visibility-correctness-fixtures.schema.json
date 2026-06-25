@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Visibility Correctness Fixtures",
+  "type": "object",
+  "required": ["$schema", "id", "sourceManifest", "sourceInventory", "policy", "fixtureRows", "backendParityRows", "counts", "readinessGates"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceManifest": {"type": "string", "minLength": 1},
+    "sourceInventory": {"type": "string", "minLength": 1},
+    "policy": {"type": "object"},
+    "fixtureRows": {"type": "array", "minItems": 1},
+    "backendParityRows": {"type": "array", "minItems": 3},
+    "counts": {
+      "type": "object",
+      "required": [
+        "fixtureRows",
+        "visibilityCategoriesCovered",
+        "backendParityRows",
+        "deterministicFixtureRows",
+        "expectedVisibleTotal",
+        "expectedCulledTotal",
+        "runtimeReadyFixtureRows",
+        "runtimeReadyBackends"
+      ],
+      "properties": {
+        "fixtureRows": {"type": "integer", "minimum": 1},
+        "visibilityCategoriesCovered": {"type": "integer", "minimum": 1},
+        "backendParityRows": {"type": "integer", "minimum": 3},
+        "deterministicFixtureRows": {"type": "integer", "minimum": 1},
+        "expectedVisibleTotal": {"type": "integer", "minimum": 0},
+        "expectedCulledTotal": {"type": "integer", "minimum": 0},
+        "runtimeReadyFixtureRows": {"const": 0},
+        "runtimeReadyBackends": {"const": 0}
+      },
+      "additionalProperties": false
+    },
+    "readinessGates": {"type": "array", "minItems": 1}
+  },
+  "additionalProperties": false
+}

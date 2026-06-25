@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Phase 6 Visibility GPU Work Submission Acceptance Report",
+  "type": "object",
+  "required": ["$schema", "status", "milestone", "gates", "counts", "artifacts", "errors"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "status": {"enum": ["pass", "fail"]},
+    "milestone": {
+      "type": "object",
+      "required": [
+        "id",
+        "roadmapStatus",
+        "readyToAccept",
+        "runtimeVisibilityBehaviorChanged",
+        "runtimeSubmissionBehaviorChanged",
+        "runtimeTelemetryBehaviorChanged",
+        "runtimeReadyVisibilityCategories",
+        "runtimeReadySubmissionWorkItems",
+        "runtimeReadyTelemetryRows",
+        "runtimeReadyInventoryBackends",
+        "runtimeReadyFixtureRows",
+        "runtimeReadyFixtureBackends",
+        "runtimeReadyTelemetryMetricRows",
+        "runtimeReadyTelemetryBackends",
+        "acceptanceGates"
+      ],
+      "properties": {
+        "id": {"enum": ["phase-6-visibility-gpu-work-submission"]},
+        "roadmapStatus": {"type": "string", "minLength": 1},
+        "readyToAccept": {"type": "boolean"},
+        "runtimeVisibilityBehaviorChanged": {"const": false},
+        "runtimeSubmissionBehaviorChanged": {"const": false},
+        "runtimeTelemetryBehaviorChanged": {"const": false},
+        "runtimeReadyVisibilityCategories": {"const": 0},
+        "runtimeReadySubmissionWorkItems": {"const": 0},
+        "runtimeReadyTelemetryRows": {"const": 0},
+        "runtimeReadyInventoryBackends": {"const": 0},
+        "runtimeReadyFixtureRows": {"const": 0},
+        "runtimeReadyFixtureBackends": {"const": 0},
+        "runtimeReadyTelemetryMetricRows": {"const": 0},
+        "runtimeReadyTelemetryBackends": {"const": 0},
+        "acceptanceGates": {
+          "type": "array",
+          "minItems": 2,
+          "items": {"enum": ["visibility-correctness", "gpu-work-telemetry"]}
+        }
+      },
+      "additionalProperties": false
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "evidence", "command"],
+        "properties": {
+          "status": {"enum": ["pass", "fail"]},
+          "evidence": {"type": "string", "minLength": 1},
+          "command": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "visibilityCategories",
+        "submissionWorkItems",
+        "inventoryTelemetryRows",
+        "inventoryBackendParityRows",
+        "fixtureRows",
+        "fixtureBackends",
+        "telemetryMetricRows",
+        "telemetryBackends",
+        "fallbackMetricRows",
+        "fallbackBackendRows",
+        "runtimeReadyVisibilityCategories",
+        "runtimeReadySubmissionWorkItems",
+        "runtimeReadyTelemetryRows",
+        "runtimeReadyInventoryBackends",
+        "runtimeReadyFixtureRows",
+        "runtimeReadyFixtureBackends",
+        "runtimeReadyTelemetryMetricRows",
+        "runtimeReadyTelemetryBackends",
+        "qualityGateSteps"
+      ],
+      "properties": {
+        "visibilityCategories": {"type": "integer", "minimum": 5},
+        "submissionWorkItems": {"type": "integer", "minimum": 5},
+        "inventoryTelemetryRows": {"type": "integer", "minimum": 5},
+        "inventoryBackendParityRows": {"type": "integer", "minimum": 3},
+        "fixtureRows": {"type": "integer", "minimum": 5},
+        "fixtureBackends": {"type": "integer", "minimum": 3},
+        "telemetryMetricRows": {"type": "integer", "minimum": 5},
+        "telemetryBackends": {"type": "integer", "minimum": 3},
+        "fallbackMetricRows": {"type": "integer", "minimum": 5},
+        "fallbackBackendRows": {"type": "integer", "minimum": 3},
+        "runtimeReadyVisibilityCategories": {"const": 0},
+        "runtimeReadySubmissionWorkItems": {"const": 0},
+        "runtimeReadyTelemetryRows": {"const": 0},
+        "runtimeReadyInventoryBackends": {"const": 0},
+        "runtimeReadyFixtureRows": {"const": 0},
+        "runtimeReadyFixtureBackends": {"const": 0},
+        "runtimeReadyTelemetryMetricRows": {"const": 0},
+        "runtimeReadyTelemetryBackends": {"const": 0},
+        "qualityGateSteps": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "errors": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "additionalProperties": false
+}

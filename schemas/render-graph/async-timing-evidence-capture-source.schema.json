@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Async Timing Evidence Capture Source",
+  "type": "object",
+  "required": [
+    "$schema",
+    "graph",
+    "sourceOfTruth",
+    "capturePolicy",
+    "requiredTruthTableEvidence",
+    "prerequisiteEvidence",
+    "capturedEvidence",
+    "backends"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "graph": {"type": "string", "minLength": 1},
+    "sourceOfTruth": {"type": "string", "minLength": 1},
+    "capturePolicy": {
+      "type": "object",
+      "required": [
+        "dryRunOnly",
+        "allowUnknownDevices",
+        "unknownDeviceMode",
+        "backendAsyncExecutionEnabled",
+        "measurementExecutionEnabled",
+        "writesTruthTableRows"
+      ],
+      "properties": {
+        "dryRunOnly": {"type": "boolean"},
+        "allowUnknownDevices": {"type": "boolean"},
+        "unknownDeviceMode": {"enum": ["fallback"]},
+        "backendAsyncExecutionEnabled": {"type": "boolean"},
+        "measurementExecutionEnabled": {"type": "boolean"},
+        "writesTruthTableRows": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "requiredTruthTableEvidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "prerequisiteEvidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "capturedEvidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "backends": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "captureMode",
+          "gpuTimingSource",
+          "cpuTimingSource",
+          "regressionWindowSource",
+          "measurementOutputReady",
+          "outputRowReady",
+          "asyncDefaultAllowed"
+        ],
+        "properties": {
+          "id": {"enum": ["vulkan", "dx12", "webgpu"]},
+          "captureMode": {"enum": ["dry-run"]},
+          "gpuTimingSource": {"type": "string", "minLength": 1},
+          "cpuTimingSource": {"type": "string", "minLength": 1},
+          "regressionWindowSource": {"type": "string", "minLength": 1},
+          "measurementOutputReady": {"type": "boolean"},
+          "outputRowReady": {"type": "boolean"},
+          "asyncDefaultAllowed": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

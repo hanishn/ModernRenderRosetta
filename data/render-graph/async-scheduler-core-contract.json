@@ -1,0 +1,70 @@
+{
+  "$schema": "../../schemas/render-graph/async-scheduler-core-contract-source.schema.json",
+  "graph": "bootstrap-render-graph",
+  "sourceOfTruth": "Shared async scheduler core contract for Vulkan, DX12, and WebGPU. Runtime async activation remains denied until measured backend evidence exists.",
+  "schedulerPolicy": {
+    "sharedDefinitionRequired": true,
+    "runtimeActivationDefault": "denied",
+    "fallbackExecutionRequired": true,
+    "measuredEvidenceRequiredBeforeAsync": true,
+    "unknownDeviceMode": "fallback",
+    "truthTableRequired": true,
+    "backendAsyncExecutionEnabled": false
+  },
+  "requiredBackends": ["vulkan", "dx12", "webgpu"],
+  "schedulerStages": [
+    {
+      "id": "declare-candidates",
+      "owner": "frame-graph",
+      "requiredArtifact": "docs/render-graph/bootstrap-async-capability-policy.json",
+      "activationBlocker": "candidate-policy-required"
+    },
+    {
+      "id": "resolve-backend-adapter",
+      "owner": "backend-adapter",
+      "requiredArtifact": "docs/render-graph/bootstrap-async-backend-plan-adapters.json",
+      "activationBlocker": "backend-adapter-required"
+    },
+    {
+      "id": "apply-measured-defaults",
+      "owner": "scheduler",
+      "requiredArtifact": "docs/render-graph/bootstrap-async-measured-defaults.json",
+      "activationBlocker": "measured-defaults-required"
+    },
+    {
+      "id": "verify-device-truth-table",
+      "owner": "qa",
+      "requiredArtifact": "docs/render-graph/bootstrap-async-device-truth-table.json",
+      "activationBlocker": "truth-table-required"
+    },
+    {
+      "id": "run-activation-preflight",
+      "owner": "qa",
+      "requiredArtifact": "docs/render-graph/bootstrap-async-scheduler-activation-preflight.json",
+      "activationBlocker": "activation-preflight-required"
+    }
+  ],
+  "backendResponsibilities": [
+    {
+      "backend": "vulkan",
+      "queueModel": "graphics-submit-with-compute-candidate-fallback",
+      "requiredFallbackQueue": "graphics",
+      "asyncExecutionQueue": "compute",
+      "runtimeActivationAllowed": false
+    },
+    {
+      "backend": "dx12",
+      "queueModel": "direct-queue-submit-with-compute-candidate-fallback",
+      "requiredFallbackQueue": "graphics",
+      "asyncExecutionQueue": "compute",
+      "runtimeActivationAllowed": false
+    },
+    {
+      "backend": "webgpu",
+      "queueModel": "single-queue-ordered-fallback",
+      "requiredFallbackQueue": "graphics",
+      "asyncExecutionQueue": "compute",
+      "runtimeActivationAllowed": false
+    }
+  ]
+}

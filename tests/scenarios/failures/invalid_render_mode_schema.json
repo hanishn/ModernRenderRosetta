@@ -1,0 +1,16 @@
+{
+  "name": "invalid-render-mode-schema-diagnostics",
+  "feature": "Expected failure fixture: unsupported renderMode must fail scenario schema validation before app launch with clear diagnostics.",
+  "render": {
+    "mode": "headless-gpu",
+    "scene": "textured-cubes",
+    "frames": 3,
+    "width": 320,
+    "height": 240,
+    "renderMode": "depth"
+  },
+  "report": {
+    "lastEvents": 10,
+    "hints": ["This fixture should fail schema validation before launching the app; check render.renderMode diagnostics first."]
+  }
+}

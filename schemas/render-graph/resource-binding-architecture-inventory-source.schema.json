@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resource Binding Architecture Inventory Source",
+  "type": "object",
+  "required": ["$schema", "id", "roadmap", "policy", "bindingClasses", "backends", "readinessGates"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "roadmap": {
+      "type": "object",
+      "required": ["phase", "feature", "requiredAcceptedDependencies", "acceptanceGates"],
+      "properties": {
+        "phase": {"type": "string", "minLength": 1},
+        "feature": {"type": "string", "minLength": 1},
+        "requiredAcceptedDependencies": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "acceptanceGates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        }
+      },
+      "additionalProperties": false
+    },
+    "policy": {
+      "type": "object",
+      "required": [
+        "runtimeBindingBehaviorChanged",
+        "sharedBindingSchemaRequired",
+        "boundedFallbackRequired",
+        "unboundedBindlessAllowed",
+        "webgpuProductBaselineRequired",
+        "commercialHardwareOnly"
+      ],
+      "properties": {
+        "runtimeBindingBehaviorChanged": {"type": "boolean"},
+        "sharedBindingSchemaRequired": {"type": "boolean"},
+        "boundedFallbackRequired": {"type": "boolean"},
+        "unboundedBindlessAllowed": {"type": "boolean"},
+        "webgpuProductBaselineRequired": {"type": "boolean"},
+        "commercialHardwareOnly": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "bindingClasses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "resourceKind", "shaderVisibility", "bindlessIntent", "fallbackModel"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "resourceKind": {"enum": ["buffer", "texture", "sampler"]},
+          "shaderVisibility": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"enum": ["vertex", "fragment", "compute"]}
+          },
+          "bindlessIntent": {"type": "string", "minLength": 1},
+          "fallbackModel": {"enum": ["bounded-array", "explicit-binding"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    "backends": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "bindingModel",
+          "primaryMechanism",
+          "layoutMechanism",
+          "fallbackMechanism",
+          "commercialBaseline",
+          "webgpuCompatible",
+          "runtimeImplementationReady",
+          "requiresBoundedFallback",
+          "notes"
+        ],
+        "properties": {
+          "id": {"enum": ["vulkan", "dx12", "webgpu"]},
+          "bindingModel": {"type": "string", "minLength": 1},
+          "primaryMechanism": {"type": "string", "minLength": 1},
+          "layoutMechanism": {"type": "string", "minLength": 1},
+          "fallbackMechanism": {"type": "string", "minLength": 1},
+          "commercialBaseline": {"type": "boolean"},
+          "webgpuCompatible": {"type": "boolean"},
+          "runtimeImplementationReady": {"type": "boolean"},
+          "requiresBoundedFallback": {"type": "boolean"},
+          "notes": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "readinessGates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "evidence"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "status": {"enum": ["planned", "pass", "fail"]},
+          "evidence": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

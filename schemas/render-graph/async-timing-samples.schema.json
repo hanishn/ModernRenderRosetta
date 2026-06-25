@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Async Timing Samples",
+  "type": "object",
+  "required": ["$schema", "graph", "sourceOfTruth", "capturePlan", "samplePolicy", "samples"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "graph": {"type": "string", "minLength": 1},
+    "sourceOfTruth": {"type": "string", "minLength": 1},
+    "capturePlan": {"type": "string", "minLength": 1},
+    "samplePolicy": {
+      "type": "object",
+      "required": [
+        "dryRunOnly",
+        "measurementExecutionEnabled",
+        "writesTruthTableRows",
+        "asyncDefaultAllowed"
+      ],
+      "properties": {
+        "dryRunOnly": {"type": "boolean"},
+        "measurementExecutionEnabled": {"type": "boolean"},
+        "writesTruthTableRows": {"type": "boolean"},
+        "asyncDefaultAllowed": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "samples": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "backend",
+          "sampleId",
+          "deviceIdentity",
+          "driverVersion",
+          "queueFamilyTopology",
+          "gpuTiming",
+          "cpuTiming",
+          "regressionWindow",
+          "measurementOutputReady",
+          "outputRowReady",
+          "asyncDefaultAllowed"
+        ],
+        "properties": {
+          "backend": {"enum": ["vulkan", "dx12", "webgpu"]},
+          "sampleId": {"type": "string", "minLength": 1},
+          "deviceIdentity": {
+            "type": "object",
+            "required": ["vendorId", "deviceId", "deviceName"],
+            "properties": {
+              "vendorId": {"type": "string", "minLength": 1},
+              "deviceId": {"type": "string", "minLength": 1},
+              "deviceName": {"type": "string", "minLength": 1}
+            },
+            "additionalProperties": false
+          },
+          "driverVersion": {"type": "string", "minLength": 1},
+          "queueFamilyTopology": {
+            "type": "object",
+            "required": ["graphicsQueueCount", "computeQueueCount", "asyncComputeQueueCount", "sharedGraphicsComputeQueue"],
+            "properties": {
+              "graphicsQueueCount": {"type": "integer", "minimum": 0},
+              "computeQueueCount": {"type": "integer", "minimum": 0},
+              "asyncComputeQueueCount": {"type": "integer", "minimum": 0},
+              "sharedGraphicsComputeQueue": {"type": "boolean"}
+            },
+            "additionalProperties": false
+          },
+          "gpuTiming": {
+            "type": "object",
+            "required": ["sampleCount", "medianMicroseconds", "p95Microseconds"],
+            "properties": {
+              "sampleCount": {"type": "integer", "minimum": 1},
+              "medianMicroseconds": {"type": "integer", "minimum": 1},
+              "p95Microseconds": {"type": "integer", "minimum": 1}
+            },
+            "additionalProperties": false
+          },
+          "cpuTiming": {
+            "type": "object",
+            "required": ["sampleCount", "medianMicroseconds", "p95Microseconds"],
+            "properties": {
+              "sampleCount": {"type": "integer", "minimum": 1},
+              "medianMicroseconds": {"type": "integer", "minimum": 1},
+              "p95Microseconds": {"type": "integer", "minimum": 1}
+            },
+            "additionalProperties": false
+          },
+          "regressionWindow": {
+            "type": "object",
+            "required": ["baselineId", "maxRegressionBasisPoints"],
+            "properties": {
+              "baselineId": {"type": "string", "minLength": 1},
+              "maxRegressionBasisPoints": {"type": "integer", "minimum": 0}
+            },
+            "additionalProperties": false
+          },
+          "measurementOutputReady": {"type": "boolean"},
+          "outputRowReady": {"type": "boolean"},
+          "asyncDefaultAllowed": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Phase 4 Commercial Visual Baseline Acceptance Report",
+  "type": "object",
+  "required": ["$schema", "status", "milestone", "gates", "counts", "artifacts", "errors"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "status": {"enum": ["pass", "fail"]},
+    "milestone": {
+      "type": "object",
+      "required": [
+        "id",
+        "roadmapStatus",
+        "readyToAccept",
+        "runtimeVisualBehaviorChanged",
+        "runtimeReadyFeatureGroups",
+        "runtimeReadyBackends",
+        "runtimeReadyScenarios",
+        "runtimeReadyCategories",
+        "acceptanceGates"
+      ],
+      "properties": {
+        "id": {"enum": ["phase-4-commercial-visual-baseline"]},
+        "roadmapStatus": {"type": "string", "minLength": 1},
+        "readyToAccept": {"type": "boolean"},
+        "runtimeVisualBehaviorChanged": {"const": false},
+        "runtimeReadyFeatureGroups": {"const": 0},
+        "runtimeReadyBackends": {"const": 0},
+        "runtimeReadyScenarios": {"const": 0},
+        "runtimeReadyCategories": {"const": 0},
+        "acceptanceGates": {
+          "type": "array",
+          "minItems": 2,
+          "items": {"enum": ["visual-baseline-goldens", "webgpu-parity"]}
+        }
+      },
+      "additionalProperties": false
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "evidence", "command"],
+        "properties": {
+          "status": {"enum": ["pass", "fail"]},
+          "evidence": {"type": "string", "minLength": 1},
+          "command": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "featureGroups",
+        "visualCategories",
+        "goldenScenarios",
+        "backendCoverageRows",
+        "backendParityRows",
+        "categoryParityRows",
+        "runtimeReadyFeatureGroups",
+        "runtimeReadyBackends",
+        "runtimeReadyScenarios",
+        "runtimeReadyCategories",
+        "qualityGateSteps"
+      ],
+      "properties": {
+        "featureGroups": {"type": "integer", "minimum": 6},
+        "visualCategories": {"type": "integer", "minimum": 5},
+        "goldenScenarios": {"type": "integer", "minimum": 5},
+        "backendCoverageRows": {"type": "integer", "minimum": 3},
+        "backendParityRows": {"type": "integer", "minimum": 3},
+        "categoryParityRows": {"type": "integer", "minimum": 5},
+        "runtimeReadyFeatureGroups": {"const": 0},
+        "runtimeReadyBackends": {"const": 0},
+        "runtimeReadyScenarios": {"const": 0},
+        "runtimeReadyCategories": {"const": 0},
+        "qualityGateSteps": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "errors": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "additionalProperties": false
+}

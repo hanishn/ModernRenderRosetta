@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schemas/render-graph/feature-bindless-bounded-fallback-presentation-policy.schema.json",
+  "markdown": {
+    "title": "Feature Bindless Bounded Fallback Acceptance Report",
+    "intro": "Generated from roadmap, Phase 2 acceptance, resource binding, contract surface, and quality-gate evidence. Do not hand-edit.",
+    "sections": {
+      "gates": "Gates",
+      "counts": "Counts",
+      "artifacts": "Artifacts",
+      "errors": "Errors"
+    },
+    "labels": {
+      "status": "Status",
+      "feature": "Feature",
+      "roadmapStatus": "Roadmap status",
+      "readyToAccept": "Ready to accept",
+      "runtimeBindingBehaviorChanged": "Runtime binding behavior changed",
+      "runtimeReadyBackends": "Runtime-ready backends",
+      "overBudgetRows": "Over-budget rows"
+    },
+    "tables": {
+      "gates": ["Gate", "Status", "Evidence", "Repro command"]
+    }
+  },
+  "cliSummary": {
+    "fields": [
+      {"key": "status", "source": "status.pass"},
+      {"key": "checked", "source": "args.check"},
+      {"key": "report", "source": "artifact.report"},
+      {"key": "markdown", "source": "artifact.markdown"},
+      {"key": "readyToAccept", "source": "feature.readyToAccept"},
+      {"key": "runtimeBindingBehaviorChanged", "source": "feature.runtimeBindingBehaviorChanged"},
+      {"key": "runtimeReadyBackends", "source": "feature.runtimeReadyBackends"},
+      {"key": "overBudgetRows", "source": "feature.overBudgetRows"},
+      {"key": "gates", "source": "gates.sorted"}
+    ]
+  }
+}

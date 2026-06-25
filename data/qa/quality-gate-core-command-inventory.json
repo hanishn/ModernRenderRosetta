@@ -1,0 +1,445 @@
+{
+  "$schema": "schemas/qa/quality-gate-core-command-inventory.schema.json",
+  "commands": [
+    {
+      "id": "runtimeTuningAssembly",
+      "stage": "preRenderGraph",
+      "command": [
+        "{python}",
+        "tools/assemble_runtime_tuning.py",
+        "--check"
+      ],
+      "projectedCommand": "{python} tools/assemble_runtime_tuning.py --check",
+      "order": 10,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated runtime tuning data is current."
+    },
+    {
+      "id": "runtimeConfigGeneration",
+      "stage": "preRenderGraph",
+      "command": [
+        "{python}",
+        "tools/generate_runtime_config.py"
+      ],
+      "projectedCommand": "{python} tools/generate_runtime_config.py",
+      "order": 20,
+      "requiredInQualityGate": true,
+      "purpose": "Regenerate runtime configuration from data-backed inputs."
+    },
+    {
+      "id": "scenarioSchema",
+      "stage": "preRenderGraph",
+      "command": [
+        "{python}",
+        "tools/write_scenario_schema.py",
+        "--check"
+      ],
+      "projectedCommand": "{python} tools/write_scenario_schema.py --check",
+      "order": 30,
+      "requiredInQualityGate": true,
+      "purpose": "Validate scenario schema generation is current."
+    },
+    {
+      "id": "scenarioSuiteValidation",
+      "stage": "preRenderGraph",
+      "command": [
+        "{python}",
+        "tools/run_scenarios.py",
+        "--validate-suites"
+      ],
+      "projectedCommand": "{python} tools/run_scenarios.py --validate-suites",
+      "order": 40,
+      "requiredInQualityGate": true,
+      "purpose": "Validate scenario suite metadata before executing scenarios."
+    },
+    {
+      "id": "normalScenarioValidation",
+      "stage": "preRenderGraph",
+      "command": [
+        "{python}",
+        "tools/run_scenarios.py",
+        "--suite",
+        "normal",
+        "--validate-only"
+      ],
+      "projectedCommand": "{python} tools/run_scenarios.py --suite normal --validate-only",
+      "order": 50,
+      "requiredInQualityGate": true,
+      "purpose": "Validate normal scenario definitions before render-graph checks."
+    },
+    {
+      "id": "renderGraphValidation",
+      "stage": "preRenderGraph",
+      "command": [
+        "{python}",
+        "tools/render_graph/validate_render_graph.py"
+      ],
+      "projectedCommand": "{python} tools/render_graph/validate_render_graph.py",
+      "order": 60,
+      "requiredInQualityGate": true,
+      "purpose": "Validate render-graph data before generated render-graph contract checks."
+    },
+    {
+      "id": "roadmapValidation",
+      "stage": "preContract",
+      "command": [
+        "{python}",
+        "tools/roadmap/validate_roadmap.py"
+      ],
+      "projectedCommand": "{python} tools/roadmap/validate_roadmap.py",
+      "order": 70,
+      "requiredInQualityGate": true,
+      "purpose": "Validate roadmap data and structure."
+    },
+    {
+      "id": "roadmapDocs",
+      "stage": "preContract",
+      "command": [
+        "{python}",
+        "tools/roadmap/generate_roadmap_docs.py",
+        "--check"
+      ],
+      "projectedCommand": "{python} tools/roadmap/generate_roadmap_docs.py --check",
+      "order": 80,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated roadmap documentation is current."
+    },
+    {
+      "id": "roadmapTerminology",
+      "stage": "preContract",
+      "command": [
+        "{python}",
+        "tools/roadmap/check_roadmap_terminology.py"
+      ],
+      "projectedCommand": "{python} tools/roadmap/check_roadmap_terminology.py",
+      "order": 90,
+      "requiredInQualityGate": true,
+      "purpose": "Validate roadmap terminology policy."
+    },
+    {
+      "id": "roadmapTasks",
+      "stage": "preContract",
+      "command": [
+        "{python}",
+        "tools/roadmap/generate_roadmap_tasks.py",
+        "--check"
+      ],
+      "projectedCommand": "{python} tools/roadmap/generate_roadmap_tasks.py --check",
+      "order": 100,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated roadmap task inventory is current."
+    },
+    {
+      "id": "githubProjectArtifacts",
+      "stage": "preContract",
+      "command": [
+        "{python}",
+        "tools/roadmap/generate_github_project_artifacts.py",
+        "--check"
+      ],
+      "projectedCommand": "{python} tools/roadmap/generate_github_project_artifacts.py --check",
+      "order": 105,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated GitHub project scaffold artifacts are current."
+    },
+    {
+      "id": "qaContract",
+      "stage": "preContract",
+      "command": [
+        "{python}",
+        "tools/qa/generate_qa_contract.py",
+        "--check"
+      ],
+      "projectedCommand": "{python} tools/qa/generate_qa_contract.py --check",
+      "order": 110,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated QA contract artifacts."
+    },
+    {
+      "id": "qaFindings",
+      "stage": "preContract",
+      "command": [
+        "{python}",
+        "tools/qa/validate_findings.py"
+      ],
+      "projectedCommand": "{python} tools/qa/validate_findings.py",
+      "order": 120,
+      "requiredInQualityGate": true,
+      "purpose": "Validate QA finding records."
+    },
+    {
+      "id": "magicNumbers",
+      "stage": "preContract",
+      "command": [
+        "{python}",
+        "tools/check_magic_numbers.py"
+      ],
+      "projectedCommand": "{python} tools/check_magic_numbers.py",
+      "order": 130,
+      "requiredInQualityGate": true,
+      "purpose": "Validate user-facing literals remain data-driven."
+    },
+    {
+      "id": "cliOptions",
+      "stage": "preContract",
+      "command": [
+        "{python}",
+        "tools/check_cli_options.py"
+      ],
+      "projectedCommand": "{python} tools/check_cli_options.py",
+      "order": 140,
+      "requiredInQualityGate": true,
+      "purpose": "Validate command-line option policy."
+    },
+    {
+      "id": "inputDispatchContract",
+      "stage": "preContract",
+      "command": [
+        "{python}",
+        "tools/check_input_dispatch_contract.py",
+        "--check"
+      ],
+      "projectedCommand": "{python} tools/check_input_dispatch_contract.py --check",
+      "order": 150,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated input dispatch contract artifacts."
+    },
+    {
+      "id": "gpuTriangleLiteralAudit",
+      "stage": "preContract",
+      "command": [
+        "{python}",
+        "tools/check_gputriangle_literal_audit.py",
+        "--check"
+      ],
+      "projectedCommand": "{python} tools/check_gputriangle_literal_audit.py --check",
+      "order": 160,
+      "requiredInQualityGate": true,
+      "purpose": "Validate GPU triangle literal audit artifacts are current."
+    },
+    {
+      "id": "toolUnitTests",
+      "stage": "preContract",
+      "command": [
+        "{python}",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/tests"
+      ],
+      "projectedCommand": "{python} -m unittest discover -s tools/tests",
+      "order": 267,
+      "requiredInQualityGate": true,
+      "purpose": "Run the tool unit test suite after runtime scenario-backed acceptance artifacts are generated."
+    },
+    {
+      "id": "formatCheck",
+      "stage": "preContract",
+      "command": [
+        "{python}",
+        "tools/check_format.py"
+      ],
+      "projectedCommand": "{python} tools/check_format.py",
+      "order": 180,
+      "requiredInQualityGate": true,
+      "purpose": "Validate C++ format policy."
+    },
+    {
+      "id": "compileDatabase",
+      "stage": "preContract",
+      "command": [
+        "{python}",
+        "tools/configure_compile_database.py",
+        "--preset",
+        "ninja-debug-compile-db"
+      ],
+      "projectedCommand": "{python} tools/configure_compile_database.py --preset ninja-debug-compile-db",
+      "order": 190,
+      "requiredInQualityGate": true,
+      "purpose": "Validate compile database configuration."
+    },
+    {
+      "id": "staticAnalysis",
+      "stage": "preContract",
+      "command": [
+        "{python}",
+        "tools/check_static_analysis.py",
+        "--preset",
+        "ninja-debug-compile-db"
+      ],
+      "projectedCommand": "{python} tools/check_static_analysis.py --preset ninja-debug-compile-db",
+      "order": 200,
+      "requiredInQualityGate": true,
+      "purpose": "Run static analysis using the compile database preset."
+    },
+    {
+      "id": "lifetimePolicy",
+      "stage": "preContract",
+      "command": [
+        "{python}",
+        "tools/check_lifetime_policy.py"
+      ],
+      "projectedCommand": "{python} tools/check_lifetime_policy.py",
+      "order": 210,
+      "requiredInQualityGate": true,
+      "purpose": "Validate lifetime policy checks."
+    },
+    {
+      "id": "cmakeConfigure",
+      "stage": "preContract",
+      "command": [
+        "cmake",
+        "--preset",
+        "{preset}"
+      ],
+      "projectedCommand": "cmake --preset {preset}",
+      "order": 215,
+      "requiredInQualityGate": true,
+      "purpose": "Configure the selected CMake preset before build in clean workspaces."
+    },
+    {
+      "id": "cmakeBuild",
+      "stage": "preContract",
+      "command": [
+        "cmake",
+        "--build",
+        "--preset",
+        "{preset}"
+      ],
+      "projectedCommand": "cmake --build --preset {preset}",
+      "order": 220,
+      "requiredInQualityGate": true,
+      "purpose": "Build the selected CMake preset."
+    },
+    {
+      "id": "ctestPreset",
+      "stage": "preContract",
+      "command": [
+        "ctest",
+        "--preset",
+        "{preset}",
+        "--output-on-failure"
+      ],
+      "projectedCommand": "ctest --preset {preset} --output-on-failure",
+      "order": 230,
+      "requiredInQualityGate": true,
+      "purpose": "Run CTest for the selected preset."
+    },
+    {
+      "id": "normalScenarioRun",
+      "stage": "preContract",
+      "command": [
+        "{python}",
+        "tools/run_scenarios.py",
+        "--suite",
+        "normal",
+        "--no-build"
+      ],
+      "projectedCommand": "{python} tools/run_scenarios.py --suite normal --no-build",
+      "order": 240,
+      "requiredInQualityGate": true,
+      "purpose": "Run normal scenarios against the already-built binary."
+    },
+    {
+      "id": "expectedFailureScenarioRun",
+      "stage": "preContract",
+      "command": [
+        "{python}",
+        "tools/run_scenarios.py",
+        "--suite",
+        "expected_failures",
+        "--no-build",
+        "--expect-failures",
+        "--out-root",
+        "build/scenario-failure-runs"
+      ],
+      "projectedCommand": "{python} tools/run_scenarios.py --suite expected_failures --no-build --expect-failures --out-root build/scenario-failure-runs",
+      "order": 250,
+      "requiredInQualityGate": true,
+      "purpose": "Run expected-failure scenarios and require the expected failures to remain controlled."
+    },
+    {
+      "id": "allScenarioRun",
+      "stage": "preContract",
+      "command": [
+        "{python}",
+        "tools/run_scenarios.py",
+        "--no-build"
+      ],
+      "projectedCommand": "{python} tools/run_scenarios.py --no-build",
+      "order": 260,
+      "requiredInQualityGate": true,
+      "purpose": "Run all scenarios against the already-built binary."
+    },
+    {
+      "id": "negativeLogScan",
+      "stage": "postContract",
+      "command": [
+        "rg",
+        "-n",
+        "\"severity\":\"(Error|Fatal)\"|renderer\\.validation\\.message|Vulkan validation:|device lost|VK_ERROR_DEVICE_LOST|renderer\\.resource\\.leak|\"liveResources\":[1-9]",
+        "build/scenario-runs",
+        "-g",
+        "app.log"
+      ],
+      "projectedCommand": "rg -n \"severity\":\"(Error|Fatal)\"|renderer\\.validation\\.message|Vulkan validation:|device lost|VK_ERROR_DEVICE_LOST|renderer\\.resource\\.leak|\"liveResources\":[1-9] build/scenario-runs -g app.log",
+      "order": 270,
+      "requiredInQualityGate": true,
+      "expectedReturncodes": [
+        1
+      ],
+      "note": "ripgrep return code 1 means no matches, which is the pass condition for this scan.",
+      "purpose": "Fail the quality gate if scenario logs contain error, validation, device-loss, or leak evidence."
+    },
+    {
+      "id": "unknownCategoryScan",
+      "stage": "postContract",
+      "command": [
+        "rg",
+        "-n",
+        "category is unknown|renderer\\.surprise",
+        "build/scenario-runs",
+        "build/scenario-failure-runs",
+        "-g",
+        "scenario-report.json",
+        "-g",
+        "scenario-batch-report.json"
+      ],
+      "projectedCommand": "rg -n category is unknown|renderer\\.surprise build/scenario-runs build/scenario-failure-runs -g scenario-report.json -g scenario-batch-report.json",
+      "order": 280,
+      "requiredInQualityGate": true,
+      "expectedReturncodes": [
+        1
+      ],
+      "note": "ripgrep return code 1 means no unknown-category evidence was found.",
+      "purpose": "Fail the quality gate if scenario reports contain unknown categories."
+    },
+    {
+      "id": "phase1FrameGraphAcceptanceReport",
+      "stage": "preContract",
+      "command": [
+        "{python}",
+        "tools/render_graph/generate_phase1_frame_graph_acceptance_report.py",
+        "--check"
+      ],
+      "projectedCommand": "{python} tools/render_graph/generate_phase1_frame_graph_acceptance_report.py --check",
+      "order": 265,
+      "requiredInQualityGate": true,
+      "purpose": "Validate Phase 1 frame graph acceptance after normal scenario runtime evidence exists."
+    },
+    {
+      "id": "featureFrameGraphAcceptanceReport",
+      "stage": "preContract",
+      "command": [
+        "{python}",
+        "tools/render_graph/generate_feature_frame_graph_acceptance_report.py",
+        "--check"
+      ],
+      "projectedCommand": "{python} tools/render_graph/generate_feature_frame_graph_acceptance_report.py --check",
+      "order": 266,
+      "requiredInQualityGate": true,
+      "purpose": "Validate feature frame graph acceptance after Phase 1 frame graph acceptance evidence exists."
+    }
+  ]
+}

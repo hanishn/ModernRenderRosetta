@@ -1,0 +1,155 @@
+{
+  "$schema": "../../schemas/render-graph/asset-build-report-instance-contract-source.schema.json",
+  "id": "phase-5-asset-build-report-instance-contract",
+  "schemaFoundation": "docs/render-graph/asset-build-report-schema-foundation.json",
+  "reproducibleBuildManifest": "docs/render-graph/reproducible-asset-build-manifest.json",
+  "assetBuildReportSchema": "schemas/render-graph/asset-build-report.schema.json",
+  "policy": {
+    "runtimeAssetLoadingBehaviorChanged": false,
+    "allDerivedCategoriesRequireSampleReport": true,
+    "allBuildRowsRequireSampleReport": true,
+    "artifactHashMustBeSha256": true,
+    "sourceHashMustBeSha256": true,
+    "generatedRuntimeHeaderChangeAllowed": false
+  },
+  "sampleReports": [
+    {
+      "derivedCategory": "runtime-scene-manifest",
+      "buildRow": "build-runtime-scene-manifest",
+      "reportPath": "build/asset-reports/runtime-scene-manifest.json",
+      "report": {
+        "assetId": "sample-scene",
+        "sourcePath": "assets/source/sample-scene.gltf",
+        "derivedPath": "build/assets/runtime-scene-manifest.json",
+        "toolInput": "gltf-importer",
+        "toolVersion": "0.0.0-contract",
+        "sourceHash": "0000000000000000000000000000000000000000000000000000000000000001",
+        "artifactHash": "1000000000000000000000000000000000000000000000000000000000000001",
+        "warnings": []
+      },
+      "runtimeImplementationReady": false
+    },
+    {
+      "derivedCategory": "runtime-mesh-buffer",
+      "buildRow": "build-runtime-mesh-buffer",
+      "reportPath": "build/asset-reports/runtime-mesh-buffer.json",
+      "report": {
+        "assetId": "sample-mesh",
+        "sourcePath": "assets/source/sample-mesh.obj",
+        "derivedPath": "build/assets/runtime-mesh-buffer.bin",
+        "toolInput": "mesh-packer",
+        "toolVersion": "0.0.0-contract",
+        "sourceHash": "0000000000000000000000000000000000000000000000000000000000000002",
+        "artifactHash": "1000000000000000000000000000000000000000000000000000000000000002",
+        "warnings": []
+      },
+      "runtimeImplementationReady": false
+    },
+    {
+      "derivedCategory": "runtime-texture-package",
+      "buildRow": "build-runtime-texture-package",
+      "reportPath": "build/asset-reports/runtime-texture-package.json",
+      "report": {
+        "assetId": "sample-texture",
+        "sourcePath": "assets/source/sample-texture.png",
+        "derivedPath": "build/assets/runtime-texture-package.ktx2",
+        "toolInput": "texture-packer",
+        "toolVersion": "0.0.0-contract",
+        "sourceHash": "0000000000000000000000000000000000000000000000000000000000000003",
+        "artifactHash": "1000000000000000000000000000000000000000000000000000000000000003",
+        "warnings": []
+      },
+      "runtimeImplementationReady": false
+    },
+    {
+      "derivedCategory": "runtime-material-package",
+      "buildRow": "build-runtime-material-package",
+      "reportPath": "build/asset-reports/runtime-material-package.json",
+      "report": {
+        "assetId": "sample-material",
+        "sourcePath": "assets/source/sample-material.material.json",
+        "derivedPath": "build/assets/runtime-material-package.json",
+        "toolInput": "material-packer",
+        "toolVersion": "0.0.0-contract",
+        "sourceHash": "0000000000000000000000000000000000000000000000000000000000000004",
+        "artifactHash": "1000000000000000000000000000000000000000000000000000000000000004",
+        "warnings": []
+      },
+      "runtimeImplementationReady": false
+    },
+    {
+      "derivedCategory": "runtime-animation-package",
+      "buildRow": "build-runtime-animation-package",
+      "reportPath": "build/asset-reports/runtime-animation-package.json",
+      "report": {
+        "assetId": "sample-animation",
+        "sourcePath": "assets/source/sample-animation.anim",
+        "derivedPath": "build/assets/runtime-animation-package.bin",
+        "toolInput": "animation-packer",
+        "toolVersion": "0.0.0-contract",
+        "sourceHash": "0000000000000000000000000000000000000000000000000000000000000005",
+        "artifactHash": "1000000000000000000000000000000000000000000000000000000000000005",
+        "warnings": []
+      },
+      "runtimeImplementationReady": false
+    }
+  ],
+  "invalidCases": [
+    {
+      "id": "missing-required-field",
+      "sampleReport": "runtime-scene-manifest",
+      "operation": "remove-field",
+      "field": "assetId",
+      "expectedError": "missing required field assetId"
+    },
+    {
+      "id": "bad-source-hash",
+      "sampleReport": "runtime-mesh-buffer",
+      "operation": "set-field",
+      "field": "sourceHash",
+      "value": "not-a-sha256",
+      "expectedError": "sourceHash must be lowercase sha256"
+    },
+    {
+      "id": "bad-artifact-hash",
+      "sampleReport": "runtime-texture-package",
+      "operation": "set-field",
+      "field": "artifactHash",
+      "value": "ABCDEF",
+      "expectedError": "artifactHash must be lowercase sha256"
+    },
+    {
+      "id": "unknown-tool-input",
+      "sampleReport": "runtime-material-package",
+      "operation": "set-field",
+      "field": "toolInput",
+      "value": "unknown-tool",
+      "expectedError": "toolInput references unknown tool input"
+    },
+    {
+      "id": "wrong-derived-path",
+      "sampleReport": "runtime-animation-package",
+      "operation": "set-field",
+      "field": "derivedPath",
+      "value": "build/assets/wrong.bin",
+      "expectedError": "derivedPath must match build outputPath"
+    }
+  ],
+  "validationGates": [
+    {
+      "id": "asset-report-schema",
+      "status": "planned",
+      "evidence": "Sample reports validate against the generated report field contract."
+    },
+    {
+      "id": "asset-build-reproducible",
+      "status": "planned",
+      "evidence": "Each sample report links to a reproducible build row and artifact hash row."
+    },
+    {
+      "id": "runtime-unchanged",
+      "status": "pass",
+      "evidence": "This instance contract does not change runtime asset loading behavior."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "runtime-expectation-diagnostics",
+  "feature": "Expected failure fixture: valid render must preserve logs and artifacts when a log expectation is intentionally wrong.",
+  "render": {
+    "mode": "headless-gpu",
+    "scene": "textured-cubes",
+    "frames": 3,
+    "width": 320,
+    "height": 240,
+    "requireScreenshot": true,
+    "renderMode": "lit",
+    "view": "front"
+  },
+  "expectations": {
+    "events": [
+      {"category": "app.lifecycle", "severity": "Info", "messageContains": "INTENTIONAL MISSING EVENT FOR FAILURE DIAGNOSTICS"}
+    ],
+    "negative": {
+      "noSeverityAtOrAbove": ["Error"],
+      "messageNotContains": ["device lost"]
+    }
+  },
+  "log": {
+    "minSeverity": "debug"
+  },
+  "report": {
+    "lastEvents": 20,
+    "hints": ["This fixture should render successfully, then fail on an intentionally missing expected log event."]
+  }
+}

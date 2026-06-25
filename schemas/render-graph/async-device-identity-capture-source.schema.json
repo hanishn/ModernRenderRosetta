@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Async Device Identity Capture Source",
+  "type": "object",
+  "required": [
+    "$schema",
+    "graph",
+    "sourceOfTruth",
+    "capturePolicy",
+    "requiredTruthTableEvidence",
+    "capturedEvidence",
+    "deferredEvidence",
+    "backends"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "graph": {"type": "string", "minLength": 1},
+    "sourceOfTruth": {"type": "string", "minLength": 1},
+    "capturePolicy": {
+      "type": "object",
+      "required": ["dryRunOnly", "allowUnknownDevices", "unknownDeviceMode", "backendAsyncExecutionEnabled", "writesTruthTableRows"],
+      "properties": {
+        "dryRunOnly": {"type": "boolean"},
+        "allowUnknownDevices": {"type": "boolean"},
+        "unknownDeviceMode": {"enum": ["fallback"]},
+        "backendAsyncExecutionEnabled": {"type": "boolean"},
+        "writesTruthTableRows": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "requiredTruthTableEvidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "capturedEvidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "deferredEvidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "backends": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "captureMode",
+          "deviceIdentitySource",
+          "driverVersionSource",
+          "queueFamilyTopologySource",
+          "outputRowReady",
+          "asyncDefaultAllowed"
+        ],
+        "properties": {
+          "id": {"enum": ["vulkan", "dx12", "webgpu"]},
+          "captureMode": {"enum": ["dry-run"]},
+          "deviceIdentitySource": {"type": "string", "minLength": 1},
+          "driverVersionSource": {"type": "string", "minLength": 1},
+          "queueFamilyTopologySource": {"type": "string", "minLength": 1},
+          "outputRowReady": {"type": "boolean"},
+          "asyncDefaultAllowed": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

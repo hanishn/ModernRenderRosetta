@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Quality Gate Contract Evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["phase9PolicyDigest", "schemaRefInventory", "contractFixtureSchema"],
+  "properties": {
+    "phase9PolicyDigest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "command",
+        "commandPresent",
+        "status",
+        "checked",
+        "rows",
+        "rowsDigest",
+        "rowsDigestProvenance"
+      ],
+      "properties": {
+        "command": {
+          "type": "string",
+          "enum": [
+            "tools/render_graph/generate_phase9_developer_tools_platform_acceptance_report.py --check-policy-digest"
+          ]
+        },
+        "commandPresent": {"type": "boolean"},
+        "status": {"type": "string", "enum": ["pass", "fail", "planned", "missing", "unknown"]},
+        "checked": {"type": "string"},
+        "rows": {"type": "integer"},
+        "rowsDigest": {"type": "string"},
+        "rowsDigestProvenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["algorithm", "canonicalization", "digestSource", "rowCount"],
+          "properties": {
+            "algorithm": {"type": "string"},
+            "canonicalization": {"type": "string"},
+            "digestSource": {"type": "string"},
+            "rowCount": {"type": "integer"}
+          }
+        }
+      }
+    },
+    "schemaRefInventory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "command",
+        "commandPresent",
+        "status",
+        "checked",
+        "schemas",
+        "refCount",
+        "documentation",
+        "errors"
+      ],
+      "properties": {
+        "command": {
+          "type": "string",
+          "enum": [
+            "tools/check_report_contract.py --check-schema-refs"
+          ]
+        },
+        "commandPresent": {"type": "boolean"},
+        "status": {"type": "string", "enum": ["pass", "fail", "planned", "missing", "unknown"]},
+        "checked": {"type": "string"},
+        "schemas": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "refCount": {"type": "integer"},
+        "documentation": {"type": "string"},
+        "errors": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "contractFixtureSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "command",
+        "commandPresent",
+        "status",
+        "checked",
+        "fixture",
+        "schema",
+        "errors"
+      ],
+      "properties": {
+        "command": {
+          "type": "string",
+          "enum": [
+            "tools/quality_gate_contract_fixtures.py --check"
+          ]
+        },
+        "commandPresent": {"type": "boolean"},
+        "status": {"type": "string", "enum": ["pass", "fail", "planned", "missing", "unknown"]},
+        "checked": {"type": "string"},
+        "fixture": {"type": "string"},
+        "schema": {"type": "string"},
+        "errors": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    }
+  }
+}

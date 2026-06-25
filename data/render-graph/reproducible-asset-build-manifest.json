@@ -1,0 +1,151 @@
+{
+  "$schema": "../../schemas/render-graph/reproducible-asset-build-manifest-source.schema.json",
+  "id": "phase-5-reproducible-asset-build-manifest",
+  "sourceInventory": "docs/render-graph/content-pipeline-foundation-inventory.json",
+  "policy": {
+    "runtimeAssetLoadingBehaviorChanged": false,
+    "deterministicToolInputsRequired": true,
+    "sourceToDerivedCoverageRequired": true,
+    "artifactHashRowsRequired": true,
+    "assetReportSchemaRequired": true,
+    "generatedRuntimeHeaderChangeAllowed": false
+  },
+  "toolInputs": [
+    {
+      "id": "gltf-importer",
+      "tool": "asset_tool_gltf_import",
+      "versionPolicy": "pinned-semver",
+      "deterministic": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "mesh-packer",
+      "tool": "asset_tool_mesh_pack",
+      "versionPolicy": "pinned-semver",
+      "deterministic": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "texture-packer",
+      "tool": "asset_tool_texture_pack",
+      "versionPolicy": "pinned-semver",
+      "deterministic": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "material-packer",
+      "tool": "asset_tool_material_pack",
+      "versionPolicy": "pinned-semver",
+      "deterministic": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "animation-packer",
+      "tool": "asset_tool_animation_pack",
+      "versionPolicy": "pinned-semver",
+      "deterministic": true,
+      "runtimeImplementationReady": false
+    }
+  ],
+  "buildRows": [
+    {
+      "id": "build-runtime-scene-manifest",
+      "sourceCategory": "gltf-scene",
+      "derivedCategory": "runtime-scene-manifest",
+      "toolInput": "gltf-importer",
+      "outputPath": "build/assets/runtime-scene-manifest.json",
+      "reproducible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "build-runtime-mesh-buffer",
+      "sourceCategory": "mesh-geometry",
+      "derivedCategory": "runtime-mesh-buffer",
+      "toolInput": "mesh-packer",
+      "outputPath": "build/assets/runtime-mesh-buffer.bin",
+      "reproducible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "build-runtime-texture-package",
+      "sourceCategory": "texture-image",
+      "derivedCategory": "runtime-texture-package",
+      "toolInput": "texture-packer",
+      "outputPath": "build/assets/runtime-texture-package.ktx2",
+      "reproducible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "build-runtime-material-package",
+      "sourceCategory": "material-description",
+      "derivedCategory": "runtime-material-package",
+      "toolInput": "material-packer",
+      "outputPath": "build/assets/runtime-material-package.json",
+      "reproducible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "build-runtime-animation-package",
+      "sourceCategory": "animation-clip",
+      "derivedCategory": "runtime-animation-package",
+      "toolInput": "animation-packer",
+      "outputPath": "build/assets/runtime-animation-package.bin",
+      "reproducible": true,
+      "runtimeImplementationReady": false
+    }
+  ],
+  "artifactHashRows": [
+    {
+      "derivedCategory": "runtime-scene-manifest",
+      "hashAlgorithm": "sha256",
+      "hashInput": "source-bytes-tool-version-build-options",
+      "reportPath": "build/asset-reports/runtime-scene-manifest.json",
+      "runtimeImplementationReady": false
+    },
+    {
+      "derivedCategory": "runtime-mesh-buffer",
+      "hashAlgorithm": "sha256",
+      "hashInput": "source-bytes-tool-version-build-options",
+      "reportPath": "build/asset-reports/runtime-mesh-buffer.json",
+      "runtimeImplementationReady": false
+    },
+    {
+      "derivedCategory": "runtime-texture-package",
+      "hashAlgorithm": "sha256",
+      "hashInput": "source-bytes-tool-version-build-options",
+      "reportPath": "build/asset-reports/runtime-texture-package.json",
+      "runtimeImplementationReady": false
+    },
+    {
+      "derivedCategory": "runtime-material-package",
+      "hashAlgorithm": "sha256",
+      "hashInput": "source-bytes-tool-version-build-options",
+      "reportPath": "build/asset-reports/runtime-material-package.json",
+      "runtimeImplementationReady": false
+    },
+    {
+      "derivedCategory": "runtime-animation-package",
+      "hashAlgorithm": "sha256",
+      "hashInput": "source-bytes-tool-version-build-options",
+      "reportPath": "build/asset-reports/runtime-animation-package.json",
+      "runtimeImplementationReady": false
+    }
+  ],
+  "validationGates": [
+    {
+      "id": "asset-build-reproducible",
+      "status": "planned",
+      "evidence": "Every derived asset category has a deterministic source-to-derived build row."
+    },
+    {
+      "id": "asset-report-schema",
+      "status": "planned",
+      "evidence": "Every derived asset category has an artifact hash row and report output path."
+    },
+    {
+      "id": "runtime-unchanged",
+      "status": "pass",
+      "evidence": "This manifest does not change runtime asset loading behavior."
+    }
+  ]
+}

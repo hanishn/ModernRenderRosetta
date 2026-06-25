@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Screenshot Smoke Preflight Request Instance",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "fixture",
+    "backend",
+    "viewport",
+    "scenario",
+    "mode",
+    "outputRoot",
+    "expectedArtifacts",
+    "captureTimeout",
+    "failurePolicy",
+    "captureExecutionEnabled",
+    "artifactWritesAllowed"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "fixture": {"type": "string", "minLength": 1},
+    "backend": {"type": "string", "minLength": 1},
+    "viewport": {"type": "string", "minLength": 1},
+    "scenario": {"type": "string", "minLength": 1},
+    "mode": {"type": "string", "minLength": 1},
+    "outputRoot": {"type": "string", "minLength": 1},
+    "expectedArtifacts": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "captureTimeout": {"type": "string", "minLength": 1},
+    "failurePolicy": {"type": "string", "minLength": 1},
+    "unknownFields": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "unknownReason": {"type": "string"},
+    "captureExecutionEnabled": {"const": false},
+    "artifactWritesAllowed": {"const": false}
+  },
+  "additionalProperties": false
+}

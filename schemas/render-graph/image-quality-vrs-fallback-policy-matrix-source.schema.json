@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Image Quality VRS Fallback Policy Matrix Source",
+  "type": "object",
+  "required": ["$schema", "id", "sourceInventory", "sourceVrsAcceptance", "roadmap", "policy", "categoryFallbackRows", "backendCapabilityRows", "readinessGates"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceInventory": {"type": "string", "minLength": 1},
+    "sourceVrsAcceptance": {"type": "string", "minLength": 1},
+    "roadmap": {
+      "type": "object",
+      "required": ["phase", "requiredAcceptedDependencies", "acceptanceGates"],
+      "properties": {
+        "phase": {"type": "string", "minLength": 1},
+        "requiredAcceptedDependencies": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "acceptanceGates": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      },
+      "additionalProperties": false
+    },
+    "policy": {
+      "type": "object",
+      "required": [
+        "runtimeImageQualityBehaviorChanged",
+        "runtimeVrsBehaviorChanged",
+        "vrsOptionalFeatureFlagRequired",
+        "vrsRequiredForCorrectnessAllowed",
+        "fullRateFallbackRequired",
+        "webgpuFullRateBaselineRequired",
+        "dataDrivenVrsPolicyRequired",
+        "broadHardwareOnly",
+        "webgpuProductBaselineRequired",
+        "commercialShippingFeaturesOnly",
+        "researchOnlyFeaturesAllowed"
+      ],
+      "properties": {
+        "runtimeImageQualityBehaviorChanged": {"type": "boolean"},
+        "runtimeVrsBehaviorChanged": {"type": "boolean"},
+        "vrsOptionalFeatureFlagRequired": {"type": "boolean"},
+        "vrsRequiredForCorrectnessAllowed": {"type": "boolean"},
+        "fullRateFallbackRequired": {"type": "boolean"},
+        "webgpuFullRateBaselineRequired": {"type": "boolean"},
+        "dataDrivenVrsPolicyRequired": {"type": "boolean"},
+        "broadHardwareOnly": {"type": "boolean"},
+        "webgpuProductBaselineRequired": {"type": "boolean"},
+        "commercialShippingFeaturesOnly": {"type": "boolean"},
+        "researchOnlyFeaturesAllowed": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "categoryFallbackRows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "goldenCategory", "vrsEligible", "vrsRequiredForCorrectness", "fallbackMode", "webgpuBaseline", "runtimeImplementationReady"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "goldenCategory": {"type": "string", "minLength": 1},
+          "vrsEligible": {"type": "boolean"},
+          "vrsRequiredForCorrectness": {"type": "boolean"},
+          "fallbackMode": {"type": "string", "minLength": 1},
+          "webgpuBaseline": {"enum": ["full-rate"]},
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "backendCapabilityRows": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["backend", "capabilitySource", "supportsVrsWhenAvailable", "productDefault", "fallbackWhenUnavailable", "runtimeImplementationReady"],
+        "properties": {
+          "backend": {"enum": ["vulkan", "dx12", "webgpu"]},
+          "capabilitySource": {"type": "string", "minLength": 1},
+          "supportsVrsWhenAvailable": {"type": "boolean"},
+          "productDefault": {"type": "string", "minLength": 1},
+          "fallbackWhenUnavailable": {"type": "string", "minLength": 1},
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "readinessGates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "evidence"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "status": {"enum": ["planned", "pass", "fail"]},
+          "evidence": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

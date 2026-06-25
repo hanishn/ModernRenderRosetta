@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Quality Gate Run Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "status", "commands", "artifacts", "hashes", "contractEvidence"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "runId": {"type": "string", "minLength": 1},
+    "sessionId": {"type": "string"},
+    "correlationId": {"type": "string"},
+    "startedUtc": {"type": "string"},
+    "finishedUtc": {"type": "string"},
+    "status": {"type": "string", "enum": ["pass", "fail", "planned"]},
+    "preset": {"type": "string"},
+    "environment": {"type": "object"},
+    "commands": {
+      "type": "array",
+      "items": {"type": "object"}
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "hashes": {"type": "object"},
+    "contractEvidence": {"$ref": "quality-gate-contract-evidence.schema.json"},
+    "linkedFindings": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "steps": {"type": "integer"},
+        "failedSteps": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    }
+  }
+}

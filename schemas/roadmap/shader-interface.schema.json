@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shader Interface Contract",
+  "type": "object",
+  "required": ["id", "entryPoints", "bindings", "vertexLayouts", "targets", "variants", "reflectionExpectations"],
+  "properties": {
+    "id": {"type": "string"},
+    "entryPoints": {"type": "array", "items": {"type": "object"}},
+    "bindings": {"type": "array", "items": {"type": "object"}},
+    "vertexLayouts": {"type": "array", "items": {"type": "object"}},
+    "targets": {"type": "array", "items": {"type": "object"}},
+    "variants": {"type": "array", "items": {"type": "object"}},
+    "reflectionExpectations": {"type": "array", "items": {"type": "object"}}
+  },
+  "additionalProperties": true
+}

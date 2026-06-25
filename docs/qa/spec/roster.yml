@@ -1,0 +1,24 @@
+version: 1
+description: "Roster-backed identities allowed in QA diagnostic findings."
+rules:
+  createdByMustBeRosterMember: true
+  ownerMustBeRosterMember: true
+  avoidAliases:
+    - default
+members:
+  nhanish:
+    kind: human
+    displayName: "Nhanish"
+    notes: "Human project owner."
+  graphics-developer:
+    kind: staff
+    displayName: "Graphics Developer"
+    notes: "AI staff member for graphics/development work."
+  unassigned:
+    kind: placeholder
+    displayName: "Unassigned"
+    notes: "Temporary owner when responsibility has not been assigned."
+  needs_human:
+    kind: placeholder
+    displayName: "Needs Human"
+    notes: "Temporary owner when a human decision or repro is required."

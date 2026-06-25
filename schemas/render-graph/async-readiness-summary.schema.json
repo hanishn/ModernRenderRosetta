@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Async Readiness Summary",
+  "type": "object",
+  "required": [
+    "$schema",
+    "graph",
+    "status",
+    "sourceArtifacts",
+    "requiredBackends",
+    "gates",
+    "backendRows"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "graph": {"type": "string", "minLength": 1},
+    "status": {"enum": ["blocked_for_async_enablement"]},
+    "sourceArtifacts": {
+      "type": "array",
+      "minItems": 8,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "requiredBackends": {
+      "type": "array",
+      "minItems": 3,
+      "items": {"enum": ["vulkan", "dx12", "webgpu"]}
+    },
+    "gates": {
+      "type": "object",
+      "required": [
+        "schedulerFallback",
+        "truthTableEvidence",
+        "identityCapture",
+        "timingCapture",
+        "timingSamples",
+        "exportContract",
+        "manifestFixture",
+        "measurementIngestion",
+        "ingestionArtifactManifest",
+        "writeGuard"
+      ],
+      "properties": {
+        "schedulerFallback": {"$ref": "#/$defs/gate"},
+        "truthTableEvidence": {"$ref": "#/$defs/gate"},
+        "identityCapture": {"$ref": "#/$defs/gate"},
+        "timingCapture": {"$ref": "#/$defs/gate"},
+        "timingSamples": {"$ref": "#/$defs/gate"},
+        "exportContract": {"$ref": "#/$defs/gate"},
+        "manifestFixture": {"$ref": "#/$defs/gate"},
+        "measurementIngestion": {"$ref": "#/$defs/gate"},
+        "ingestionArtifactManifest": {"$ref": "#/$defs/gate"},
+        "writeGuard": {"$ref": "#/$defs/gate"}
+      },
+      "additionalProperties": false
+    },
+    "backendRows": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "backend",
+          "schedulerMode",
+          "executionQueue",
+          "truthTableMeasuredDeviceCount",
+          "identityOutputRowReady",
+          "timingMeasurementOutputReady",
+          "timingOutputRowReady",
+          "sampleOutputReady",
+          "manifestOutputReady",
+          "ingestionArtifactManifestPresent",
+          "ingestionArtifactManifestArtifactCount",
+          "ingestionArtifactManifestSharesSourceTruthTable",
+          "ingestionArtifactManifestTruthTableMutationAllowed",
+          "ingestionArtifactManifestWriteDecision",
+          "writeGuardAllowed",
+          "asyncDefaultAllowed"
+        ],
+        "properties": {
+          "backend": {"enum": ["vulkan", "dx12", "webgpu"]},
+          "schedulerMode": {"type": "string", "minLength": 1},
+          "executionQueue": {"type": "string", "minLength": 1},
+          "truthTableMeasuredDeviceCount": {"type": "integer", "minimum": 0},
+          "identityOutputRowReady": {"type": "boolean"},
+          "timingMeasurementOutputReady": {"type": "boolean"},
+          "timingOutputRowReady": {"type": "boolean"},
+          "sampleOutputReady": {"type": "boolean"},
+          "manifestOutputReady": {"type": "boolean"},
+          "ingestionArtifactManifestPresent": {"type": "boolean"},
+          "ingestionArtifactManifestArtifactCount": {"type": "integer", "minimum": 0},
+          "ingestionArtifactManifestSharesSourceTruthTable": {"type": "boolean"},
+          "ingestionArtifactManifestTruthTableMutationAllowed": {"type": "boolean"},
+          "ingestionArtifactManifestWriteDecision": {"enum": ["denied"]},
+          "writeGuardAllowed": {"type": "boolean"},
+          "asyncDefaultAllowed": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "$defs": {
+    "gate": {
+      "type": "object",
+      "required": ["status", "reason"],
+      "properties": {
+        "status": {"enum": ["pass"]},
+        "reason": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

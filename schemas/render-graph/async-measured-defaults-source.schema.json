@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Async Measured Defaults Source",
+  "type": "object",
+  "required": ["$schema", "graph", "sourceOfTruth", "evidenceRequired", "defaultDecision", "candidateOverrides"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "graph": {"type": "string", "minLength": 1},
+    "sourceOfTruth": {"type": "string", "minLength": 1},
+    "evidenceRequired": {
+      "type": "object",
+      "required": ["deviceTruthTable", "gpuTiming", "cpuTiming", "regressionWindow"],
+      "properties": {
+        "deviceTruthTable": {"type": "boolean"},
+        "gpuTiming": {"type": "boolean"},
+        "cpuTiming": {"type": "boolean"},
+        "regressionWindow": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "defaultDecision": {
+      "type": "object",
+      "required": ["mode", "asyncEnabledByDefault", "reason"],
+      "properties": {
+        "mode": {"enum": ["fallback"]},
+        "asyncEnabledByDefault": {"type": "boolean"},
+        "reason": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "candidateOverrides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["pass", "mode", "asyncEnabledByDefault", "reason"],
+        "properties": {
+          "pass": {"type": "string", "minLength": 1},
+          "mode": {"enum": ["fallback"]},
+          "asyncEnabledByDefault": {"type": "boolean"},
+          "reason": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

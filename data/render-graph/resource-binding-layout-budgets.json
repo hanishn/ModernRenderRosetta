@@ -1,0 +1,82 @@
+{
+  "$schema": "../../schemas/render-graph/resource-binding-layout-budgets-source.schema.json",
+  "id": "phase-2-resource-binding-layout-budgets",
+  "sourceFoundation": "docs/render-graph/resource-binding-schema-foundation.json",
+  "policy": {
+    "runtimeBindingBehaviorChanged": false,
+    "runtimeImplementationReady": false,
+    "webgpuBaselineRequired": true,
+    "rejectOverBudgetLayouts": true
+  },
+  "backendBudgets": [
+    {
+      "backend": "vulkan",
+      "runtimeReady": false,
+      "limitClasses": {
+        "small-uniform-table": 12,
+        "material-texture-table": 64,
+        "material-sampler-table": 16,
+        "storage-buffer-table": 24
+      }
+    },
+    {
+      "backend": "dx12",
+      "runtimeReady": false,
+      "limitClasses": {
+        "small-uniform-table": 12,
+        "material-texture-table": 64,
+        "material-sampler-table": 16,
+        "storage-buffer-table": 24
+      }
+    },
+    {
+      "backend": "webgpu",
+      "runtimeReady": false,
+      "limitClasses": {
+        "small-uniform-table": 8,
+        "material-texture-table": 16,
+        "material-sampler-table": 8,
+        "storage-buffer-table": 8
+      }
+    }
+  ],
+  "layoutBudgets": [
+    {
+      "layout": "frame-uniforms",
+      "declaredCount": 1
+    },
+    {
+      "layout": "material-textures",
+      "declaredCount": 8
+    },
+    {
+      "layout": "material-samplers",
+      "declaredCount": 4
+    },
+    {
+      "layout": "material-uniforms",
+      "declaredCount": 1
+    },
+    {
+      "layout": "scene-storage",
+      "declaredCount": 4
+    }
+  ],
+  "validationGates": [
+    {
+      "id": "binding-budget-validate",
+      "status": "planned",
+      "evidence": "Declared layout counts are checked against generated backend limit classes."
+    },
+    {
+      "id": "webgpu-baseline-budget",
+      "status": "planned",
+      "evidence": "Shared layout budgets must fit WebGPU baseline limits."
+    },
+    {
+      "id": "runtime-unchanged",
+      "status": "pass",
+      "evidence": "This budget contract does not change runtime binding behavior."
+    }
+  ]
+}

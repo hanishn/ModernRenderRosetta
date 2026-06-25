@@ -1,0 +1,109 @@
+{
+  "graph": "bootstrap-render-graph",
+  "source": "data/render-graph/bootstrap-graph.json",
+  "initialState": "undefined",
+  "events": [
+    {
+      "sequence": 0,
+      "pass": "scene-depth-prepass",
+      "queue": "graphics",
+      "effectiveQueue": "graphics",
+      "fallbackQueue": null,
+      "resource": "depth",
+      "access": "write",
+      "before": "undefined",
+      "after": "depth-write",
+      "transitionRequired": true
+    },
+    {
+      "sequence": 1,
+      "pass": "scene-color-pass",
+      "queue": "graphics",
+      "effectiveQueue": "graphics",
+      "fallbackQueue": null,
+      "resource": "depth",
+      "access": "read",
+      "before": "depth-write",
+      "after": "depth-read",
+      "transitionRequired": true
+    },
+    {
+      "sequence": 2,
+      "pass": "scene-color-pass",
+      "queue": "graphics",
+      "effectiveQueue": "graphics",
+      "fallbackQueue": null,
+      "resource": "scene-color",
+      "access": "write",
+      "before": "undefined",
+      "after": "color-attachment",
+      "transitionRequired": true
+    },
+    {
+      "sequence": 3,
+      "pass": "stats-prepare",
+      "queue": "compute",
+      "effectiveQueue": "compute",
+      "fallbackQueue": "graphics",
+      "resource": "scene-color",
+      "access": "read",
+      "before": "color-attachment",
+      "after": "sampled",
+      "transitionRequired": true
+    },
+    {
+      "sequence": 4,
+      "pass": "stats-prepare",
+      "queue": "compute",
+      "effectiveQueue": "compute",
+      "fallbackQueue": "graphics",
+      "resource": "stats-buffer",
+      "access": "write",
+      "before": "undefined",
+      "after": "storage-write",
+      "transitionRequired": true
+    },
+    {
+      "sequence": 5,
+      "pass": "present-composite",
+      "queue": "graphics",
+      "effectiveQueue": "graphics",
+      "fallbackQueue": null,
+      "resource": "scene-color",
+      "access": "read",
+      "before": "sampled",
+      "after": "sampled",
+      "transitionRequired": false
+    },
+    {
+      "sequence": 6,
+      "pass": "present-composite",
+      "queue": "graphics",
+      "effectiveQueue": "graphics",
+      "fallbackQueue": null,
+      "resource": "stats-buffer",
+      "access": "read",
+      "before": "storage-write",
+      "after": "storage-read",
+      "transitionRequired": true
+    },
+    {
+      "sequence": 7,
+      "pass": "present-composite",
+      "queue": "graphics",
+      "effectiveQueue": "graphics",
+      "fallbackQueue": null,
+      "resource": "swapchain-color",
+      "access": "write",
+      "before": "undefined",
+      "after": "present-write",
+      "transitionRequired": true
+    }
+  ],
+  "finalStates": {
+    "swapchain-color": "present-write",
+    "scene-color": "sampled",
+    "depth": "depth-read",
+    "stats-buffer": "storage-read"
+  }
+}

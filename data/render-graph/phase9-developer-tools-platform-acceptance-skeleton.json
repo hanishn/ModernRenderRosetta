@@ -1,0 +1,152 @@
+{
+  "$schema": "../../schemas/render-graph/phase9-developer-tools-platform-acceptance-skeleton-source.schema.json",
+  "id": "phase-9-developer-tools-platform-acceptance-skeleton",
+  "roadmap": {
+    "phase": "phase-9-developer-tools-platform",
+    "requiredAcceptedDependencies": ["phase-8-vfx-sequencing"],
+    "acceptanceGates": ["tool-schema-validate", "tool-screenshot-smoke"]
+  },
+  "policy": {
+    "readyToAccept": false,
+    "roadmapStatusMustRemainPlanned": true,
+    "blockedReportMustPassValidation": true,
+    "developerToolRuntimeBehaviorChanged": false,
+    "screenshotRuntimeBehaviorChanged": false,
+    "toolRuntimeAuthoritative": false,
+    "captureExecutionAllowed": false,
+    "backendParityEvidenceRequiredBeforeAcceptance": true,
+    "realScreenshotArtifactsRequiredBeforeAcceptance": true,
+    "broadHardwareOnly": true,
+    "webgpuProductBaselineRequired": true,
+    "commercialShippingFeaturesOnly": true,
+    "researchOnlyFeaturesAllowed": false,
+    "generatedRuntimeHeaderChangeAllowed": false
+  },
+  "requiredEvidenceRows": [
+    {
+      "id": "platform-inventory",
+      "path": "docs/render-graph/developer-tools-platform-inventory.json",
+      "gate": "tool-schema-validate",
+      "requiredForSkeleton": true
+    },
+    {
+      "id": "screenshot-artifact-manifest",
+      "path": "docs/render-graph/developer-tools-screenshot-smoke-artifact-manifest.json",
+      "gate": "tool-screenshot-smoke",
+      "requiredForSkeleton": true
+    },
+    {
+      "id": "screenshot-command-matrix",
+      "path": "docs/render-graph/developer-tools-screenshot-smoke-command-matrix.json",
+      "gate": "tool-screenshot-smoke",
+      "requiredForSkeleton": true
+    },
+    {
+      "id": "screenshot-runner-capability-contract",
+      "path": "docs/render-graph/screenshot-smoke-runner-capability-contract.json",
+      "gate": "tool-screenshot-smoke",
+      "requiredForSkeleton": true
+    },
+    {
+      "id": "screenshot-execution-preflight-request-contract",
+      "path": "docs/render-graph/screenshot-smoke-execution-preflight-request-contract.json",
+      "gate": "tool-screenshot-smoke",
+      "requiredForSkeleton": true
+    },
+    {
+      "id": "screenshot-preflight-request-fixture-matrix",
+      "path": "docs/render-graph/screenshot-smoke-preflight-request-fixture-matrix.json",
+      "gate": "tool-screenshot-smoke",
+      "requiredForSkeleton": true
+    },
+    {
+      "id": "screenshot-preflight-validator-contract",
+      "path": "docs/render-graph/screenshot-smoke-preflight-validator-contract.json",
+      "gate": "tool-screenshot-smoke",
+      "requiredForSkeleton": true
+    },
+    {
+      "id": "screenshot-preflight-validator-cli-contract",
+      "path": "docs/render-graph/screenshot-smoke-preflight-validator-cli-contract.json",
+      "gate": "tool-screenshot-smoke",
+      "requiredForSkeleton": true
+    },
+    {
+      "id": "screenshot-preflight-request-instance-contract",
+      "path": "docs/render-graph/screenshot-smoke-preflight-request-instance-contract.json",
+      "gate": "tool-screenshot-smoke",
+      "requiredForSkeleton": true
+    },
+    {
+      "id": "quality-gate-report",
+      "path": "build/quality-gate/quality-gate-report.json",
+      "gate": "tool-schema-validate",
+      "requiredForSkeleton": true
+    }
+  ],
+  "blockerRows": [
+    {
+      "id": "capture-execution-not-implemented",
+      "severity": "blocker",
+      "priority": "critical",
+      "evidence": "Screenshot smoke command rows are generated, but executable rows remain zero."
+    },
+    {
+      "id": "real-screenshot-artifacts-not-captured",
+      "severity": "blocker",
+      "priority": "critical",
+      "evidence": "No runtime capture artifacts are produced or validated by this skeleton."
+    },
+    {
+      "id": "backend-parity-evidence-not-available",
+      "severity": "critical",
+      "priority": "high",
+      "evidence": "Vulkan, D3D12, and WebGPU command rows exist, but no backend capture parity evidence exists yet."
+    },
+    {
+      "id": "runner-capability-gates-missing",
+      "severity": "critical",
+      "priority": "high",
+      "evidence": "Required runner capabilities, preflight request fields, request fixtures, validator semantics, CLI dry-run shape, user-authored request instances, batch manifests, persisted dry-run result artifacts, and result diff evidence are schema-defined but still not implemented for capture execution."
+    }
+  ],
+  "readinessGates": [
+    {
+      "id": "tool-schema-validate",
+      "status": "pass",
+      "evidence": "Phase 9 schema-backed evidence exists and is fresh enough for a blocked acceptance skeleton."
+    },
+    {
+      "id": "tool-screenshot-smoke",
+      "status": "blocked",
+      "evidence": "Screenshot smoke contracts exist, but capture execution and real artifacts are not implemented."
+    },
+    {
+      "id": "runtime-unchanged",
+      "status": "pass",
+      "evidence": "This acceptance skeleton does not change renderer or screenshot runtime behavior."
+    }
+  ],
+  "validatorGatePolicy": {
+    "passOrBlockedGateIds": [
+      "roadmapMilestone",
+      "acceptedDependency",
+      "developerToolsPlatformInventory",
+      "screenshotSmokeArtifactManifest",
+      "screenshotSmokeCommandMatrix",
+      "screenshotSmokeRunnerCapabilityContract",
+      "screenshotSmokeExecutionPreflightRequestContract",
+      "screenshotSmokePreflightRequestFixtureMatrix",
+      "screenshotSmokePreflightValidatorContract",
+      "screenshotSmokePreflightValidatorCliContract",
+      "screenshotSmokePreflightRequestInstanceContract",
+      "screenshotSmokePreflightRequestBatchContract",
+      "screenshotSmokePreflightBatchResultArtifactManifest",
+      "screenshotSmokePreflightBatchResultDiffContract",
+      "screenshotSmokePreflightDiffSemanticPolicyIndex",
+      "screenshotSmokePreflightDiffSemanticPolicySummary",
+      "qualityGate",
+      "reportContract"
+    ]
+  }
+}

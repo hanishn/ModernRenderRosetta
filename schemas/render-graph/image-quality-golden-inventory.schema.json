@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Image Quality Golden Inventory",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "sourceInventory",
+    "roadmap",
+    "policy",
+    "tweakableControls",
+    "toleranceProfiles",
+    "goldenCategories",
+    "backendParityRows",
+    "counts",
+    "readinessGates"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceInventory": {"type": "string", "minLength": 1},
+    "roadmap": {"type": "object"},
+    "policy": {"type": "object"},
+    "tweakableControls": {"type": "array", "minItems": 1},
+    "toleranceProfiles": {"type": "array", "minItems": 1},
+    "goldenCategories": {"type": "array", "minItems": 1},
+    "backendParityRows": {"type": "array", "minItems": 3},
+    "counts": {
+      "type": "object",
+      "required": [
+        "tweakableControls",
+        "toleranceProfiles",
+        "goldenCategories",
+        "backendParityRows",
+        "deterministicGoldenCategories",
+        "vrsDisabledBaselineCategories",
+        "fullRateCategories",
+        "fallbackBackendRows",
+        "webgpuCompatibleToleranceProfiles",
+        "runtimeReadyControls",
+        "runtimeReadyToleranceProfiles",
+        "runtimeReadyGoldenCategories",
+        "runtimeReadyBackends"
+      ],
+      "properties": {
+        "tweakableControls": {"type": "integer", "minimum": 5},
+        "toleranceProfiles": {"type": "integer", "minimum": 3},
+        "goldenCategories": {"type": "integer", "minimum": 5},
+        "backendParityRows": {"type": "integer", "minimum": 3},
+        "deterministicGoldenCategories": {"type": "integer", "minimum": 5},
+        "vrsDisabledBaselineCategories": {"type": "integer", "minimum": 5},
+        "fullRateCategories": {"type": "integer", "minimum": 5},
+        "fallbackBackendRows": {"type": "integer", "minimum": 3},
+        "webgpuCompatibleToleranceProfiles": {"type": "integer", "minimum": 3},
+        "runtimeReadyControls": {"const": 0},
+        "runtimeReadyToleranceProfiles": {"const": 0},
+        "runtimeReadyGoldenCategories": {"const": 0},
+        "runtimeReadyBackends": {"const": 0}
+      },
+      "additionalProperties": false
+    },
+    "readinessGates": {"type": "array", "minItems": 1}
+  },
+  "additionalProperties": false
+}

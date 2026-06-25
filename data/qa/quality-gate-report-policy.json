@@ -1,0 +1,90 @@
+{
+  "$schema": "schemas/qa/quality-gate-report-policy.schema.json",
+  "artifactPaths": {
+    "jsonReport": "{out_dir}/quality-gate-report.json",
+    "markdownReport": "{out_dir}/quality-gate-report.md",
+    "runManifest": "{root}/build/qa/quality-gate-run-manifest.json",
+    "inventoryAudit": "{root}/build/qa/quality-gate-inventory-family-audit.json"
+  },
+  "cliSummary": {
+    "fields": [
+      {
+        "key": "status",
+        "source": "status"
+      },
+      {
+        "key": "report",
+        "source": "artifacts.markdownReport"
+      },
+      {
+        "key": "jsonReport",
+        "source": "artifacts.jsonReport"
+      },
+      {
+        "key": "runManifest",
+        "source": "artifacts.runManifest"
+      },
+      {
+        "key": "steps",
+        "source": "steps.count"
+      }
+    ]
+  },
+  "markdown": {
+    "title": "Quality Gate Report",
+    "sections": {
+      "artifactValidation": "Artifact Validation",
+      "contractEvidence": "Contract Evidence",
+      "steps": "Steps",
+      "runManifestContract": "Run Manifest Contract"
+    },
+    "labels": {
+      "status": "Status",
+      "preset": "Preset",
+      "startedUtc": "Started UTC",
+      "finishedUtc": "Finished UTC",
+      "durationSeconds": "Duration seconds",
+      "reproCommand": "Repro command",
+      "runManifestContract": "Run manifest contract",
+      "contractError": "Contract error",
+      "inventoryFamilyAudit": "Inventory family audit",
+      "command": "Command",
+      "commandPresent": "Command present",
+      "checked": "Checked",
+      "rows": "Rows",
+      "rowsDigest": "Rows digest",
+      "digestProvenance": "Digest provenance",
+      "refCount": "Ref count",
+      "documentation": "Documentation",
+      "schemas": "Schemas",
+      "errors": "Errors",
+      "fixture": "Fixture",
+      "schema": "Schema",
+      "returnCode": "Return code",
+      "note": "Note",
+      "locks": "Locks",
+      "parsedToolReport": "Parsed tool report:",
+      "stdoutTail": "Stdout tail:",
+      "stderrTail": "Stderr tail:",
+      "toolReportStatus": "Tool report status",
+      "counts": "Counts",
+      "tool": "Tool",
+      "compileCommands": "Compile commands",
+      "toolDiscovery": "Tool discovery",
+      "cmakeDiscovery": "CMake discovery",
+      "ninjaDiscovery": "Ninja discovery",
+      "cxxCompilerDiscovery": "C++ compiler discovery",
+      "linkerDiscovery": "Linker discovery",
+      "resourceCompilerDiscovery": "Resource compiler discovery",
+      "manifestToolDiscovery": "Manifest tool discovery",
+      "reasons": "Reasons",
+      "setup": "Setup",
+      "libraryDirs": "Library dirs"
+    },
+    "contractEvidenceSections": {
+      "phase9PolicyDigest": "contractEvidence.phase9PolicyDigest",
+      "schemaRefInventory": "contractEvidence.schemaRefInventory",
+      "contractFixtureSchema": "contractEvidence.contractFixtureSchema"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/roadmap/roster.schema.json",
+  "roster": {
+    "members": [
+      {
+        "id": "nhanish",
+        "kind": "human",
+        "displayName": "Nathan Hanish",
+        "roles": ["sponsor", "product-owner", "technical-lead"]
+      },
+      {
+        "id": "graphics-developer",
+        "kind": "staff",
+        "displayName": "Graphics Developer",
+        "roles": ["implementation-owner", "architecture-owner"]
+      },
+      {
+        "id": "qa-lead",
+        "kind": "staff",
+        "displayName": "QA Lead",
+        "roles": ["qa-owner", "verification-owner"]
+      },
+      {
+        "id": "tools-engineer",
+        "kind": "staff",
+        "displayName": "Tools Engineer",
+        "roles": ["tooling-owner", "ci-owner"]
+      },
+      {
+        "id": "docs-engineer",
+        "kind": "staff",
+        "displayName": "Docs Engineer",
+        "roles": ["documentation-owner", "tutorial-owner"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Phase 9 Developer Tools Platform Acceptance Skeleton Source",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "roadmap",
+    "policy",
+    "requiredEvidenceRows",
+    "blockerRows",
+    "readinessGates",
+    "validatorGatePolicy"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "roadmap": {"type": "object"},
+    "policy": {"type": "object"},
+    "requiredEvidenceRows": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["id", "path", "gate", "requiredForSkeleton"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "minLength": 1},
+          "gate": {"type": "string", "minLength": 1},
+          "requiredForSkeleton": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "blockerRows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "severity", "priority", "evidence"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "severity": {"enum": ["blocker", "critical", "major", "minor", "info"]},
+          "priority": {"enum": ["critical", "high", "medium", "low", "none"]},
+          "evidence": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "readinessGates": {"type": "array", "minItems": 1},
+    "validatorGatePolicy": {
+      "type": "object",
+      "required": ["passOrBlockedGateIds"],
+      "properties": {
+        "passOrBlockedGateIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

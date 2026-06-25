@@ -1,0 +1,231 @@
+{
+  "$schema": "schemas/render-graph/async-activation-transition-checklist.schema.json",
+  "graph": "bootstrap-render-graph",
+  "status": "blocked_until_measured_opt_in",
+  "transition": "denied-fallback-to-measured-opt-in",
+  "sourceActivationPreflight": "docs/render-graph/bootstrap-async-scheduler-activation-preflight.json",
+  "sourceBackendActivationMatrix": "docs/render-graph/bootstrap-async-backend-activation-matrix.json",
+  "requiredBackends": [
+    "dx12",
+    "vulkan",
+    "webgpu"
+  ],
+  "sections": [
+    {
+      "id": "activation-preflight",
+      "title": "Activation Preflight",
+      "items": [
+        {
+          "id": "activation-preflight-global-allowed",
+          "surface": "docs/render-graph/bootstrap-async-scheduler-activation-preflight.json",
+          "field": "globalDecision.asyncSchedulerActivationAllowed",
+          "ownerSurface": "generated-doc",
+          "currentState": "denied",
+          "currentValue": "false",
+          "targetValue": "true after measured readiness, write approval, and async defaults are proven",
+          "verification": "python tools/render_graph/generate_async_scheduler_activation_preflight.py --check"
+        },
+        {
+          "id": "activation-preflight-global-decision",
+          "surface": "docs/render-graph/bootstrap-async-scheduler-activation-preflight.json",
+          "field": "globalDecision.decision",
+          "ownerSurface": "generated-doc",
+          "currentState": "denied",
+          "currentValue": "denied",
+          "targetValue": "allowed only after all backend activation rows opt in from measured evidence",
+          "verification": "python tools/render_graph/generate_async_scheduler_activation_preflight.py --check"
+        },
+        {
+          "id": "activation-preflight-backend-allowed",
+          "surface": "docs/render-graph/bootstrap-async-scheduler-activation-preflight.json",
+          "field": "backendRows[].asyncSchedulerActivationAllowed",
+          "ownerSurface": "generated-doc",
+          "currentState": "denied",
+          "currentValue": "false for dx12, vulkan, webgpu",
+          "targetValue": "true only for measured backend rows that satisfy every denial reason",
+          "verification": "python tools/render_graph/generate_async_scheduler_activation_preflight.py --check"
+        },
+        {
+          "id": "activation-preflight-denial-reasons",
+          "surface": "docs/render-graph/bootstrap-async-scheduler-activation-preflight.json",
+          "field": "backendRows[].denialReasons",
+          "ownerSurface": "generated-doc",
+          "currentState": "blocked",
+          "currentValue": "non-empty denial reasons for every backend",
+          "targetValue": "empty only when every readiness blocker is removed by measured data",
+          "verification": "python tools/render_graph/generate_async_scheduler_activation_preflight.py --check"
+        }
+      ]
+    },
+    {
+      "id": "backend-activation-matrix",
+      "title": "Backend Activation Matrix",
+      "items": [
+        {
+          "id": "backend-matrix-global-allowed",
+          "surface": "docs/render-graph/bootstrap-async-backend-activation-matrix.json",
+          "field": "globalActivationAllowed",
+          "ownerSurface": "generated-doc",
+          "currentState": "denied",
+          "currentValue": "false",
+          "targetValue": "true only after activation preflight allows all opted-in backend rows",
+          "verification": "python tools/render_graph/generate_async_backend_activation_matrix.py --check"
+        },
+        {
+          "id": "backend-matrix-effective-mode",
+          "surface": "docs/render-graph/bootstrap-async-backend-activation-matrix.json",
+          "field": "backendRows[].effectiveSchedulerMode",
+          "ownerSurface": "generated-doc",
+          "currentState": "fallback-only",
+          "currentValue": "fallback for every backend row",
+          "targetValue": "async only for measured opt-in backend rows",
+          "verification": "python tools/render_graph/generate_async_backend_activation_matrix.py --check"
+        },
+        {
+          "id": "backend-matrix-effective-async",
+          "surface": "docs/render-graph/bootstrap-async-backend-activation-matrix.json",
+          "field": "backendRows[].effectiveAsyncEnabled",
+          "ownerSurface": "generated-doc",
+          "currentState": "denied",
+          "currentValue": "false for every backend row",
+          "targetValue": "true only for measured opt-in backend rows",
+          "verification": "python tools/render_graph/generate_async_backend_activation_matrix.py --check"
+        }
+      ]
+    },
+    {
+      "id": "measurement-data",
+      "title": "Measurement Data",
+      "items": [
+        {
+          "id": "truth-table-measured-devices",
+          "surface": "data/render-graph/async-device-truth-table.json",
+          "field": "measuredDevices",
+          "ownerSurface": "data",
+          "currentState": "missing-measurement",
+          "currentValue": "zero canonical measured device rows",
+          "targetValue": "backend-specific rows with identity, driver, topology, GPU timing, CPU timing, and regression window evidence",
+          "verification": "python tools/render_graph/generate_async_device_truth_table.py --check"
+        },
+        {
+          "id": "timing-sample-fixture",
+          "surface": "tests/fixtures/render-graph/async-timing-samples.json",
+          "field": "samples[]",
+          "ownerSurface": "data",
+          "currentState": "blocked",
+          "currentValue": "dry-run samples only; no measurement output ready",
+          "targetValue": "authoritative measured sample rows approved for truth-table ingestion",
+          "verification": "python tools/render_graph/validate_async_timing_samples.py"
+        },
+        {
+          "id": "ingestion-write-guard",
+          "surface": "docs/render-graph/bootstrap-async-measurement-ingestion-contract.json",
+          "field": "writeDecision",
+          "ownerSurface": "generated-doc",
+          "currentState": "denied",
+          "currentValue": "denied",
+          "targetValue": "accepted only with reviewed measured evidence and explicit truth-table mutation approval",
+          "verification": "python tools/render_graph/generate_async_measurement_ingestion_contract.py --check"
+        }
+      ]
+    },
+    {
+      "id": "runtime-surface",
+      "title": "Runtime Surface",
+      "items": [
+        {
+          "id": "runtime-header-preflight",
+          "surface": "include/vksample/generated/RenderGraphContract.hpp",
+          "field": "kBootstrapAsyncSchedulerActivationAllowed",
+          "ownerSurface": "runtime",
+          "currentState": "denied",
+          "currentValue": "false",
+          "targetValue": "true only after regenerated activation preflight allows measured opt-in",
+          "verification": "python tools/render_graph/generate_runtime_contract_header.py --check"
+        },
+        {
+          "id": "runtime-header-effective-async",
+          "surface": "include/vksample/generated/RenderGraphContract.hpp",
+          "field": "kBootstrapAsyncBackendActivationMatrixEffectiveAsyncEnabled",
+          "ownerSurface": "runtime",
+          "currentState": "fallback-only",
+          "currentValue": "false for every backend row",
+          "targetValue": "true only for backend rows with measured opt-in",
+          "verification": "python tools/render_graph/generate_runtime_contract_header.py --check"
+        },
+        {
+          "id": "runtime-scheduler-entry",
+          "surface": "include/vksample/VulkanRendererUtils.hpp",
+          "field": "AsyncSchedulerPlanEntry.asyncEnabled",
+          "ownerSurface": "runtime",
+          "currentState": "fallback-only",
+          "currentValue": "computed false because activation preflight is denied",
+          "targetValue": "computed true only when generated default and activation preflight both allow it",
+          "verification": "python -m unittest tools.tests.test_render_graph_contract"
+        }
+      ]
+    },
+    {
+      "id": "scenario-evidence",
+      "title": "Scenario Evidence",
+      "items": [
+        {
+          "id": "scenario-plan-activation",
+          "surface": "tests/scenarios/headless_textured_cubes.json",
+          "field": "asyncSchedulerPlanActivationAllowed",
+          "ownerSurface": "scenario",
+          "currentState": "denied",
+          "currentValue": "false",
+          "targetValue": "true only in measured opt-in scenario expectations",
+          "verification": "python tools/run_scenarios.py --suite normal --validate-only"
+        },
+        {
+          "id": "scenario-backend-effective-async",
+          "surface": "tests/scenarios/headless_textured_cubes.json",
+          "field": "asyncBackendActivationMatrixEffectiveAsyncEnabled",
+          "ownerSurface": "scenario",
+          "currentState": "fallback-only",
+          "currentValue": "false for every backend row",
+          "targetValue": "true only for backend rows whose runtime logs prove measured opt-in",
+          "verification": "python tools/run_scenarios.py --suite normal --validate-only"
+        },
+        {
+          "id": "scenario-validators",
+          "surface": "tools/run_scenario.py",
+          "field": "validate_async_scheduler_activation_preflight_log_evidence and validate_async_backend_activation_matrix_log_evidence",
+          "ownerSurface": "scenario",
+          "currentState": "blocked",
+          "currentValue": "validators reject activation-allowed and effective-async claims",
+          "targetValue": "validators accept opt-in only after generated contract fields change coherently",
+          "verification": "python -m unittest tools.tests.test_run_scenario"
+        }
+      ]
+    },
+    {
+      "id": "qa-report",
+      "title": "QA Report",
+      "items": [
+        {
+          "id": "activation-invariant",
+          "surface": "build/qa/async-activation-invariant-report.json",
+          "field": "invariant",
+          "ownerSurface": "qa-report",
+          "currentState": "denied",
+          "currentValue": "activationAllowed=false, activationDecision=denied, effectiveSchedulerMode=fallback",
+          "targetValue": "measured opt-in invariant with matching scenario/doc/runtime evidence",
+          "verification": "python tools/render_graph/check_async_activation_invariants.py"
+        },
+        {
+          "id": "transition-checklist-quality-gate",
+          "surface": "docs/render-graph/bootstrap-async-activation-transition-checklist.json",
+          "field": "sections[].items[]",
+          "ownerSurface": "qa-report",
+          "currentState": "blocked",
+          "currentValue": "all transition items are blocked, denied, missing-measurement, or fallback-only",
+          "targetValue": "only checklist items backed by regenerated contracts may move toward measured opt-in",
+          "verification": "python tools/render_graph/generate_async_activation_transition_checklist.py --check"
+        }
+      ]
+    }
+  ]
+}

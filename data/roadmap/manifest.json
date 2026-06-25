@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schemas/roadmap/roadmap-manifest.schema.json",
+  "docOutputDir": "../../docs/roadmap",
+  "parts": [
+    {"path": "roster.json", "key": "roster"},
+    {"path": "policy.json", "key": "policy"},
+    {"path": "phases.json", "key": "phases"},
+    {"path": "features.json", "key": "features"},
+    {"path": "glossary.json", "key": "glossary"},
+    {"path": "terminology.json", "key": "terminology"},
+    {"path": "task-export.json", "key": "taskExport"},
+    {"path": "qa-taxonomy.json", "key": "qaTaxonomy"},
+    {"path": "schema-stubs.json", "key": "schemaStubs"}
+  ],
+  "generatedDocs": [
+    {"path": "roadmap-summary.md", "title": "Roadmap Summary"},
+    {"path": "commercial-policy.md", "title": "Commercial Feature Policy"},
+    {"path": "agent-workflow-contract.md", "title": "Agent Workflow Contract"},
+    {"path": "rosetta-overview.md", "title": "Rosetta Overview"},
+    {"path": "product-roadmap.md", "title": "Product Roadmap View"},
+    {"path": "engineering-roadmap.md", "title": "Engineering Roadmap View"},
+    {"path": "qa-roadmap.md", "title": "QA Roadmap View"},
+    {"path": "rosetta-backend-matrix.md", "title": "Rosetta Backend Matrix"},
+    {"path": "tutorial-path.md", "title": "Rosetta Tutorial Path"},
+    {"path": "current-status.md", "title": "Current Roadmap Status"}
+  ]
+}

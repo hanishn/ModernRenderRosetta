@@ -1,0 +1,43 @@
+{
+  "$schema": "schemas/render-graph/frame-graph-scenario-evidence.schema.json",
+  "status": "pass",
+  "suite": "tests/scenarios/suites/normal.json",
+  "parityInventory": "docs/render-graph/bootstrap-frame-graph-parity.json",
+  "scenarioEvidence": {
+    "graph": "bootstrap-render-graph",
+    "parityInventory": "data/render-graph/bootstrap-graph.json",
+    "scenarioCount": 11,
+    "mappings": [
+      {
+        "frameGraphPass": "scene-color-depth",
+        "renderGraphPass": "scene-color-pass",
+        "evidence": {
+          "frameGraphEvents": [
+            "tests/scenarios/headless_textured_cubes.json",
+            "tests/scenarios/headless_textured_cubes_albedo_baseline.json",
+            "tests/scenarios/headless_textured_cubes_uv_baseline.json",
+            "tests/scenarios/visible_swapchain_recreate_stress.json",
+            "tests/scenarios/visible_textured_cubes_smoke.json"
+          ],
+          "pipelineEvents": [
+            "tests/scenarios/headless_textured_cubes.json",
+            "tests/scenarios/visible_textured_cubes_smoke.json",
+            "tests/scenarios/windowed_interactive_controls.json"
+          ],
+          "artifactContracts": [
+            "tests/scenarios/headless_animation_speed.json",
+            "tests/scenarios/headless_clear_color_pilot.json",
+            "tests/scenarios/headless_custom_camera.json",
+            "tests/scenarios/headless_textured_cubes.json",
+            "tests/scenarios/headless_textured_cubes_albedo_baseline.json",
+            "tests/scenarios/headless_textured_cubes_uv_baseline.json",
+            "tests/scenarios/visible_swapchain_recreate_stress.json",
+            "tests/scenarios/visible_textured_cubes_smoke.json",
+            "tests/scenarios/windowed_interactive_controls.json"
+          ]
+        }
+      }
+    ]
+  },
+  "errors": []
+}

@@ -1,0 +1,131 @@
+{
+  "$schema": "schemas/render-graph/image-quality-vrs-fallback-policy-matrix.schema.json",
+  "id": "phase-7-image-quality-vrs-fallback-policy-matrix",
+  "sourceInventory": "data/render-graph/image-quality-vrs-fallback-policy-matrix.json",
+  "sourceVrsAcceptance": "build/qa/feature-vrs-acceptance-report.json",
+  "roadmap": {
+    "phase": "phase-7-image-quality-pipeline",
+    "requiredAcceptedDependencies": [
+      "phase-6-visibility-gpu-work-submission",
+      "feature-vrs"
+    ],
+    "acceptanceGates": [
+      "image-quality-goldens",
+      "vrs-fallback-policy"
+    ]
+  },
+  "policy": {
+    "runtimeImageQualityBehaviorChanged": false,
+    "runtimeVrsBehaviorChanged": false,
+    "vrsOptionalFeatureFlagRequired": true,
+    "vrsRequiredForCorrectnessAllowed": false,
+    "fullRateFallbackRequired": true,
+    "webgpuFullRateBaselineRequired": true,
+    "dataDrivenVrsPolicyRequired": true,
+    "broadHardwareOnly": true,
+    "webgpuProductBaselineRequired": true,
+    "commercialShippingFeaturesOnly": true,
+    "researchOnlyFeaturesAllowed": false
+  },
+  "categoryFallbackRows": [
+    {
+      "id": "bloom",
+      "goldenCategory": "bloom",
+      "vrsEligible": true,
+      "vrsRequiredForCorrectness": false,
+      "fallbackMode": "full-rate-post-stack",
+      "webgpuBaseline": "full-rate",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "color-grading",
+      "goldenCategory": "color-grading",
+      "vrsEligible": false,
+      "vrsRequiredForCorrectness": false,
+      "fallbackMode": "full-rate-color-grade",
+      "webgpuBaseline": "full-rate",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "exposure",
+      "goldenCategory": "exposure",
+      "vrsEligible": false,
+      "vrsRequiredForCorrectness": false,
+      "fallbackMode": "full-rate-exposure",
+      "webgpuBaseline": "full-rate",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "temporal-history",
+      "goldenCategory": "temporal-history",
+      "vrsEligible": false,
+      "vrsRequiredForCorrectness": false,
+      "fallbackMode": "full-rate-history",
+      "webgpuBaseline": "full-rate",
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "ui-composition",
+      "goldenCategory": "ui-composition",
+      "vrsEligible": false,
+      "vrsRequiredForCorrectness": false,
+      "fallbackMode": "full-rate-ui",
+      "webgpuBaseline": "full-rate",
+      "runtimeImplementationReady": false
+    }
+  ],
+  "backendCapabilityRows": [
+    {
+      "backend": "vulkan",
+      "capabilitySource": "device-feature-query",
+      "supportsVrsWhenAvailable": true,
+      "productDefault": "disabled-until-measured",
+      "fallbackWhenUnavailable": "full-rate image-quality pipeline",
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "dx12",
+      "capabilitySource": "feature-options-query",
+      "supportsVrsWhenAvailable": true,
+      "productDefault": "disabled-until-measured",
+      "fallbackWhenUnavailable": "full-rate image-quality pipeline",
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "webgpu",
+      "capabilitySource": "product-baseline",
+      "supportsVrsWhenAvailable": false,
+      "productDefault": "full-rate",
+      "fallbackWhenUnavailable": "full-rate image-quality pipeline",
+      "runtimeImplementationReady": false
+    }
+  ],
+  "counts": {
+    "categoryFallbackRows": 5,
+    "backendCapabilityRows": 3,
+    "vrsEligibleRows": 1,
+    "vrsRequiredForCorrectnessRows": 0,
+    "fullRateWebgpuBaselineRows": 5,
+    "fallbackCategoryRows": 5,
+    "fallbackBackendRows": 3,
+    "runtimeReadyCategories": 0,
+    "runtimeReadyBackends": 0
+  },
+  "readinessGates": [
+    {
+      "id": "vrs-fallback-policy",
+      "status": "planned",
+      "evidence": "Every Phase 7 image-quality golden category has a full-rate fallback and VRS is never required for correctness."
+    },
+    {
+      "id": "webgpu-full-rate-baseline",
+      "status": "planned",
+      "evidence": "WebGPU remains a full-rate product baseline for Phase 7 image-quality correctness."
+    },
+    {
+      "id": "runtime-unchanged",
+      "status": "pass",
+      "evidence": "This matrix does not change runtime image-quality or VRS behavior."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schemas/render-graph/phase8-vfx-sequencing-presentation-policy.schema.json",
+  "markdown": {
+    "title": "Phase 8 VFX Sequencing Acceptance Report",
+    "intro": "Generated from roadmap, VFX sequencing requirements, VFX sequence schema validation, and quality-gate evidence. Do not hand-edit.",
+    "sections": {
+      "gates": "Gates",
+      "counts": "Counts",
+      "artifacts": "Artifacts",
+      "errors": "Errors"
+    },
+    "labels": {
+      "status": "Status",
+      "milestone": "Milestone",
+      "roadmapStatus": "Roadmap status",
+      "readyToAccept": "Ready to accept",
+      "runtimeVfxBehaviorChanged": "Runtime VFX behavior changed",
+      "runtimeReadyRequirements": "Runtime-ready requirements",
+      "runtimeReadySequenceFields": "Runtime-ready sequence fields",
+      "runtimeReadyValidationBackends": "Runtime-ready validation backends"
+    },
+    "tables": {
+      "gates": ["Gate", "Status", "Evidence", "Repro command"]
+    }
+  },
+  "cliSummary": {
+    "fields": [
+      {"key": "status", "source": "status.pass"},
+      {"key": "checked", "source": "args.check"},
+      {"key": "report", "source": "artifact.report"},
+      {"key": "markdown", "source": "artifact.markdown"},
+      {"key": "readyToAccept", "source": "milestone.readyToAccept"},
+      {"key": "runtimeVfxBehaviorChanged", "source": "milestone.runtimeVfxBehaviorChanged"},
+      {"key": "runtimeReadyRequirements", "source": "milestone.runtimeReadyRequirements"},
+      {"key": "runtimeReadySequenceFields", "source": "milestone.runtimeReadySequenceFields"},
+      {"key": "runtimeReadyTrackTypes", "source": "milestone.runtimeReadyTrackTypes"},
+      {"key": "runtimeReadyRequirementBackends", "source": "milestone.runtimeReadyRequirementBackends"},
+      {"key": "runtimeReadySampleSequences", "source": "milestone.runtimeReadySampleSequences"},
+      {"key": "runtimeReadyTimingRows", "source": "milestone.runtimeReadyTimingRows"},
+      {"key": "runtimeReadyEasingRows", "source": "milestone.runtimeReadyEasingRows"},
+      {"key": "runtimeReadyCompositionRows", "source": "milestone.runtimeReadyCompositionRows"},
+      {"key": "runtimeReadyValidationBackends", "source": "milestone.runtimeReadyValidationBackends"},
+      {"key": "gates", "source": "gates.sorted"}
+    ]
+  }
+}

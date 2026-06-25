@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Roadmap Policy",
+  "type": "object",
+  "required": ["policy"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "policy": {"type": "object"}
+  },
+  "additionalProperties": false
+}

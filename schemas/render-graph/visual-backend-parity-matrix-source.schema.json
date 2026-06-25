@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Visual Backend Parity Matrix Source",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "sourceInventory",
+    "goldenScenarioManifest",
+    "policy",
+    "backendRows",
+    "categoryParityRows",
+    "validationGates"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceInventory": {"type": "string", "minLength": 1},
+    "goldenScenarioManifest": {"type": "string", "minLength": 1},
+    "policy": {
+      "type": "object",
+      "required": [
+        "runtimeVisualBehaviorChanged",
+        "webgpuParityRequired",
+        "broadHardwareOnly",
+        "commercialShippingFeaturesOnly",
+        "backendParityEvidenceRequired",
+        "generatedRuntimeHeaderChangeAllowed"
+      ],
+      "properties": {
+        "runtimeVisualBehaviorChanged": {"type": "boolean"},
+        "webgpuParityRequired": {"type": "boolean"},
+        "broadHardwareOnly": {"type": "boolean"},
+        "commercialShippingFeaturesOnly": {"type": "boolean"},
+        "backendParityEvidenceRequired": {"type": "boolean"},
+        "generatedRuntimeHeaderChangeAllowed": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "backendRows": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["backend", "parityRole", "requiredCategories", "requiredGoldenScenarios", "runtimeImplementationReady"],
+        "properties": {
+          "backend": {"enum": ["vulkan", "dx12", "webgpu"]},
+          "parityRole": {"type": "string", "minLength": 1},
+          "requiredCategories": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string", "minLength": 1}
+          },
+          "requiredGoldenScenarios": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string", "minLength": 1}
+          },
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "categoryParityRows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["visualCategory", "requiredBackends", "runtimeImplementationReady"],
+        "properties": {
+          "visualCategory": {"type": "string", "minLength": 1},
+          "requiredBackends": {
+            "type": "array",
+            "minItems": 3,
+            "items": {"enum": ["vulkan", "dx12", "webgpu"]}
+          },
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "validationGates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "evidence"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "status": {"enum": ["planned", "pass", "fail"]},
+          "evidence": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "schemas/render-graph/async-backend-activation-matrix.schema.json",
+  "graph": "bootstrap-render-graph",
+  "sourceBackendAdapters": "docs/render-graph/bootstrap-async-backend-plan-adapters.json",
+  "sourceActivationPreflight": "docs/render-graph/bootstrap-async-scheduler-activation-preflight.json",
+  "status": "blocked_for_backend_activation",
+  "globalActivationAllowed": false,
+  "backendRows": [
+    {
+      "backend": "vulkan",
+      "adapter": "vulkan-single-queue-fallback",
+      "pass": "stats-prepare",
+      "requestedQueue": "compute",
+      "executionQueue": "graphics",
+      "fallbackQueue": "graphics",
+      "adapterMode": "fallback",
+      "activationDecision": "denied",
+      "activationAllowed": false,
+      "effectiveSchedulerMode": "fallback",
+      "effectiveAsyncEnabled": false,
+      "fallbackCompatible": true,
+      "denialReasonCount": 6
+    },
+    {
+      "backend": "dx12",
+      "adapter": "dx12-direct-queue-fallback",
+      "pass": "stats-prepare",
+      "requestedQueue": "compute",
+      "executionQueue": "graphics",
+      "fallbackQueue": "graphics",
+      "adapterMode": "fallback",
+      "activationDecision": "denied",
+      "activationAllowed": false,
+      "effectiveSchedulerMode": "fallback",
+      "effectiveAsyncEnabled": false,
+      "fallbackCompatible": true,
+      "denialReasonCount": 6
+    },
+    {
+      "backend": "webgpu",
+      "adapter": "webgpu-single-queue-fallback",
+      "pass": "stats-prepare",
+      "requestedQueue": "compute",
+      "executionQueue": "graphics",
+      "fallbackQueue": "graphics",
+      "adapterMode": "fallback",
+      "activationDecision": "denied",
+      "activationAllowed": false,
+      "effectiveSchedulerMode": "fallback",
+      "effectiveAsyncEnabled": false,
+      "fallbackCompatible": true,
+      "denialReasonCount": 6
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "$schema": "../../schemas/render-graph/content-pipeline-foundation-inventory-source.schema.json",
+  "id": "phase-5-content-pipeline-foundation-inventory",
+  "roadmap": {
+    "phase": "phase-5-content-pipeline-foundation",
+    "requiredAcceptedDependencies": [
+      "phase-4-commercial-visual-baseline"
+    ],
+    "acceptanceGates": [
+      "asset-build-reproducible",
+      "asset-report-schema"
+    ]
+  },
+  "policy": {
+    "runtimeAssetLoadingBehaviorChanged": false,
+    "dataDrivenAssetPipelineRequired": true,
+    "reproducibleAssetBuildRequired": true,
+    "assetReportSchemaRequired": true,
+    "artifactHashingRequired": true,
+    "broadHardwareOnly": true,
+    "webgpuProductBaselineRequired": true,
+    "commercialShippingFeaturesOnly": true,
+    "generatedRuntimeHeaderChangeAllowed": false
+  },
+  "sourceAssetCategories": [
+    {
+      "id": "gltf-scene",
+      "sourceFormat": "gltf-2.0",
+      "requiredMetadata": ["scene-graph", "node-transforms", "asset-units"],
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "mesh-geometry",
+      "sourceFormat": "gltf-primitive",
+      "requiredMetadata": ["positions", "normals", "tangents", "uv0", "indices"],
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "texture-image",
+      "sourceFormat": "png-or-ktx2",
+      "requiredMetadata": ["dimensions", "format", "color-space", "mip-policy"],
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "material-description",
+      "sourceFormat": "gltf-pbr-material",
+      "requiredMetadata": ["base-color", "metallic-roughness", "normal", "occlusion"],
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "animation-clip",
+      "sourceFormat": "gltf-animation",
+      "requiredMetadata": ["channels", "samplers", "duration", "target-paths"],
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    }
+  ],
+  "derivedAssetCategories": [
+    {
+      "id": "runtime-scene-manifest",
+      "derivedFormat": "json-manifest",
+      "sourceCategories": ["gltf-scene"],
+      "hashRequired": true,
+      "reportRequired": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "runtime-mesh-buffer",
+      "derivedFormat": "packed-vertex-index-buffer",
+      "sourceCategories": ["mesh-geometry"],
+      "hashRequired": true,
+      "reportRequired": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "runtime-texture-package",
+      "derivedFormat": "gpu-texture-package",
+      "sourceCategories": ["texture-image"],
+      "hashRequired": true,
+      "reportRequired": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "runtime-material-package",
+      "derivedFormat": "material-parameter-package",
+      "sourceCategories": ["material-description"],
+      "hashRequired": true,
+      "reportRequired": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "id": "runtime-animation-package",
+      "derivedFormat": "animation-sampler-package",
+      "sourceCategories": ["animation-clip"],
+      "hashRequired": true,
+      "reportRequired": true,
+      "runtimeImplementationReady": false
+    }
+  ],
+  "backendParityRows": [
+    {
+      "backend": "vulkan",
+      "parityRole": "reference",
+      "requiredOutput": "runtime-asset-manifest",
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "dx12",
+      "parityRole": "architecture-parity-validator",
+      "requiredOutput": "runtime-asset-manifest",
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    },
+    {
+      "backend": "webgpu",
+      "parityRole": "product-baseline",
+      "requiredOutput": "runtime-asset-manifest",
+      "webgpuCompatible": true,
+      "runtimeImplementationReady": false
+    }
+  ],
+  "readinessGates": [
+    {
+      "id": "asset-build-reproducible",
+      "status": "planned",
+      "evidence": "Source and derived asset categories require deterministic artifact hashes before runtime loading changes."
+    },
+    {
+      "id": "asset-report-schema",
+      "status": "planned",
+      "evidence": "Derived asset categories require generated build reports before runtime loading changes."
+    },
+    {
+      "id": "runtime-unchanged",
+      "status": "pass",
+      "evidence": "This inventory does not change runtime asset loading behavior."
+    }
+  ]
+}

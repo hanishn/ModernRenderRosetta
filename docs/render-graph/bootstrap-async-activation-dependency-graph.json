@@ -1,0 +1,600 @@
+{
+  "$schema": "schemas/render-graph/async-activation-dependency-graph.schema.json",
+  "graph": "bootstrap-render-graph",
+  "status": "blocked_until_measured_opt_in",
+  "transition": "denied-fallback-to-measured-opt-in",
+  "sourceChecklist": "docs/render-graph/bootstrap-async-activation-transition-checklist.json",
+  "requiredBackends": [
+    "dx12",
+    "vulkan",
+    "webgpu"
+  ],
+  "nodes": [
+    {
+      "id": "readiness-summary",
+      "kind": "artifact",
+      "surface": "docs/render-graph/bootstrap-async-readiness-summary.json",
+      "ownerSurface": "generated-doc",
+      "currentState": "blocked",
+      "targetState": "measured opt-in predecessor satisfied"
+    },
+    {
+      "id": "activation-preflight",
+      "kind": "artifact",
+      "surface": "docs/render-graph/bootstrap-async-scheduler-activation-preflight.json",
+      "ownerSurface": "generated-doc",
+      "currentState": "denied",
+      "targetState": "measured opt-in predecessor satisfied"
+    },
+    {
+      "id": "backend-plan-adapters",
+      "kind": "artifact",
+      "surface": "docs/render-graph/bootstrap-async-backend-plan-adapters.json",
+      "ownerSurface": "generated-doc",
+      "currentState": "fallback-only",
+      "targetState": "measured opt-in predecessor satisfied"
+    },
+    {
+      "id": "backend-activation-matrix",
+      "kind": "artifact",
+      "surface": "docs/render-graph/bootstrap-async-backend-activation-matrix.json",
+      "ownerSurface": "generated-doc",
+      "currentState": "fallback-only",
+      "targetState": "measured opt-in predecessor satisfied"
+    },
+    {
+      "id": "truth-table",
+      "kind": "artifact",
+      "surface": "data/render-graph/async-device-truth-table.json",
+      "ownerSurface": "data",
+      "currentState": "missing-measurement",
+      "targetState": "measured opt-in predecessor satisfied"
+    },
+    {
+      "id": "timing-samples",
+      "kind": "artifact",
+      "surface": "tests/fixtures/render-graph/async-timing-samples.json",
+      "ownerSurface": "data",
+      "currentState": "blocked",
+      "targetState": "measured opt-in predecessor satisfied"
+    },
+    {
+      "id": "ingestion-contract",
+      "kind": "artifact",
+      "surface": "docs/render-graph/bootstrap-async-measurement-ingestion-contract.json",
+      "ownerSurface": "generated-doc",
+      "currentState": "denied",
+      "targetState": "measured opt-in predecessor satisfied"
+    },
+    {
+      "id": "runtime-header",
+      "kind": "artifact",
+      "surface": "include/vksample/generated/RenderGraphContract.hpp",
+      "ownerSurface": "runtime",
+      "currentState": "fallback-only",
+      "targetState": "measured opt-in predecessor satisfied"
+    },
+    {
+      "id": "runtime-scheduler",
+      "kind": "artifact",
+      "surface": "include/vksample/VulkanRendererUtils.hpp",
+      "ownerSurface": "runtime",
+      "currentState": "fallback-only",
+      "targetState": "measured opt-in predecessor satisfied"
+    },
+    {
+      "id": "scenario-expectations",
+      "kind": "artifact",
+      "surface": "tests/scenarios/headless_textured_cubes.json",
+      "ownerSurface": "scenario",
+      "currentState": "fallback-only",
+      "targetState": "measured opt-in predecessor satisfied"
+    },
+    {
+      "id": "scenario-validator",
+      "kind": "gate",
+      "surface": "tools/run_scenario.py",
+      "ownerSurface": "scenario",
+      "currentState": "blocked",
+      "targetState": "measured opt-in predecessor satisfied"
+    },
+    {
+      "id": "activation-invariant-report",
+      "kind": "artifact",
+      "surface": "build/qa/async-activation-invariant-report.json",
+      "ownerSurface": "qa-report",
+      "currentState": "denied",
+      "targetState": "measured opt-in predecessor satisfied"
+    },
+    {
+      "id": "transition-checklist",
+      "kind": "artifact",
+      "surface": "docs/render-graph/bootstrap-async-activation-transition-checklist.json",
+      "ownerSurface": "qa-report",
+      "currentState": "blocked",
+      "targetState": "measured opt-in predecessor satisfied"
+    },
+    {
+      "id": "checklist:activation-preflight-global-allowed",
+      "kind": "checklist-item",
+      "surface": "docs/render-graph/bootstrap-async-scheduler-activation-preflight.json",
+      "ownerSurface": "generated-doc",
+      "currentState": "denied",
+      "targetState": "true after measured readiness, write approval, and async defaults are proven"
+    },
+    {
+      "id": "checklist:activation-preflight-global-decision",
+      "kind": "checklist-item",
+      "surface": "docs/render-graph/bootstrap-async-scheduler-activation-preflight.json",
+      "ownerSurface": "generated-doc",
+      "currentState": "denied",
+      "targetState": "allowed only after all backend activation rows opt in from measured evidence"
+    },
+    {
+      "id": "checklist:activation-preflight-backend-allowed",
+      "kind": "checklist-item",
+      "surface": "docs/render-graph/bootstrap-async-scheduler-activation-preflight.json",
+      "ownerSurface": "generated-doc",
+      "currentState": "denied",
+      "targetState": "true only for measured backend rows that satisfy every denial reason"
+    },
+    {
+      "id": "checklist:activation-preflight-denial-reasons",
+      "kind": "checklist-item",
+      "surface": "docs/render-graph/bootstrap-async-scheduler-activation-preflight.json",
+      "ownerSurface": "generated-doc",
+      "currentState": "blocked",
+      "targetState": "empty only when every readiness blocker is removed by measured data"
+    },
+    {
+      "id": "checklist:backend-matrix-global-allowed",
+      "kind": "checklist-item",
+      "surface": "docs/render-graph/bootstrap-async-backend-activation-matrix.json",
+      "ownerSurface": "generated-doc",
+      "currentState": "denied",
+      "targetState": "true only after activation preflight allows all opted-in backend rows"
+    },
+    {
+      "id": "checklist:backend-matrix-effective-mode",
+      "kind": "checklist-item",
+      "surface": "docs/render-graph/bootstrap-async-backend-activation-matrix.json",
+      "ownerSurface": "generated-doc",
+      "currentState": "fallback-only",
+      "targetState": "async only for measured opt-in backend rows"
+    },
+    {
+      "id": "checklist:backend-matrix-effective-async",
+      "kind": "checklist-item",
+      "surface": "docs/render-graph/bootstrap-async-backend-activation-matrix.json",
+      "ownerSurface": "generated-doc",
+      "currentState": "denied",
+      "targetState": "true only for measured opt-in backend rows"
+    },
+    {
+      "id": "checklist:truth-table-measured-devices",
+      "kind": "checklist-item",
+      "surface": "data/render-graph/async-device-truth-table.json",
+      "ownerSurface": "data",
+      "currentState": "missing-measurement",
+      "targetState": "backend-specific rows with identity, driver, topology, GPU timing, CPU timing, and regression window evidence"
+    },
+    {
+      "id": "checklist:timing-sample-fixture",
+      "kind": "checklist-item",
+      "surface": "tests/fixtures/render-graph/async-timing-samples.json",
+      "ownerSurface": "data",
+      "currentState": "blocked",
+      "targetState": "authoritative measured sample rows approved for truth-table ingestion"
+    },
+    {
+      "id": "checklist:ingestion-write-guard",
+      "kind": "checklist-item",
+      "surface": "docs/render-graph/bootstrap-async-measurement-ingestion-contract.json",
+      "ownerSurface": "generated-doc",
+      "currentState": "denied",
+      "targetState": "accepted only with reviewed measured evidence and explicit truth-table mutation approval"
+    },
+    {
+      "id": "checklist:runtime-header-preflight",
+      "kind": "checklist-item",
+      "surface": "include/vksample/generated/RenderGraphContract.hpp",
+      "ownerSurface": "runtime",
+      "currentState": "denied",
+      "targetState": "true only after regenerated activation preflight allows measured opt-in"
+    },
+    {
+      "id": "checklist:runtime-header-effective-async",
+      "kind": "checklist-item",
+      "surface": "include/vksample/generated/RenderGraphContract.hpp",
+      "ownerSurface": "runtime",
+      "currentState": "fallback-only",
+      "targetState": "true only for backend rows with measured opt-in"
+    },
+    {
+      "id": "checklist:runtime-scheduler-entry",
+      "kind": "checklist-item",
+      "surface": "include/vksample/VulkanRendererUtils.hpp",
+      "ownerSurface": "runtime",
+      "currentState": "fallback-only",
+      "targetState": "computed true only when generated default and activation preflight both allow it"
+    },
+    {
+      "id": "checklist:scenario-plan-activation",
+      "kind": "checklist-item",
+      "surface": "tests/scenarios/headless_textured_cubes.json",
+      "ownerSurface": "scenario",
+      "currentState": "denied",
+      "targetState": "true only in measured opt-in scenario expectations"
+    },
+    {
+      "id": "checklist:scenario-backend-effective-async",
+      "kind": "checklist-item",
+      "surface": "tests/scenarios/headless_textured_cubes.json",
+      "ownerSurface": "scenario",
+      "currentState": "fallback-only",
+      "targetState": "true only for backend rows whose runtime logs prove measured opt-in"
+    },
+    {
+      "id": "checklist:scenario-validators",
+      "kind": "checklist-item",
+      "surface": "tools/run_scenario.py",
+      "ownerSurface": "scenario",
+      "currentState": "blocked",
+      "targetState": "validators accept opt-in only after generated contract fields change coherently"
+    },
+    {
+      "id": "checklist:activation-invariant",
+      "kind": "checklist-item",
+      "surface": "build/qa/async-activation-invariant-report.json",
+      "ownerSurface": "qa-report",
+      "currentState": "denied",
+      "targetState": "measured opt-in invariant with matching scenario/doc/runtime evidence"
+    },
+    {
+      "id": "checklist:transition-checklist-quality-gate",
+      "kind": "checklist-item",
+      "surface": "docs/render-graph/bootstrap-async-activation-transition-checklist.json",
+      "ownerSurface": "qa-report",
+      "currentState": "blocked",
+      "targetState": "only checklist items backed by regenerated contracts may move toward measured opt-in"
+    }
+  ],
+  "edges": [
+    {
+      "from": "readiness-summary",
+      "to": "checklist:activation-preflight-global-allowed",
+      "relation": "proves",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/generate_async_scheduler_activation_preflight.py --check"
+    },
+    {
+      "from": "activation-preflight",
+      "to": "checklist:activation-preflight-global-allowed",
+      "relation": "guards",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/generate_async_scheduler_activation_preflight.py --check"
+    },
+    {
+      "from": "readiness-summary",
+      "to": "checklist:activation-preflight-global-decision",
+      "relation": "proves",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/generate_async_scheduler_activation_preflight.py --check"
+    },
+    {
+      "from": "activation-preflight",
+      "to": "checklist:activation-preflight-global-decision",
+      "relation": "guards",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/generate_async_scheduler_activation_preflight.py --check"
+    },
+    {
+      "from": "readiness-summary",
+      "to": "checklist:activation-preflight-backend-allowed",
+      "relation": "proves",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/generate_async_scheduler_activation_preflight.py --check"
+    },
+    {
+      "from": "activation-preflight",
+      "to": "checklist:activation-preflight-backend-allowed",
+      "relation": "guards",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/generate_async_scheduler_activation_preflight.py --check"
+    },
+    {
+      "from": "readiness-summary",
+      "to": "checklist:activation-preflight-denial-reasons",
+      "relation": "proves",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/generate_async_scheduler_activation_preflight.py --check"
+    },
+    {
+      "from": "activation-preflight",
+      "to": "checklist:activation-preflight-denial-reasons",
+      "relation": "guards",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/generate_async_scheduler_activation_preflight.py --check"
+    },
+    {
+      "from": "activation-preflight",
+      "to": "checklist:backend-matrix-global-allowed",
+      "relation": "guards",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/generate_async_backend_activation_matrix.py --check"
+    },
+    {
+      "from": "backend-plan-adapters",
+      "to": "checklist:backend-matrix-global-allowed",
+      "relation": "proves",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/generate_async_backend_activation_matrix.py --check"
+    },
+    {
+      "from": "backend-activation-matrix",
+      "to": "checklist:backend-matrix-global-allowed",
+      "relation": "guards",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/generate_async_backend_activation_matrix.py --check"
+    },
+    {
+      "from": "activation-preflight",
+      "to": "checklist:backend-matrix-effective-mode",
+      "relation": "guards",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/generate_async_backend_activation_matrix.py --check"
+    },
+    {
+      "from": "backend-plan-adapters",
+      "to": "checklist:backend-matrix-effective-mode",
+      "relation": "proves",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/generate_async_backend_activation_matrix.py --check"
+    },
+    {
+      "from": "backend-activation-matrix",
+      "to": "checklist:backend-matrix-effective-mode",
+      "relation": "guards",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/generate_async_backend_activation_matrix.py --check"
+    },
+    {
+      "from": "activation-preflight",
+      "to": "checklist:backend-matrix-effective-async",
+      "relation": "guards",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/generate_async_backend_activation_matrix.py --check"
+    },
+    {
+      "from": "backend-plan-adapters",
+      "to": "checklist:backend-matrix-effective-async",
+      "relation": "proves",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/generate_async_backend_activation_matrix.py --check"
+    },
+    {
+      "from": "backend-activation-matrix",
+      "to": "checklist:backend-matrix-effective-async",
+      "relation": "guards",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/generate_async_backend_activation_matrix.py --check"
+    },
+    {
+      "from": "truth-table",
+      "to": "checklist:truth-table-measured-devices",
+      "relation": "unblocks",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/generate_async_device_truth_table.py --check"
+    },
+    {
+      "from": "timing-samples",
+      "to": "checklist:truth-table-measured-devices",
+      "relation": "unblocks",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/generate_async_device_truth_table.py --check"
+    },
+    {
+      "from": "ingestion-contract",
+      "to": "checklist:truth-table-measured-devices",
+      "relation": "guards",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/generate_async_device_truth_table.py --check"
+    },
+    {
+      "from": "timing-samples",
+      "to": "checklist:timing-sample-fixture",
+      "relation": "unblocks",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/validate_async_timing_samples.py"
+    },
+    {
+      "from": "ingestion-contract",
+      "to": "checklist:timing-sample-fixture",
+      "relation": "guards",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/validate_async_timing_samples.py"
+    },
+    {
+      "from": "truth-table",
+      "to": "checklist:ingestion-write-guard",
+      "relation": "unblocks",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/generate_async_measurement_ingestion_contract.py --check"
+    },
+    {
+      "from": "timing-samples",
+      "to": "checklist:ingestion-write-guard",
+      "relation": "unblocks",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/generate_async_measurement_ingestion_contract.py --check"
+    },
+    {
+      "from": "ingestion-contract",
+      "to": "checklist:ingestion-write-guard",
+      "relation": "guards",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/generate_async_measurement_ingestion_contract.py --check"
+    },
+    {
+      "from": "activation-preflight",
+      "to": "checklist:runtime-header-preflight",
+      "relation": "guards",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/generate_runtime_contract_header.py --check"
+    },
+    {
+      "from": "runtime-header",
+      "to": "checklist:runtime-header-preflight",
+      "relation": "regenerates",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/generate_runtime_contract_header.py --check"
+    },
+    {
+      "from": "backend-activation-matrix",
+      "to": "checklist:runtime-header-effective-async",
+      "relation": "guards",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/generate_runtime_contract_header.py --check"
+    },
+    {
+      "from": "runtime-header",
+      "to": "checklist:runtime-header-effective-async",
+      "relation": "regenerates",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/generate_runtime_contract_header.py --check"
+    },
+    {
+      "from": "activation-preflight",
+      "to": "checklist:runtime-scheduler-entry",
+      "relation": "guards",
+      "requiredForOptIn": true,
+      "verification": "python -m unittest tools.tests.test_render_graph_contract"
+    },
+    {
+      "from": "runtime-header",
+      "to": "checklist:runtime-scheduler-entry",
+      "relation": "regenerates",
+      "requiredForOptIn": true,
+      "verification": "python -m unittest tools.tests.test_render_graph_contract"
+    },
+    {
+      "from": "runtime-scheduler",
+      "to": "checklist:runtime-scheduler-entry",
+      "relation": "guards",
+      "requiredForOptIn": true,
+      "verification": "python -m unittest tools.tests.test_render_graph_contract"
+    },
+    {
+      "from": "runtime-header",
+      "to": "checklist:scenario-plan-activation",
+      "relation": "regenerates",
+      "requiredForOptIn": true,
+      "verification": "python tools/run_scenarios.py --suite normal --validate-only"
+    },
+    {
+      "from": "runtime-scheduler",
+      "to": "checklist:scenario-plan-activation",
+      "relation": "guards",
+      "requiredForOptIn": true,
+      "verification": "python tools/run_scenarios.py --suite normal --validate-only"
+    },
+    {
+      "from": "scenario-expectations",
+      "to": "checklist:scenario-plan-activation",
+      "relation": "proves",
+      "requiredForOptIn": true,
+      "verification": "python tools/run_scenarios.py --suite normal --validate-only"
+    },
+    {
+      "from": "scenario-validator",
+      "to": "checklist:scenario-plan-activation",
+      "relation": "validates",
+      "requiredForOptIn": true,
+      "verification": "python tools/run_scenarios.py --suite normal --validate-only"
+    },
+    {
+      "from": "backend-activation-matrix",
+      "to": "checklist:scenario-backend-effective-async",
+      "relation": "guards",
+      "requiredForOptIn": true,
+      "verification": "python tools/run_scenarios.py --suite normal --validate-only"
+    },
+    {
+      "from": "runtime-header",
+      "to": "checklist:scenario-backend-effective-async",
+      "relation": "regenerates",
+      "requiredForOptIn": true,
+      "verification": "python tools/run_scenarios.py --suite normal --validate-only"
+    },
+    {
+      "from": "scenario-expectations",
+      "to": "checklist:scenario-backend-effective-async",
+      "relation": "proves",
+      "requiredForOptIn": true,
+      "verification": "python tools/run_scenarios.py --suite normal --validate-only"
+    },
+    {
+      "from": "scenario-validator",
+      "to": "checklist:scenario-backend-effective-async",
+      "relation": "validates",
+      "requiredForOptIn": true,
+      "verification": "python tools/run_scenarios.py --suite normal --validate-only"
+    },
+    {
+      "from": "transition-checklist",
+      "to": "checklist:scenario-validators",
+      "relation": "guards",
+      "requiredForOptIn": true,
+      "verification": "python -m unittest tools.tests.test_run_scenario"
+    },
+    {
+      "from": "scenario-validator",
+      "to": "checklist:scenario-validators",
+      "relation": "validates",
+      "requiredForOptIn": true,
+      "verification": "python -m unittest tools.tests.test_run_scenario"
+    },
+    {
+      "from": "activation-preflight",
+      "to": "checklist:activation-invariant",
+      "relation": "guards",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/check_async_activation_invariants.py"
+    },
+    {
+      "from": "backend-activation-matrix",
+      "to": "checklist:activation-invariant",
+      "relation": "guards",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/check_async_activation_invariants.py"
+    },
+    {
+      "from": "scenario-expectations",
+      "to": "checklist:activation-invariant",
+      "relation": "proves",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/check_async_activation_invariants.py"
+    },
+    {
+      "from": "activation-invariant-report",
+      "to": "checklist:activation-invariant",
+      "relation": "validates",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/check_async_activation_invariants.py"
+    },
+    {
+      "from": "transition-checklist",
+      "to": "checklist:transition-checklist-quality-gate",
+      "relation": "guards",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/generate_async_activation_transition_checklist.py --check"
+    },
+    {
+      "from": "activation-invariant-report",
+      "to": "checklist:transition-checklist-quality-gate",
+      "relation": "validates",
+      "requiredForOptIn": true,
+      "verification": "python tools/render_graph/generate_async_activation_transition_checklist.py --check"
+    }
+  ]
+}

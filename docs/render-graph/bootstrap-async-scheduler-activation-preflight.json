@@ -1,0 +1,78 @@
+{
+  "$schema": "schemas/render-graph/async-scheduler-activation-preflight.schema.json",
+  "graph": "bootstrap-render-graph",
+  "status": "blocked_for_async_activation",
+  "sourceReadinessSummary": "docs/render-graph/bootstrap-async-readiness-summary.json",
+  "requiredBackends": [
+    "dx12",
+    "vulkan",
+    "webgpu"
+  ],
+  "globalDecision": {
+    "asyncSchedulerActivationAllowed": false,
+    "decision": "denied",
+    "reason": "Async scheduler activation requires unblocked readiness, measured backend evidence, compute execution, write approval, and async defaults."
+  },
+  "backendRows": [
+    {
+      "backend": "dx12",
+      "readinessStatus": "blocked_for_async_enablement",
+      "schedulerMode": "fallback",
+      "executionQueue": "graphics",
+      "readinessBlocked": true,
+      "manifestProvenanceReady": true,
+      "writeGuardAllowed": false,
+      "asyncDefaultAllowed": false,
+      "asyncSchedulerActivationAllowed": false,
+      "decision": "denied",
+      "denialReasons": [
+        "readiness-summary-blocked",
+        "scheduler-mode-not-async",
+        "execution-queue-not-compute",
+        "no-measured-device-rows",
+        "write-guard-denied",
+        "async-default-not-allowed"
+      ]
+    },
+    {
+      "backend": "vulkan",
+      "readinessStatus": "blocked_for_async_enablement",
+      "schedulerMode": "fallback",
+      "executionQueue": "graphics",
+      "readinessBlocked": true,
+      "manifestProvenanceReady": true,
+      "writeGuardAllowed": false,
+      "asyncDefaultAllowed": false,
+      "asyncSchedulerActivationAllowed": false,
+      "decision": "denied",
+      "denialReasons": [
+        "readiness-summary-blocked",
+        "scheduler-mode-not-async",
+        "execution-queue-not-compute",
+        "no-measured-device-rows",
+        "write-guard-denied",
+        "async-default-not-allowed"
+      ]
+    },
+    {
+      "backend": "webgpu",
+      "readinessStatus": "blocked_for_async_enablement",
+      "schedulerMode": "fallback",
+      "executionQueue": "graphics",
+      "readinessBlocked": true,
+      "manifestProvenanceReady": true,
+      "writeGuardAllowed": false,
+      "asyncDefaultAllowed": false,
+      "asyncSchedulerActivationAllowed": false,
+      "decision": "denied",
+      "denialReasons": [
+        "readiness-summary-blocked",
+        "scheduler-mode-not-async",
+        "execution-queue-not-compute",
+        "no-measured-device-rows",
+        "write-guard-denied",
+        "async-default-not-allowed"
+      ]
+    }
+  ]
+}

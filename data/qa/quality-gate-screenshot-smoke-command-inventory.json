@@ -1,0 +1,85 @@
+{
+  "$schema": "schemas/qa/quality-gate-screenshot-smoke-command-inventory.schema.json",
+  "commands": [
+    {
+      "id": "preflightValidFixture",
+      "command": [
+        "tools/screenshot_smoke.py",
+        "--preflight-validate",
+        "--fixture",
+        "valid-vulkan-color-smoke"
+      ],
+      "projectedCommand": "tools/screenshot_smoke.py --preflight-validate --fixture valid-vulkan-color-smoke",
+      "order": 10,
+      "requiredInQualityGate": true,
+      "purpose": "Validate the known-good Vulkan color screenshot smoke preflight fixture."
+    },
+    {
+      "id": "preflightInvalidBackendFixture",
+      "command": [
+        "tools/screenshot_smoke.py",
+        "--preflight-validate",
+        "--fixture",
+        "invalid-backend"
+      ],
+      "projectedCommand": "tools/screenshot_smoke.py --preflight-validate --fixture invalid-backend",
+      "order": 20,
+      "requiredInQualityGate": true,
+      "purpose": "Validate the expected invalid-backend screenshot smoke preflight fixture."
+    },
+    {
+      "id": "preflightValidRequest",
+      "command": [
+        "tools/screenshot_smoke.py",
+        "--preflight-validate",
+        "--request",
+        "data/render-graph/screenshot-smoke-preflight-requests/valid-vulkan-color-smoke.json"
+      ],
+      "projectedCommand": "tools/screenshot_smoke.py --preflight-validate --request data/render-graph/screenshot-smoke-preflight-requests/valid-vulkan-color-smoke.json",
+      "order": 30,
+      "requiredInQualityGate": true,
+      "purpose": "Validate the known-good Vulkan color screenshot smoke preflight request instance."
+    },
+    {
+      "id": "preflightInvalidBackendRequest",
+      "command": [
+        "tools/screenshot_smoke.py",
+        "--preflight-validate",
+        "--request",
+        "data/render-graph/screenshot-smoke-preflight-requests/invalid-backend.json"
+      ],
+      "projectedCommand": "tools/screenshot_smoke.py --preflight-validate --request data/render-graph/screenshot-smoke-preflight-requests/invalid-backend.json",
+      "order": 40,
+      "requiredInQualityGate": true,
+      "purpose": "Validate the expected invalid-backend screenshot smoke preflight request instance."
+    },
+    {
+      "id": "preflightDefaultBatch",
+      "command": [
+        "tools/screenshot_smoke.py",
+        "--preflight-validate",
+        "--batch",
+        "data/render-graph/screenshot-smoke-preflight-request-batches/default-smoke-batch.json"
+      ],
+      "projectedCommand": "tools/screenshot_smoke.py --preflight-validate --batch data/render-graph/screenshot-smoke-preflight-request-batches/default-smoke-batch.json",
+      "order": 50,
+      "requiredInQualityGate": true,
+      "purpose": "Validate the default screenshot smoke preflight request batch."
+    },
+    {
+      "id": "dryRunVulkanColorScreenshot",
+      "command": [
+        "tools/screenshot_smoke.py",
+        "--dry-run",
+        "--backend",
+        "vulkan",
+        "--mode",
+        "color-screenshot"
+      ],
+      "projectedCommand": "tools/screenshot_smoke.py --dry-run --backend vulkan --mode color-screenshot",
+      "order": 60,
+      "requiredInQualityGate": true,
+      "purpose": "Validate the Vulkan color screenshot smoke dry-run path without capturing a live screenshot."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "schemas/render-graph/screenshot-smoke-preflight-request-instance-contract.schema.json",
+  "id": "phase-9-screenshot-smoke-preflight-request-instance-contract",
+  "sourceContract": "data/render-graph/screenshot-smoke-preflight-request-instance-contract.json",
+  "sourceCliContract": "docs/render-graph/screenshot-smoke-preflight-validator-cli-contract.json",
+  "roadmap": {
+    "phase": "phase-9-developer-tools-platform",
+    "requiredAcceptedDependencies": [
+      "phase-8-vfx-sequencing"
+    ],
+    "requiredFreshArtifacts": [
+      "docs/render-graph/screenshot-smoke-preflight-validator-cli-contract.json",
+      "build/qa/phase9-developer-tools-platform-acceptance-report.json"
+    ],
+    "acceptanceGates": [
+      "tool-schema-validate",
+      "tool-screenshot-smoke"
+    ]
+  },
+  "policy": {
+    "captureExecutionEnabled": false,
+    "artifactWritesAllowed": false,
+    "requestInstanceRuntimeBehaviorChanged": false,
+    "schemaBackedRequestInstancesRequired": true,
+    "positiveAndNegativeRequestsRequired": true,
+    "requestCliValidationRequired": true,
+    "executionRequiresExplicitFutureGate": true,
+    "broadHardwareOnly": true,
+    "webgpuProductBaselineRequired": true,
+    "commercialShippingFeaturesOnly": true,
+    "researchOnlyFeaturesAllowed": false,
+    "generatedRuntimeHeaderChangeAllowed": false
+  },
+  "requestRows": [
+    {
+      "id": "valid-vulkan-color-smoke-request",
+      "path": "data/render-graph/screenshot-smoke-preflight-requests/valid-vulkan-color-smoke.json",
+      "fixture": "valid-vulkan-color-smoke",
+      "expectedValidationStatus": "pass",
+      "expectedError": "",
+      "command": "python tools/screenshot_smoke.py --preflight-validate --request data/render-graph/screenshot-smoke-preflight-requests/valid-vulkan-color-smoke.json",
+      "commercialRelevance": "A positive request file proves user-authored Vulkan preflight data can be validated without capture execution.",
+      "researchOnly": false,
+      "executableNow": false,
+      "artifactWritesAllowed": false
+    },
+    {
+      "id": "invalid-backend-request",
+      "path": "data/render-graph/screenshot-smoke-preflight-requests/invalid-backend.json",
+      "fixture": "invalid-backend",
+      "expectedValidationStatus": "fail",
+      "expectedError": "backend-not-in-command-matrix",
+      "command": "python tools/screenshot_smoke.py --preflight-validate --request data/render-graph/screenshot-smoke-preflight-requests/invalid-backend.json",
+      "commercialRelevance": "A negative request file proves unsupported backends fail deterministically before capture execution.",
+      "researchOnly": false,
+      "executableNow": false,
+      "artifactWritesAllowed": false
+    }
+  ],
+  "counts": {
+    "requestRows": 2,
+    "positiveRequestRows": 1,
+    "negativeRequestRows": 1,
+    "expectedErrorRows": 1,
+    "runtimeBehaviorChanged": false,
+    "executableRequestRows": 0,
+    "artifactWriteRowsEnabled": 0,
+    "cliRowsConsumed": 4
+  }
+}

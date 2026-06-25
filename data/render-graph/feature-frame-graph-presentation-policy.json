@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schemas/render-graph/feature-frame-graph-presentation-policy.schema.json",
+  "markdown": {
+    "title": "Feature Frame Graph Acceptance Report",
+    "intro": "Generated from roadmap, milestone acceptance, and quality-gate evidence. Do not hand-edit.",
+    "sections": {
+      "gates": "Gates",
+      "counts": "Counts",
+      "artifacts": "Artifacts",
+      "errors": "Errors"
+    },
+    "labels": {
+      "status": "Status",
+      "feature": "Feature",
+      "roadmapStatus": "Roadmap status",
+      "readyToAccept": "Ready to accept"
+    },
+    "tables": {
+      "gates": ["Gate", "Status", "Evidence", "Repro command"]
+    }
+  },
+  "cliSummary": {
+    "fields": [
+      {"key": "status", "source": "status.pass"},
+      {"key": "checked", "source": "args.check"},
+      {"key": "report", "source": "artifact.report"},
+      {"key": "markdown", "source": "artifact.markdown"},
+      {"key": "readyToAccept", "source": "feature.readyToAccept"},
+      {"key": "gates", "source": "gates.sorted"}
+    ]
+  }
+}

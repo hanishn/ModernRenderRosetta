@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Visibility Correctness Fixtures Source",
+  "type": "object",
+  "required": ["$schema", "id", "sourceInventory", "policy", "fixtureRows", "backendParityRows", "readinessGates"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceInventory": {"type": "string", "minLength": 1},
+    "policy": {
+      "type": "object",
+      "required": [
+        "runtimeVisibilityBehaviorChanged",
+        "fixturesAreRuntimeAuthoritative",
+        "deterministicFixturesRequired",
+        "backendParityRequired",
+        "webgpuProductBaselineRequired",
+        "commercialShippingFeaturesOnly"
+      ],
+      "properties": {
+        "runtimeVisibilityBehaviorChanged": {"type": "boolean"},
+        "fixturesAreRuntimeAuthoritative": {"type": "boolean"},
+        "deterministicFixturesRequired": {"type": "boolean"},
+        "backendParityRequired": {"type": "boolean"},
+        "webgpuProductBaselineRequired": {"type": "boolean"},
+        "commercialShippingFeaturesOnly": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "fixtureRows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "visibilityCategory",
+          "scenario",
+          "expectedVisibleCount",
+          "expectedCulledCount",
+          "deterministic",
+          "runtimeImplementationReady"
+        ],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "visibilityCategory": {"type": "string", "minLength": 1},
+          "scenario": {"type": "string", "minLength": 1},
+          "expectedVisibleCount": {"type": "integer", "minimum": 0},
+          "expectedCulledCount": {"type": "integer", "minimum": 0},
+          "deterministic": {"type": "boolean"},
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "backendParityRows": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["backend", "parityRole", "requiredFixtureOutput", "runtimeImplementationReady"],
+        "properties": {
+          "backend": {"enum": ["vulkan", "dx12", "webgpu"]},
+          "parityRole": {"type": "string", "minLength": 1},
+          "requiredFixtureOutput": {"type": "string", "minLength": 1},
+          "runtimeImplementationReady": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "readinessGates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "evidence"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "status": {"enum": ["planned", "pass", "fail"]},
+          "evidence": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

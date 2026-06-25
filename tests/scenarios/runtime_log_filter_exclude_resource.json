@@ -1,0 +1,44 @@
+{
+  "name": "runtime-log-filter-exclude-resource",
+  "feature": "Runtime log filtering can include broad app and renderer diagnostics, exclude renderer resource diagnostics, and preserve structured non-resource evidence.",
+  "render": {
+    "mode": "headless-gpu",
+    "scene": "textured-cubes",
+    "frames": 2,
+    "width": 320,
+    "height": 240,
+    "requireScreenshot": true,
+    "skipLogMarkerChecks": true,
+    "renderMode": "albedo",
+    "view": "front",
+    "cameraDistance": "3.10",
+    "animationTime": "0.50"
+  },
+  "expectations": {
+    "events": [
+      {"category": "app.lifecycle", "severity": "Info", "messageContains": "Log filter configuration", "context": {"logFilter": {"include": ["app.*", "renderer.*"], "exclude": ["renderer.resource.*"], "minSeverity": "Debug"}}},
+      {"category": "app.lifecycle", "severity": "Info", "messageContains": "Headless GPU: true"},
+      {"category": "app.lifecycle", "severity": "Info", "messageContains": "GPU texture upload plan", "context": {"textureUpload": {"event": "plan", "waitForUploadFence": true}}},
+      {"category": "app.lifecycle", "severity": "Info", "messageContains": "GPU buffer upload: initial data copied scene-vertex-buffer", "context": {"bufferUpload": {"event": "initial-data-copied", "name": "scene-vertex-buffer", "staged": false}}},
+      {"category": "renderer.material.state", "severity": "Info", "messageContains": "GPU material: initial", "context": {"material": {"reason": "initial"}}},
+      {"category": "renderer.validation.status", "severity": "Info", "messageContains": "Vulkan validation status", "context": {"validation": {"requested": true, "layerName": "VK_LAYER_KHRONOS_validation"}}},
+      {"category": "app.lifecycle", "severity": "Info", "messageContains": "Live resources: 0", "context": {"lifecycle": {"state": "live-resource-summary", "liveResources": 0}}}
+    ],
+    "negative": {
+      "noSeverityAtOrAbove": ["Error"],
+      "messageNotContains": ["GPU resource registered", "GPU resource unregistered", "GPU resource label applied", "GPU buffer allocated", "GPU image allocated", "leak", "device lost"],
+      "noCategoryOutside": ["app.*", "renderer.*"],
+      "noValidationMessages": true,
+      "noCategoryMatching": ["renderer.resource.*"]
+    }
+  },
+  "log": {
+    "include": ["app.*", "renderer.*"],
+    "exclude": ["renderer.resource.*"],
+    "minSeverity": "debug"
+  },
+  "report": {
+    "lastEvents": 24,
+    "hints": ["This scenario proves exclude wins after broad app/renderer includes; resource diagnostics must be absent while app lifecycle structured evidence remains."]
+  }
+}

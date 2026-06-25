@@ -1,0 +1,910 @@
+{
+  "$schema": "schemas/qa/quality-gate-render-graph-command-inventory.schema.json",
+  "commands": [
+    {
+      "id": "frameGraphParity",
+      "command": [
+        "tools/render_graph/generate_frame_graph_parity.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_frame_graph_parity.py --check",
+      "order": 10,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated frame graph parity artifacts."
+    },
+    {
+      "id": "frameGraphScenarioEvidence",
+      "command": [
+        "tools/render_graph/validate_frame_graph_scenario_evidence.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/validate_frame_graph_scenario_evidence.py --check",
+      "order": 20,
+      "requiredInQualityGate": true,
+      "purpose": "Validate frame graph scenario evidence is current."
+    },
+    {
+      "id": "stateTrace",
+      "command": [
+        "tools/render_graph/generate_state_trace.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_state_trace.py --check",
+      "order": 30,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated render graph state trace artifacts."
+    },
+    {
+      "id": "backendBarriers",
+      "command": [
+        "tools/render_graph/generate_backend_barriers.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_backend_barriers.py --check",
+      "order": 40,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated backend barrier artifacts."
+    },
+    {
+      "id": "queueSchedule",
+      "command": [
+        "tools/render_graph/generate_queue_schedule.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_queue_schedule.py --check",
+      "order": 50,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated queue schedule artifacts."
+    },
+    {
+      "id": "asyncCapabilityPolicy",
+      "command": [
+        "tools/render_graph/generate_async_capability_policy.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_async_capability_policy.py --check",
+      "order": 60,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated async capability policy artifacts."
+    },
+    {
+      "id": "asyncMeasuredDefaults",
+      "command": [
+        "tools/render_graph/generate_async_measured_defaults.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_async_measured_defaults.py --check",
+      "order": 70,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated async measured default artifacts."
+    },
+    {
+      "id": "asyncBackendPlanAdapters",
+      "command": [
+        "tools/render_graph/generate_async_backend_plan_adapters.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_async_backend_plan_adapters.py --check",
+      "order": 80,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated async backend plan adapter artifacts."
+    },
+    {
+      "id": "resourceBindingArchitectureInventory",
+      "command": [
+        "tools/render_graph/generate_resource_binding_architecture_inventory.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_resource_binding_architecture_inventory.py --check",
+      "order": 90,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated resource binding architecture inventory artifacts."
+    },
+    {
+      "id": "resourceBindingSchemaFoundation",
+      "command": [
+        "tools/render_graph/generate_resource_binding_schema_foundation.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_resource_binding_schema_foundation.py --check",
+      "order": 100,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated resource binding schema foundation artifacts."
+    },
+    {
+      "id": "resourceBindingLayoutBudgets",
+      "command": [
+        "tools/render_graph/generate_resource_binding_layout_budgets.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_resource_binding_layout_budgets.py --check",
+      "order": 110,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated resource binding layout budget artifacts."
+    },
+    {
+      "id": "resourceBindingContractSurface",
+      "command": [
+        "tools/render_graph/generate_resource_binding_contract_surface.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_resource_binding_contract_surface.py --check",
+      "order": 120,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated resource binding contract surface artifacts."
+    },
+    {
+      "id": "pipelineShaderArchitectureInventory",
+      "command": [
+        "tools/render_graph/generate_pipeline_shader_architecture_inventory.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_pipeline_shader_architecture_inventory.py --check",
+      "order": 130,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated pipeline and shader architecture inventory artifacts."
+    },
+    {
+      "id": "shaderInterfaceSchemaFoundation",
+      "command": [
+        "tools/render_graph/generate_shader_interface_schema_foundation.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_shader_interface_schema_foundation.py --check",
+      "order": 140,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated shader interface schema foundation artifacts."
+    },
+    {
+      "id": "pipelineCacheHashFoundation",
+      "command": [
+        "tools/render_graph/generate_pipeline_cache_hash_foundation.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_pipeline_cache_hash_foundation.py --check",
+      "order": 150,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated pipeline cache hash foundation artifacts."
+    },
+    {
+      "id": "pipelineStateSchemaFoundation",
+      "command": [
+        "tools/render_graph/generate_pipeline_state_schema_foundation.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_pipeline_state_schema_foundation.py --check",
+      "order": 160,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated pipeline state schema foundation artifacts."
+    },
+    {
+      "id": "commercialVisualBaselineInventory",
+      "command": [
+        "tools/render_graph/generate_commercial_visual_baseline_inventory.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_commercial_visual_baseline_inventory.py --check",
+      "order": 170,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated commercial visual baseline inventory artifacts."
+    },
+    {
+      "id": "visualGoldenScenarioManifest",
+      "command": [
+        "tools/render_graph/generate_visual_golden_scenario_manifest.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_visual_golden_scenario_manifest.py --check",
+      "order": 180,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated visual golden scenario manifest artifacts."
+    },
+    {
+      "id": "visualBackendParityMatrix",
+      "command": [
+        "tools/render_graph/generate_visual_backend_parity_matrix.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_visual_backend_parity_matrix.py --check",
+      "order": 190,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated visual backend parity matrix artifacts."
+    },
+    {
+      "id": "contentPipelineFoundationInventory",
+      "command": [
+        "tools/render_graph/generate_content_pipeline_foundation_inventory.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_content_pipeline_foundation_inventory.py --check",
+      "order": 200,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated content pipeline foundation inventory artifacts."
+    },
+    {
+      "id": "reproducibleAssetBuildManifest",
+      "command": [
+        "tools/render_graph/generate_reproducible_asset_build_manifest.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_reproducible_asset_build_manifest.py --check",
+      "order": 210,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated reproducible asset build manifest artifacts."
+    },
+    {
+      "id": "assetBuildReportSchemaFoundation",
+      "command": [
+        "tools/render_graph/generate_asset_build_report_schema_foundation.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_asset_build_report_schema_foundation.py --check",
+      "order": 220,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated asset build report schema foundation artifacts."
+    },
+    {
+      "id": "assetBuildReportInstanceContract",
+      "command": [
+        "tools/render_graph/generate_asset_build_report_instance_contract.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_asset_build_report_instance_contract.py --check",
+      "order": 230,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated asset build report instance contract artifacts."
+    },
+    {
+      "id": "visibilityGpuWorkSubmissionInventory",
+      "command": [
+        "tools/render_graph/generate_visibility_gpu_work_submission_inventory.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_visibility_gpu_work_submission_inventory.py --check",
+      "order": 240,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated visibility GPU work submission inventory artifacts."
+    },
+    {
+      "id": "visibilityCorrectnessFixtures",
+      "command": [
+        "tools/render_graph/generate_visibility_correctness_fixtures.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_visibility_correctness_fixtures.py --check",
+      "order": 250,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated visibility correctness fixture artifacts."
+    },
+    {
+      "id": "gpuWorkTelemetryManifest",
+      "command": [
+        "tools/render_graph/generate_gpu_work_telemetry_manifest.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_gpu_work_telemetry_manifest.py --check",
+      "order": 260,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated GPU work telemetry manifest artifacts."
+    },
+    {
+      "id": "phase6VisibilityGpuWorkSubmissionAcceptanceReport",
+      "command": [
+        "tools/render_graph/generate_phase6_visibility_gpu_work_submission_acceptance_report.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_phase6_visibility_gpu_work_submission_acceptance_report.py --check",
+      "order": 270,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated Phase 6 visibility GPU work submission acceptance report artifacts."
+    },
+    {
+      "id": "vrsCapabilityFallbackPolicy",
+      "command": [
+        "tools/render_graph/generate_vrs_capability_fallback_policy.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_vrs_capability_fallback_policy.py --check",
+      "order": 280,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated VRS capability fallback policy artifacts."
+    },
+    {
+      "id": "vrsDisabledVisualCorrectnessFixtures",
+      "command": [
+        "tools/render_graph/generate_vrs_disabled_visual_correctness_fixtures.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_vrs_disabled_visual_correctness_fixtures.py --check",
+      "order": 290,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated VRS-disabled visual correctness fixture artifacts."
+    },
+    {
+      "id": "featureVrsAcceptanceReport",
+      "command": [
+        "tools/render_graph/generate_feature_vrs_acceptance_report.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_feature_vrs_acceptance_report.py --check",
+      "order": 300,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated feature VRS acceptance report artifacts."
+    },
+    {
+      "id": "imageQualityGoldenInventory",
+      "command": [
+        "tools/render_graph/generate_image_quality_golden_inventory.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_image_quality_golden_inventory.py --check",
+      "order": 310,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated image quality golden inventory artifacts."
+    },
+    {
+      "id": "imageQualityVrsFallbackPolicyMatrix",
+      "command": [
+        "tools/render_graph/generate_image_quality_vrs_fallback_policy_matrix.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_image_quality_vrs_fallback_policy_matrix.py --check",
+      "order": 320,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated image quality VRS fallback policy matrix artifacts."
+    },
+    {
+      "id": "phase7ImageQualityPipelineAcceptanceReport",
+      "command": [
+        "tools/render_graph/generate_phase7_image_quality_pipeline_acceptance_report.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_phase7_image_quality_pipeline_acceptance_report.py --check",
+      "order": 330,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated Phase 7 image quality pipeline acceptance report artifacts."
+    },
+    {
+      "id": "vfxSequencingRequirements",
+      "command": [
+        "tools/render_graph/generate_vfx_sequencing_requirements.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_vfx_sequencing_requirements.py --check",
+      "order": 340,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated VFX sequencing requirement artifacts."
+    },
+    {
+      "id": "vfxSequenceSchemaValidation",
+      "command": [
+        "tools/render_graph/generate_vfx_sequence_schema_validation.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_vfx_sequence_schema_validation.py --check",
+      "order": 350,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated VFX sequence schema validation artifacts."
+    },
+    {
+      "id": "phase8VfxSequencingAcceptanceReport",
+      "command": [
+        "tools/render_graph/generate_phase8_vfx_sequencing_acceptance_report.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_phase8_vfx_sequencing_acceptance_report.py --check",
+      "order": 360,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated Phase 8 VFX sequencing acceptance report artifacts."
+    },
+    {
+      "id": "developerToolsPlatformInventory",
+      "command": [
+        "tools/render_graph/generate_developer_tools_platform_inventory.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_developer_tools_platform_inventory.py --check",
+      "order": 370,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated developer tools platform inventory artifacts."
+    },
+    {
+      "id": "developerToolsScreenshotSmokeArtifactManifest",
+      "command": [
+        "tools/render_graph/generate_developer_tools_screenshot_smoke_artifact_manifest.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_developer_tools_screenshot_smoke_artifact_manifest.py --check",
+      "order": 380,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated screenshot smoke artifact manifest artifacts."
+    },
+    {
+      "id": "developerToolsScreenshotSmokeCommandMatrix",
+      "command": [
+        "tools/render_graph/generate_developer_tools_screenshot_smoke_command_matrix.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_developer_tools_screenshot_smoke_command_matrix.py --check",
+      "order": 390,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated screenshot smoke command matrix artifacts."
+    },
+    {
+      "id": "screenshotSmokeRunnerCapabilityContract",
+      "command": [
+        "tools/render_graph/generate_screenshot_smoke_runner_capability_contract.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_screenshot_smoke_runner_capability_contract.py --check",
+      "order": 400,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated screenshot smoke runner capability contract artifacts."
+    },
+    {
+      "id": "screenshotSmokeExecutionPreflightRequestContract",
+      "command": [
+        "tools/render_graph/generate_screenshot_smoke_execution_preflight_request_contract.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_screenshot_smoke_execution_preflight_request_contract.py --check",
+      "order": 410,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated screenshot smoke execution preflight request contract artifacts."
+    },
+    {
+      "id": "screenshotSmokePreflightRequestFixtureMatrix",
+      "command": [
+        "tools/render_graph/generate_screenshot_smoke_preflight_request_fixture_matrix.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_screenshot_smoke_preflight_request_fixture_matrix.py --check",
+      "order": 420,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated screenshot smoke preflight request fixture matrix artifacts."
+    },
+    {
+      "id": "screenshotSmokePreflightValidatorContract",
+      "command": [
+        "tools/render_graph/generate_screenshot_smoke_preflight_validator_contract.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_screenshot_smoke_preflight_validator_contract.py --check",
+      "order": 430,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated screenshot smoke preflight validator contract artifacts."
+    },
+    {
+      "id": "screenshotSmokePreflightValidatorCliContract",
+      "command": [
+        "tools/render_graph/generate_screenshot_smoke_preflight_validator_cli_contract.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_screenshot_smoke_preflight_validator_cli_contract.py --check",
+      "order": 440,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated screenshot smoke preflight validator CLI contract artifacts."
+    },
+    {
+      "id": "screenshotSmokePreflightRequestInstanceContract",
+      "command": [
+        "tools/render_graph/generate_screenshot_smoke_preflight_request_instance_contract.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_screenshot_smoke_preflight_request_instance_contract.py --check",
+      "order": 450,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated screenshot smoke preflight request instance contract artifacts."
+    },
+    {
+      "id": "screenshotSmokePreflightRequestBatchContract",
+      "command": [
+        "tools/render_graph/generate_screenshot_smoke_preflight_request_batch_contract.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_screenshot_smoke_preflight_request_batch_contract.py --check",
+      "order": 460,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated screenshot smoke preflight request batch contract artifacts."
+    },
+    {
+      "id": "screenshotSmokePreflightBatchResultArtifactManifest",
+      "command": [
+        "tools/render_graph/generate_screenshot_smoke_preflight_batch_result_artifact_manifest.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_screenshot_smoke_preflight_batch_result_artifact_manifest.py --check",
+      "order": 470,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated screenshot smoke preflight batch result artifact manifest artifacts."
+    },
+    {
+      "id": "screenshotSmokePreflightBatchResultDiffContract",
+      "command": [
+        "tools/render_graph/generate_screenshot_smoke_preflight_batch_result_diff_contract.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_screenshot_smoke_preflight_batch_result_diff_contract.py --check",
+      "order": 480,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated screenshot smoke preflight batch result diff contract artifacts."
+    },
+    {
+      "id": "screenshotSmokePreflightDiffSemanticPolicyIndex",
+      "command": [
+        "tools/render_graph/generate_screenshot_smoke_preflight_diff_semantic_policy_index.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_screenshot_smoke_preflight_diff_semantic_policy_index.py --check",
+      "order": 490,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated screenshot smoke preflight diff semantic policy index artifacts."
+    },
+    {
+      "id": "screenshotSmokePreflightDiffSemanticPolicySummary",
+      "command": [
+        "tools/render_graph/generate_screenshot_smoke_preflight_diff_semantic_policy_summary.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_screenshot_smoke_preflight_diff_semantic_policy_summary.py --check",
+      "order": 500,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated screenshot smoke preflight diff semantic policy summary artifacts."
+    },
+    {
+      "id": "phase9DeveloperToolsPlatformAcceptanceReport",
+      "command": [
+        "tools/render_graph/generate_phase9_developer_tools_platform_acceptance_report.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_phase9_developer_tools_platform_acceptance_report.py --check",
+      "order": 395,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated Phase 9 developer tools platform acceptance report artifacts."
+    },
+    {
+      "id": "phase9DeveloperToolsPlatformAcceptancePolicyDigest",
+      "command": [
+        "tools/render_graph/generate_phase9_developer_tools_platform_acceptance_report.py",
+        "--check-policy-digest"
+      ],
+      "projectedCommand": "tools/render_graph/generate_phase9_developer_tools_platform_acceptance_report.py --check-policy-digest",
+      "order": 520,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated Phase 9 developer tools platform acceptance policy digest artifacts."
+    },
+    {
+      "id": "asyncDeviceTruthTable",
+      "command": [
+        "tools/render_graph/generate_async_device_truth_table.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_async_device_truth_table.py --check",
+      "order": 530,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated async device truth table artifacts."
+    },
+    {
+      "id": "asyncDeviceIdentityCapture",
+      "command": [
+        "tools/render_graph/generate_async_device_identity_capture.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_async_device_identity_capture.py --check",
+      "order": 540,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated async device identity capture artifacts."
+    },
+    {
+      "id": "asyncTimingEvidenceCapture",
+      "command": [
+        "tools/render_graph/generate_async_timing_evidence_capture.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_async_timing_evidence_capture.py --check",
+      "order": 550,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated async timing evidence capture artifacts."
+    },
+    {
+      "id": "asyncMeasurementIngestionContract",
+      "command": [
+        "tools/render_graph/generate_async_measurement_ingestion_contract.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_async_measurement_ingestion_contract.py --check",
+      "order": 560,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated async measurement ingestion contract artifacts."
+    },
+    {
+      "id": "asyncMeasurementIngestionReport",
+      "command": [
+        "tools/render_graph/generate_async_measurement_ingestion_report.py"
+      ],
+      "projectedCommand": "tools/render_graph/generate_async_measurement_ingestion_report.py",
+      "order": 570,
+      "requiredInQualityGate": true,
+      "purpose": "Generate and validate async measurement ingestion report artifacts."
+    },
+    {
+      "id": "asyncMeasurementTruthTablePatch",
+      "command": [
+        "tools/render_graph/generate_async_measurement_truth_table_patch.py"
+      ],
+      "projectedCommand": "tools/render_graph/generate_async_measurement_truth_table_patch.py",
+      "order": 580,
+      "requiredInQualityGate": true,
+      "purpose": "Generate and validate async measurement truth-table patch artifacts."
+    },
+    {
+      "id": "asyncMeasurementIngestionArtifactManifest",
+      "command": [
+        "tools/render_graph/generate_async_measurement_ingestion_artifact_manifest.py"
+      ],
+      "projectedCommand": "tools/render_graph/generate_async_measurement_ingestion_artifact_manifest.py",
+      "order": 590,
+      "requiredInQualityGate": true,
+      "purpose": "Generate and validate async measurement ingestion artifact manifest artifacts."
+    },
+    {
+      "id": "asyncReadinessSummary",
+      "command": [
+        "tools/render_graph/generate_async_readiness_summary.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_async_readiness_summary.py --check",
+      "order": 600,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated async readiness summary artifacts."
+    },
+    {
+      "id": "asyncSchedulerCoreContract",
+      "command": [
+        "tools/render_graph/generate_async_scheduler_core_contract.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_async_scheduler_core_contract.py --check",
+      "order": 610,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated async scheduler core contract artifacts."
+    },
+    {
+      "id": "asyncSchedulerActivationPreflight",
+      "command": [
+        "tools/render_graph/generate_async_scheduler_activation_preflight.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_async_scheduler_activation_preflight.py --check",
+      "order": 620,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated async scheduler activation preflight artifacts."
+    },
+    {
+      "id": "asyncBackendActivationMatrix",
+      "command": [
+        "tools/render_graph/generate_async_backend_activation_matrix.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_async_backend_activation_matrix.py --check",
+      "order": 630,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated async backend activation matrix artifacts."
+    },
+    {
+      "id": "asyncActivationTransitionChecklist",
+      "command": [
+        "tools/render_graph/generate_async_activation_transition_checklist.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_async_activation_transition_checklist.py --check",
+      "order": 640,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated async activation transition checklist artifacts."
+    },
+    {
+      "id": "asyncActivationDependencyGraph",
+      "command": [
+        "tools/render_graph/generate_async_activation_dependency_graph.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_async_activation_dependency_graph.py --check",
+      "order": 650,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated async activation dependency graph artifacts."
+    },
+    {
+      "id": "asyncActivationInvariants",
+      "command": [
+        "tools/render_graph/check_async_activation_invariants.py"
+      ],
+      "projectedCommand": "tools/render_graph/check_async_activation_invariants.py",
+      "order": 660,
+      "requiredInQualityGate": true,
+      "purpose": "Validate async activation invariants."
+    },
+    {
+      "id": "asyncSchedulerCoreReadinessReport",
+      "command": [
+        "tools/render_graph/generate_async_scheduler_core_readiness_report.py"
+      ],
+      "projectedCommand": "tools/render_graph/generate_async_scheduler_core_readiness_report.py",
+      "order": 670,
+      "requiredInQualityGate": true,
+      "purpose": "Generate and validate async scheduler core readiness report artifacts."
+    },
+    {
+      "id": "asyncTimingSamples",
+      "command": [
+        "tools/render_graph/validate_async_timing_samples.py"
+      ],
+      "projectedCommand": "tools/render_graph/validate_async_timing_samples.py",
+      "order": 680,
+      "requiredInQualityGate": true,
+      "purpose": "Validate async timing sample artifacts."
+    },
+    {
+      "id": "asyncTimingSampleExportContract",
+      "command": [
+        "tools/render_graph/validate_async_timing_sample_export_contract.py"
+      ],
+      "projectedCommand": "tools/render_graph/validate_async_timing_sample_export_contract.py",
+      "order": 690,
+      "requiredInQualityGate": true,
+      "purpose": "Validate async timing sample export contract artifacts."
+    },
+    {
+      "id": "asyncTimingSampleManifest",
+      "command": [
+        "tools/render_graph/validate_async_timing_sample_manifest.py"
+      ],
+      "projectedCommand": "tools/render_graph/validate_async_timing_sample_manifest.py",
+      "order": 700,
+      "requiredInQualityGate": true,
+      "purpose": "Validate async timing sample manifest artifacts."
+    },
+    {
+      "id": "contractPackage",
+      "command": [
+        "tools/render_graph/generate_contract_package.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_contract_package.py --check",
+      "order": 710,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated render graph contract package artifacts."
+    },
+    {
+      "id": "runtimeContractHeader",
+      "command": [
+        "tools/render_graph/generate_runtime_contract_header.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_runtime_contract_header.py --check",
+      "order": 720,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated runtime contract header artifacts."
+    },
+    {
+      "id": "renderGraphDocs",
+      "command": [
+        "tools/render_graph/generate_render_graph_docs.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_render_graph_docs.py --check",
+      "order": 730,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated render graph documentation artifacts."
+    },
+    {
+      "id": "phase1FrameGraphAcceptanceReport",
+      "command": [
+        "tools/render_graph/generate_phase1_frame_graph_acceptance_report.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_phase1_frame_graph_acceptance_report.py --check",
+      "order": 740,
+      "requiredInQualityGate": false,
+      "purpose": "Document Phase 1 frame graph acceptance report generator; quality-gate execution is staged after scenario runtime evidence."
+    },
+    {
+      "id": "phase1AsyncComputeCoreAcceptanceReport",
+      "command": [
+        "tools/render_graph/generate_phase1_async_compute_core_acceptance_report.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_phase1_async_compute_core_acceptance_report.py --check",
+      "order": 750,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated Phase 1 async compute core acceptance report artifacts."
+    },
+    {
+      "id": "phase2ResourceBindingArchitectureAcceptanceReport",
+      "command": [
+        "tools/render_graph/generate_phase2_resource_binding_architecture_acceptance_report.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_phase2_resource_binding_architecture_acceptance_report.py --check",
+      "order": 760,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated Phase 2 resource binding architecture acceptance report artifacts."
+    },
+    {
+      "id": "phase3PipelineShaderArchitectureAcceptanceReport",
+      "command": [
+        "tools/render_graph/generate_phase3_pipeline_shader_architecture_acceptance_report.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_phase3_pipeline_shader_architecture_acceptance_report.py --check",
+      "order": 770,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated Phase 3 pipeline shader architecture acceptance report artifacts."
+    },
+    {
+      "id": "phase4CommercialVisualBaselineAcceptanceReport",
+      "command": [
+        "tools/render_graph/generate_phase4_commercial_visual_baseline_acceptance_report.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_phase4_commercial_visual_baseline_acceptance_report.py --check",
+      "order": 780,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated Phase 4 commercial visual baseline acceptance report artifacts."
+    },
+    {
+      "id": "phase5ContentPipelineFoundationAcceptanceReport",
+      "command": [
+        "tools/render_graph/generate_phase5_content_pipeline_foundation_acceptance_report.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_phase5_content_pipeline_foundation_acceptance_report.py --check",
+      "order": 790,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated Phase 5 content pipeline foundation acceptance report artifacts."
+    },
+    {
+      "id": "featureBindlessBoundedFallbackAcceptanceReport",
+      "command": [
+        "tools/render_graph/generate_feature_bindless_bounded_fallback_acceptance_report.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_feature_bindless_bounded_fallback_acceptance_report.py --check",
+      "order": 800,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated feature bindless bounded fallback acceptance report artifacts."
+    },
+    {
+      "id": "featureFrameGraphAcceptanceReport",
+      "command": [
+        "tools/render_graph/generate_feature_frame_graph_acceptance_report.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_feature_frame_graph_acceptance_report.py --check",
+      "order": 810,
+      "requiredInQualityGate": false,
+      "purpose": "Document feature frame graph acceptance report generator; quality-gate execution is staged after Phase 1 frame graph acceptance evidence."
+    },
+    {
+      "id": "featureAsyncComputeAcceptanceReport",
+      "command": [
+        "tools/render_graph/generate_feature_async_compute_acceptance_report.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_feature_async_compute_acceptance_report.py --check",
+      "order": 820,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated feature async compute acceptance report artifacts."
+    },
+    {
+      "id": "qaReportPresentationPolicyInventory",
+      "command": [
+        "tools/render_graph/generate_qa_report_presentation_policy_inventory.py",
+        "--check"
+      ],
+      "projectedCommand": "tools/render_graph/generate_qa_report_presentation_policy_inventory.py --check",
+      "order": 830,
+      "requiredInQualityGate": true,
+      "purpose": "Validate generated QA/report presentation-policy inventory artifacts."
+    }
+  ]
+}

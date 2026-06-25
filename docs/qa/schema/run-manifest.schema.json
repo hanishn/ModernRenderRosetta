@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "artifacts": {
+      "items": {
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "commands": {
+      "items": {
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "correlationId": {
+      "type": "string"
+    },
+    "environment": {
+      "type": "object"
+    },
+    "finishedUtc": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "hashes": {
+      "type": "object"
+    },
+    "linkedFindings": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "runId": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "sessionId": {
+      "type": "string"
+    },
+    "startedUtc": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "pass",
+        "fail",
+        "planned",
+        "partial"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "environment",
+    "commands",
+    "artifacts",
+    "hashes",
+    "linkedFindings",
+    "status",
+    "runId",
+    "startedUtc"
+  ],
+  "title": "QA Run Manifest",
+  "type": "object"
+}

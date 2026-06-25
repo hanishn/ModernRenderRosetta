@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reference Artifact Manifest",
+  "type": "object",
+  "required": ["id", "kind", "path", "sha256", "backend", "platform", "toleranceProfile", "updatePolicy"],
+  "properties": {
+    "id": {"type": "string"},
+    "kind": {"type": "string"},
+    "path": {"type": "string"},
+    "sha256": {"type": "string"},
+    "backend": {"type": "string"},
+    "platform": {"type": "string"},
+    "toleranceProfile": {"type": "object"},
+    "updatePolicy": {"type": "object"}
+  },
+  "additionalProperties": true
+}

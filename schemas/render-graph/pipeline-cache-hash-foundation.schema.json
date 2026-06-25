@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pipeline Cache Hash Foundation",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "sourceFoundation",
+    "sourceInventory",
+    "shaderInterfaceFoundation",
+    "policy",
+    "hashInputs",
+    "variantHashRows",
+    "backendHashRows",
+    "counts",
+    "validationGates"
+  ],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "minLength": 1},
+    "sourceFoundation": {"type": "string", "minLength": 1},
+    "sourceInventory": {"type": "string", "minLength": 1},
+    "shaderInterfaceFoundation": {"type": "string", "minLength": 1},
+    "policy": {"type": "object"},
+    "hashInputs": {"type": "array", "minItems": 1},
+    "variantHashRows": {"type": "array", "minItems": 1},
+    "backendHashRows": {"type": "array", "minItems": 3},
+    "counts": {
+      "type": "object",
+      "required": [
+        "hashInputs",
+        "variantHashRows",
+        "backendHashRows",
+        "runtimeReadyVariantCaches",
+        "runtimeReadyBackendCaches",
+        "stableHashInputs",
+        "webgpuCompatibleHashInputs"
+      ],
+      "properties": {
+        "hashInputs": {"type": "integer", "minimum": 1},
+        "variantHashRows": {"type": "integer", "minimum": 1},
+        "backendHashRows": {"type": "integer", "minimum": 3},
+        "runtimeReadyVariantCaches": {"const": 0},
+        "runtimeReadyBackendCaches": {"const": 0},
+        "stableHashInputs": {"type": "integer", "minimum": 1},
+        "webgpuCompatibleHashInputs": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "validationGates": {"type": "array", "minItems": 1}
+  },
+  "additionalProperties": false
+}
